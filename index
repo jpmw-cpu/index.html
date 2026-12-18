@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>しごとガチャ図鑑</title>
+<meta name="claude:search" content="中学生向けの、556の仕事が入った職業図鑑アプリ。ななめ上から見たまちの絵で、建物を押すとそこにつながる仕事をたどれる。カプセルトイのガチャを回すと、青・銀・金・虹のカプセルから3つの仕事に出会い、仕事内容、資格、なるまでの道、つながりのある仕事を絵つきのカードで読める。好きなことや場所から探す図鑑がある。黄色い地に赤いガチャマシンの絵。キャリア教育、職業調べ、進路学習の教材。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&display=swap">
+<style>
+/* 学校の古い端末でも同じに見えるよう、明るい配色1つに固定 */
+:root{color-scheme:light;--sun:#ffcd2e;--ink:#2a2140;--red:#e03a25;--blue:#2456c8;--line:#d9d6e2;--soft:#f4f2f8}
+:root,:root[data-theme]{color-scheme:light!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden;line-break:strict}
+h1,h2,h3{font-family:"Dela Gothic One","BIZ UDPGothic","Hiragino Sans",sans-serif;font-weight:700;font-synthesis:none;line-height:1.25;margin:0}
+p{margin:0}button,input{font:inherit;color:var(--ink);background:#fff}button{cursor:pointer;min-height:44px;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:1120px;margin:auto;padding:0 max(16px,3vw)}svg{display:block}
+html.fs,html.fs body{height:100%;overflow:hidden}html.fs body{overflow-y:auto;overscroll-behavior:none}.bd,#tp,#tl{overscroll-behavior:contain}dialog{overscroll-behavior:contain}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);position:sticky;top:0;z-index:5}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding-top:8px}
+h1{font-size:22px;flex:1}#fs{display:flex;align-items:center;gap:4px;background:#fff;border-radius:10px;padding:0 10px;font-weight:700;font-size:14px;min-height:40px}#fs svg{width:18px}#fs[hidden]{display:none}#rl{display:flex;align-items:center;gap:4px;background:#fff;border-radius:10px;padding:0 10px;font-weight:700;font-size:14px;min-height:40px}#rl svg{width:18px}#rl.spin svg{animation:kn .6s linear infinite}
+h1{white-space:nowrap}
+@media(max-width:420px){#fs span{display:none}h1{font-size:20px}.cl{display:none}.cnt{font-size:12px}.cnt b{font-size:20px}#rl{font-size:0;gap:0;padding:0 9px}#rl svg{width:20px}}.cnt{font-size:14px;font-weight:700}.cnt b{font-family:"Dela Gothic One",sans-serif;font-synthesis:none;font-weight:700;font-size:24px;color:var(--red);margin:0 3px}
+nav{display:flex;width:100%;gap:4px}nav button{flex:1;background:none;font-weight:700;font-size:15px;padding:0 4px;border-radius:12px 12px 0 0;white-space:nowrap}
+nav [aria-current=true]{background:#fff}body[data-v=gacha] nav [aria-current=true]{background:var(--ink);color:#fff}
+</style>
+<header><div class="in"><h1>しごとガチャ図鑑</h1><p class="cnt"><span class="cl">出会った仕事</span><b id="cnt">0</b>／<span id="all"></span></p><button id="fs" aria-label="全画面にする" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>全画面</span></button><button id="rl" aria-label="最新版に更新"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>更新</button>
+<nav aria-label="画面"><button data-go="town">まち</button><button data-go="gacha">ガチャ</button><button data-go="zukan">図鑑</button><button data-go="fav">気になる<span id="fc"></span></button></nav></div></header>
+<main>
+<style>
+#gacha{background:var(--sun);min-height:calc(100vh - 92px);padding:16px 0 40px}
+#gacha .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center}
+.mac{text-align:center}.mac svg{width:100%;max-width:370px;max-height:56vh;margin:auto}
+.go{background:var(--ink);color:#fff;font-synthesis:none;font:700 22px/1 "Dela Gothic One","BIZ UDPGothic",sans-serif;padding:18px 40px;border-radius:99px;margin-top:10px;min-width:230px}
+.go:active{transform:translateY(3px)}.go:disabled{opacity:.6}
+#knob{transform-origin:160px 292px}.spin #knob{animation:kn .9s ease-in-out}.spin #caps{animation:sh .18s linear 5}
+@keyframes kn{to{transform:rotate(360deg)}}@keyframes sh{25%{transform:translate(-3px,-5px)}75%{transform:translate(3px,-2px)}}
+.say{font-weight:700;margin-bottom:12px;min-height:1.65em}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.card{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 0 #d99f00}
+.card{position:relative}.r2{outline:4px solid #aab6c8;outline-offset:-4px}.r3{outline:5px solid #e0a100;outline-offset:-5px}.r4{outline:5px solid #e03a25;outline-offset:-5px;animation:hue 4s linear infinite}
+@keyframes hue{0%,100%{outline-color:#e03a25}20%{outline-color:#f58a2a}40%{outline-color:#2f9e57}60%{outline-color:#2456c8}80%{outline-color:#b8327f}}
+.card.in1{animation:po .5s cubic-bezier(.2,1.5,.5,1) both}.rk{position:absolute!important;top:8px;left:8px;z-index:1!important;background:var(--ink);color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:1px 8px}.r3 .rk{background:#b87f00}.r4 .rk{background:var(--red)}.rk.dp{background:#6a6480}
+.caps{background:rgba(255,255,255,.4);border-radius:16px;min-height:190px;display:grid;place-items:center;padding:10px;font-weight:700;width:100%}.caps svg{width:78%;max-width:130px}.caps.drop svg{animation:dr .7s cubic-bezier(.3,1.4,.6,1) both}.caps:nth-child(2).drop svg{animation-delay:.18s}.caps:nth-child(3).drop svg{animation-delay:.36s}.caps:hover svg{transform:rotate(-8deg)}
+@keyframes dr{from{transform:translateY(-190px) rotate(-200deg);opacity:0}}
+#gacha{position:relative;overflow:hidden}#gacha>.in{position:relative;z-index:1}#ray{position:absolute;left:50%;top:40%;width:200vmax;height:200vmax;margin:-100vmax;opacity:0;transition:opacity .5s}
+.hot3 #ray{opacity:.75;background:repeating-conic-gradient(#ffe27a 0 12deg,#ffcd2e 12deg 24deg);animation:kn2 14s linear infinite}.hot4 #ray{opacity:.9;background:repeating-conic-gradient(#ff9d8c 0 10deg,#ffd45c 10deg 20deg,#a9e0a0 20deg 30deg,#9ccdf5 30deg 40deg,#e2b4ee 40deg 50deg,#ffcd2e 50deg 60deg);animation:kn2 10s linear infinite}
+@keyframes kn2{to{transform:rotate(360deg)}}.hot3 #lamp{fill:#fff3b0}.hot4 #lamp{animation:lp 1.6s linear infinite}@keyframes lp{0%,100%{fill:#e03a25}25%{fill:#ffcd2e}50%{fill:#2f9e57}75%{fill:#2456c8}}
+.gz{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:700}.gz i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink)}.gz i.on{background:var(--ink)}
+.odds{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;font-size:13px}.odds span{display:flex;align-items:center;gap:5px}.odds svg{width:20px}.odds p{width:100%}
+#snd{position:absolute;right:max(16px,3vw);top:0;z-index:2;background:#fff;border-radius:10px;font-size:14px;padding:0 12px;font-weight:700}
+.cf{position:fixed;width:10px;height:14px;z-index:60;pointer-events:none;animation:cf 1.5s cubic-bezier(.2,.6,.5,1) forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#win{text-align:center;background:#fff;width:min(420px,94vw);border-radius:24px;margin:auto}#win .wr{padding:22px 22px 24px;overflow-y:auto}#win h2{color:var(--red);font-size:34px}#win .pc{width:min(240px,60%);margin:12px auto;border-radius:20px;overflow:hidden;animation:po .6s cubic-bezier(.2,1.5,.5,1) both}#win h3{font-family:"BIZ UDPGothic","Hiragino Sans",sans-serif;font-size:26px}#win p{margin:6px 0 14px}#win .cl2{display:block;margin:10px auto 0;background:none;font-weight:700;text-decoration:underline;padding:0 24px}#win .go{min-width:0;font-size:18px;padding:14px 26px}
+@keyframes po{from{transform:translateY(-40px) scale(.5);opacity:0}}
+.card>button:first-child{background:none;padding:0;text-align:left;flex:1;display:flex;flex-direction:column}.card svg{width:100%}
+.card b{display:block;padding:8px 10px 0;line-height:1.35;font-size:17px}.card small{padding:2px 10px 8px;font-size:13px;line-height:1.4}
+.new{border-top:2px solid #fff;background:var(--soft);font-weight:700;font-size:14px;padding:6px 4px;line-height:1.25}.new[aria-pressed=true]{background:var(--red);color:#fff}
+
+@media(max-width:680px){#gacha .in{grid-template-columns:minmax(0,1fr);gap:16px}.mac svg{max-height:33vh}.tri{gap:8px}.card b{font-size:14px;padding:6px 7px 0}.card small{padding:2px 7px 6px}.go{margin-top:6px;padding:15px 32px}}
+</style>
+<section id="gacha"><div id="ray" aria-hidden="true"></div><div class="in"><button id="snd" aria-pressed="false">音：オフ</button>
+<div class="mac"><svg id="mac" viewBox="0 0 320 366" role="img" aria-label="カプセルがつまったガチャマシン">
+<defs><clipPath id="gl"><circle cx="160" cy="122" r="112"/></clipPath><linearGradient id="rd" x1="0" x2="1"><stop offset="0" stop-color="#f0523a"/><stop offset="1" stop-color="#c92d1b"/></linearGradient></defs>
+<ellipse cx="160" cy="354" rx="128" ry="10" fill="#d99f00"/>
+<circle cx="160" cy="122" r="117" fill="#fff"/><circle cx="160" cy="122" r="112" fill="#d8f0fa"/><g clip-path="url(#gl)"><g id="caps"></g><path d="M80 40c-30 30-40 80-24 124" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" opacity=".75"/></g>
+<rect x="122" y="0" width="76" height="16" rx="8" fill="#c92d1b"/><circle id="lamp" cx="160" cy="8" r="6" fill="#8a1a0e"/>
+<path d="M70 216h180l22 134a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6z" fill="url(#rd)"/><path d="M62 214h196a8 8 0 0 1 0 18H62a8 8 0 0 1 0-18z" fill="#a82213"/>
+<circle cx="160" cy="292" r="36" fill="#fff"/><g id="knob"><circle cx="160" cy="292" r="28" fill="#b9c4d4"/><rect x="128" y="283" width="64" height="18" rx="9" fill="#2a2140"/><circle cx="160" cy="292" r="5" fill="#ffcd2e"/></g>
+<rect x="210" y="300" width="38" height="40" rx="8" fill="#2a2140"/><path d="M74 262h34M72 276h30" stroke="#ffcd2e" stroke-width="6" stroke-linecap="round"/>
+</svg><button class="go" id="pull">ガチャを回す</button><p class="gz" id="gz"></p></div>
+<div><p class="say" id="say" aria-live="polite">回すと、3つの仕事に出会えます。</p><div class="tri" id="tri"></div><div class="odds" id="odds"></div></div>
+</div></section>
+
+<style>
+.pg{padding:24px 0 56px}.pg h2{font-size:clamp(24px,4vw,34px)}.lead{margin:6px 0 16px;max-width:44em}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.seg button{background:var(--soft);border-radius:10px;padding:4px 16px;font-weight:700}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{background:#fff;border:2px solid var(--line);border-radius:99px;padding:2px 14px;font-size:15px}.chips [aria-pressed=true]{background:var(--sun);border-color:var(--ink);font-weight:700}
+.find{display:block;width:100%;max-width:320px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:16px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column}
+.tile svg{width:100%}.tile span{padding:6px 9px 9px;font-weight:700;font-size:15px;line-height:1.35}.tile small{display:block;font-weight:400;font-size:13px}.tile.q{background:var(--ink);border-color:var(--ink);color:#fff}.tile.q svg{background:var(--ink)}
+.src{font-size:13px;color:#5d5675;margin-top:32px;max-width:60em}.src a{color:var(--blue)}.src button{background:var(--soft);color:var(--ink);border-radius:10px;padding:4px 16px;margin-top:12px;font-size:14px}
+#more{display:block;margin:20px auto 0;font-size:17px;padding:14px 28px}#more[hidden]{display:none}
+.t3{border-color:#e0a100}.t4{border-color:#e03a25;border-width:3px}
+.tile i{font-style:normal;color:var(--red);font-size:13px;display:block}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile span{font-size:13px;padding:5px 6px 7px}}
+</style>
+<section id="zukan" class="pg" hidden><div class="in"><h2>図鑑</h2><p class="lead" id="zl"></p>
+<div class="seg" id="seg"></div><div class="chips" id="chips"></div><input class="find" id="find" type="text" placeholder="名前の一部を入れる" aria-label="名前でさがす" hidden><p id="zc" style="font-weight:700;margin-bottom:10px"></p><div class="grid" id="grid"></div><button class="go" id="more" hidden></button>
+<div class="src"><p>職業と資格：<a href="https://shigoto.mhlw.go.jp/">job tag（厚生労働省職業情報提供サイト）</a>を参考に作成。説明文と絵はこのアプリのためにつくったものです。「出会いやすさ」と「仕事の特徴」はめやすで、統計の数字ではありません。記録はこの端末の中だけに残ります。</p><button id="rs">記録を消して最初から</button></div></div></section>
+
+<style>
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.favs .card{box-shadow:none;border:2px solid var(--line)}.favs .card p{padding:2px 10px 10px;font-size:14px;line-height:1.5}
+.none{background:var(--soft);border-radius:16px;padding:28px 20px;text-align:center}.none button{margin-top:14px}
+@media(max-width:480px){.favs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+<style>
+#town{background:#dff0c8;padding-top:20px}#town .tl0{max-width:none}#town .tw{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+#mapw{background:#cfe8b0;border-radius:20px;overflow:hidden}#map{display:block;width:100%;height:auto;max-height:72vh;font-family:"BIZ UDPGothic","Hiragino Sans",sans-serif}
+.bd{cursor:pointer;outline:none}.bd .sel{transition:fill .2s}.bd:hover .sel,.bd:focus-visible .sel{fill:rgba(255,255,255,.35)}.bd.on .sel{fill:rgba(255,205,46,.6);stroke:#2a2140;stroke-width:2}
+.lb{fill:#fff;stroke:#2a2140;stroke-width:1.5}.bd text{font-size:13px;font-weight:700;fill:#2a2140}.bd.on .lb{fill:#2a2140}.bd.on>g>text{fill:#fff}
+.bg{display:none}.lit .bg{display:block}.bg circle{fill:#e03a25;stroke:#fff;stroke-width:2}.bg text{fill:#fff!important;font-size:12px}
+.lit:not(.on) .lb{fill:#ffcd2e}.smk{animation:sm 3s ease-in-out infinite}@keyframes sm{50%{opacity:.3;transform:translateY(-4px)}}
+.tlw{margin:10px 0 0}.tlw p{font-weight:700;font-size:14px;margin-bottom:6px}#tl{display:flex;flex-wrap:wrap;gap:6px}#tl button{background:#fff;border:2px solid #b9d69a;border-radius:99px;padding:0 12px;font-size:14px;min-height:38px}#tl [aria-pressed=true]{background:var(--sun);border-color:var(--ink);font-weight:700}
+#tp{scroll-margin-top:110px;background:#fff;border-radius:20px;padding:18px 18px 22px;position:sticky;top:104px;max-height:calc(100vh - 124px);overflow-y:auto}#tp h3{font-size:26px}.tdx{margin:4px 0 6px}#tp h4{font-size:15px;margin:16px 0 8px;padding-top:10px;border-top:2px solid var(--soft)}
+.tjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.tj{background:var(--soft);border-radius:12px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}.tj svg{width:100%}.tj span{padding:4px 7px 7px;font-size:13px;font-weight:700;line-height:1.35}.tj i{font-style:normal;color:var(--red)}.tj{position:relative}.tj b.nw{position:absolute;top:5px;left:5px;background:var(--red);color:#fff;font-size:11px;border-radius:6px;padding:0 6px;line-height:1.6}.tp0{font-weight:700;color:var(--red);font-size:14px}.tj.hl{outline:3px solid var(--red);outline-offset:-3px;background:#fff1c4}
+.tto{display:grid;gap:8px}.tto button{background:var(--soft);border-radius:12px;text-align:left;padding:8px 14px;font-size:14px;line-height:1.45}.tto b{display:block;font-size:16px;color:var(--blue)}
+.pl{display:flex;flex-wrap:wrap;gap:8px}.pl button{background:#dff0c8;border-radius:10px;padding:0 14px;font-weight:700}
+@media(min-width:901px) and (min-height:560px){
+#town{padding:10px 0 12px}#town .in{height:calc(100dvh - var(--hh,96px) - 22px);display:flex;flex-direction:column}
+.th{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-bottom:8px}.th h2{font-size:24px}.th .lead{margin:0;font-size:14px;line-height:1.5}.th .nb{display:none}
+#town .tw{flex:1;min-height:0;height:100%}#town .tw>div:first-child{display:flex;flex-direction:column;min-height:0;height:100%}#mapw{flex:1;min-height:0;display:flex}#map{height:100%;max-height:none}
+.tlw{display:flex;align-items:center;gap:10px;margin-top:8px}.tlw p{margin:0;white-space:nowrap;font-size:13px;flex:none}.tjs{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}#tl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}#tl button{flex:none;min-height:34px;font-size:13px}
+#tp{position:static;height:100%;max-height:none;padding:14px 16px 18px}#tp h3{font-size:22px}}
+@media(max-width:900px){#town .tw{grid-template-columns:minmax(0,1fr)}#tp{position:static;max-height:none}#map{max-height:none}}
+</style>
+<section id="town" class="pg" hidden><div class="in"><div class="th"><h2>まちから探す</h2><p class="lead tl0">建物を押すと、つながる仕事が出てきます。開いた仕事は「出会った仕事」に。<br class="nb">まちにいない仕事は、ガチャで当てよう。</p></div>
+<div class="tw"><div><div id="mapw"></div><div class="tlw"><p>好きなことで光らせる</p><div id="tl"></div></div></div><div id="tp"></div></div></div></section>
+<section id="fav" class="pg" hidden><div class="in"><h2>気になる仕事</h2><p class="lead" id="fl"></p><div id="fb"></div></div></section>
+</main>
+
+<style>
+dialog{background:#fff;border:0;padding:0;width:min(680px,100%);max-width:100%;max-height:94vh;max-height:94dvh;border-radius:20px;color:var(--ink);overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(30,20,50,.7)}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:20px 20px 0 0}}
+.bar{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--sun);font-weight:700;align-items:center}.bar #cl{margin-left:auto}.bar button{background:#fff;border-radius:10px;padding:0 16px;font-weight:700}
+.bd h2,.bd h3{font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}.bd{background:#fff;overflow-y:auto;padding:16px 18px 24px}.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:center}.top svg{width:100%;border-radius:16px}.top h2{font-size:clamp(21px,5vw,30px)}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:14px;font-weight:700}.tg span{border-radius:8px;padding:2px 10px;background:var(--soft)}
+.ds{font-size:18px;margin:14px 0 10px}.sc{background:var(--soft);border-radius:12px;padding:10px 14px}.sc b,.fx b{display:block;font-size:14px}.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.fx p{border-top:3px solid var(--ink);padding-top:6px}.mt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;font-size:14px;align-items:center;margin:14px 0}.mt i{height:12px;border-radius:9px;background:var(--soft);position:relative}.mt i::after{content:"";position:absolute;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--red);left:calc((100% - 20px)*var(--k))}
+.bd h3{font-size:18px;margin:20px 0 8px}.lk{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.lk>button{border:0;width:100%;display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--soft);border-radius:12px;padding:6px 10px 6px 6px;line-height:1.4;font-size:15px}.lk svg{width:56px;border-radius:9px}.lk b{display:block}.lk small{display:block;font-size:14px}.wn{width:100%;border-radius:12px;font-size:17px;margin-top:6px}
+.jt{display:block;margin-top:20px;background:var(--blue);color:#fff;font-weight:700;text-align:center;text-decoration:none;border-radius:12px;padding:12px 14px}.jn{font-size:13px;color:#5d5675;text-align:center;margin-top:4px}
+@media(max-width:480px){.fx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="win" aria-labelledby="wn"><div class="wr" id="wb"></div></dialog>
+<dialog id="dl" aria-labelledby="dn"><div class="bar"><button id="bk" hidden>もどる</button><button id="cl">とじる</button></div><div class="bd" id="bd"></div></dialog>
+<script>
+{
+// 1行=1職業: id|名前|よみ|分野|出会いやすさ(1-3)|絵|帽子|服|仕事内容|ある場面|資格(○なし ●必要 △場合による)|なるまでの道|人・体・外(1-3)|好き|場所
+const RAW=`
+udon|うどん・そば職人|うどん・そば しょくにん|食|1|udon|band|apron|粉をこねて麺を打ち、ゆでて、だしと合わせて出す。|気温や湿度に合わせて、朝いちばんに塩水の量を変える。|○なし|お店で働きながら覚える人が多い。調理師免許があると役に立つ。|231|食動集|店
+shoyu|しょうゆ製造|しょうゆ せいぞう|食|3|bottle|cap|work|大豆と小麦にこうじ菌を育て、何か月もかけてしょうゆにする。|タンクの中の「もろみ」をかき混ぜ、香りと温度を確かめる。|○なし|しょうゆ工場に入り、発酵の見きわめ方を先輩から学ぶ。|121|食集|工
+neri|かまぼこ・ちくわ製造|かまぼこ・ちくわ せいぞう|食|3|kama|cap|work|魚の身をすりつぶして形をつくり、蒸したり焼いたりする。|その日の魚の状態を見て、練る時間を調節する。|○なし|工場に入って、機械の使い方と魚の見方を身につける。|121|食集|工
+tofu|豆腐職人|とうふ しょくにん|食|2|tofu|band|apron|大豆をしぼった豆乳を、にがりで固めて豆腐にする。|まだ暗い早朝に起きて、開店までに何百丁もつくる。|○なし|豆腐店や工場で修業する。自分の店を開くには保健所の許可がいる。|121|食集|工店
+waga|和菓子職人|わがし しょくにん|食|2|waga|band|apron|あんや餅を使い、季節の花や風景を小さな菓子で表す。|6月ならあじさい。来月の季節を先取りして形を考える。|○なし|製菓の専門学校で学ぶか、店で修業する。|121|食絵集|店工
+kyu|給食調理員|きゅうしょく ちょうりいん|食|1|ladle|band|apron|学校や病院で、何百人分もの食事を時間どおりにつくる。|大きな釜を、長いへらで全身を使って混ぜる。|○なし|採用されてから覚えられる。調理師免許を求める職場もある。|231|食動|学病
+shoku|食品開発の技術者|しょくひん かいはつの ぎじゅつしゃ|食|2|flask|none|coat|新しい食品の味、保存の方法、安全性を研究する。|冷凍しても麺のコシが残る配合を、何十通りも試す。|○なし|大学などで食品、化学、農学を学んで食品会社に入る人が多い。|211|食数集|研工
+nurse|看護師|かんごし|命|1|stetho|none|coat|病気やけがの人の体調を見守り、治療と生活を支える。|小さな顔色の変化に気づき、すぐ医師に伝える。|●看護師免許（国家資格）|高校のあと、大学や専門学校で3年以上学び、国家試験を受ける。|321|話動|病
+gishi|義肢装具士|ぎし そうぐし|命|3|leg|none|work|失った手足の代わりになる義足や、体を支える装具をつくる。|使う人に歩いてもらい、ミリ単位で形を直す。|●義肢装具士（国家資格）|高校のあと、養成校で3年以上学び、国家試験を受ける。|321|機集話|病工
+shino|視能訓練士|しのう くんれんし|命|3|eye|none|coat|目の検査をし、見え方に困っている人の訓練を助ける。|小さな子が飽きないよう、声をかけながら視力を測る。|●視能訓練士（国家資格）|高校のあと、養成校で3年以上学び、国家試験を受ける。|321|話集|病
+kogaku|臨床工学技士|りんしょう こうがくぎし|命|3|wave|none|coat|人工心肺や透析など、命を支える医療機器を動かし、守る。|手術中、止まった心臓の代わりに動く機械を操作する。|●臨床工学技士（国家資格）|高校のあと、養成校で3年以上学び、国家試験を受ける。|221|機集|病
+kyukyu|救急救命士|きゅうきゅう きゅうめいし|命|2|ambu|helm|work|救急車で駆けつけ、病院に着くまでの命をつなぐ。|出動の連絡から1分ほどで、救急車を走らせる。|●救急救命士（国家資格）|養成校で学ぶか、消防署で救急の経験を積んで国家試験を受ける。|333|動話乗|町病
+gengo|言語聴覚士|げんご ちょうかくし|命|3|bubble|none|coat|話す、聞く、食べることが難しい人の練習を支える。|病気で言葉が出にくい人と、絵カードで会話を練習する。|●言語聴覚士（国家資格）|高校のあと、大学や専門学校で学び、国家試験を受ける。|311|話本|病
+yaku|薬剤師|やくざいし|命|1|pill|none|coat|薬を正しく用意し、飲み方や飲み合わせを確かめて渡す。|2つの病院の薬が重なっていないかを見つける。|●薬剤師免許（国家資格）|6年制の薬学部を卒業して、国家試験を受ける。|311|数話集|店病
+shobo|消防官|しょうぼうかん|守|1|flame|helm|work|火事を消し、災害や事故の現場で人を助ける。|出動がない日も、重い装備を着けて訓練する。|△資格はいらないが、採用試験に合格する|試験に合格したあと、消防学校で半年ほど訓練を受ける。|333|動乗|町
+kaiho|海上保安官|かいじょう ほあんかん|守|3|ship|cap|work|巡視船や航空機で、海の安全を守り、遭難した人を助ける。|夜の荒れた海で、流された船を探す。|△資格はいらないが、海上保安学校などに入る|海上保安学校や海上保安大学校で学ぶ。学費はかからず、給料が出る。|233|空乗動|野道
+kaso|科捜研の鑑定員|かそうけんの かんていいん|守|3|lens|none|coat|事件や事故の現場に残った物を、科学の力で調べる。|服に付いた小さな繊維から、手がかりを探す。|○なし|大学で化学、生物、物理などを学び、警察の採用試験を受ける。|111|数集|研
+roki|労働基準監督官|ろうどう きじゅん かんとくかん|守|3|clip|none|suit|会社や工場を訪ね、働く人の安全と権利が守られているか調べる。|工場に入り、危ない機械に安全カバーがあるか確かめる。|△資格はいらないが、国の採用試験に合格する|大学卒業くらいのレベルの採用試験を受ける人が多い。|322|話本|社町
+kasai|家庭裁判所調査官|かてい さいばんしょ ちょうさかん|守|3|scale|none|suit|家族の争いや少年事件で、本人の話を聞いて背景を調べる。|親が離婚する子どもに会い、その子の気持ちを聞く。|△資格はいらないが、裁判所の採用試験に合格する|採用されたあと、約2年の研修を受けて調査官になる。|311|話本|社
+secu|サイバーセキュリティの専門家|さいばー せきゅりてぃの せんもんか|守|2|lock|head|plain|ネットの攻撃から、会社や人の大切な情報を守る。|あやしい通信を見つけ、侵入の手口を突き止める。|○なし|ITを学んで会社に入り、経験を積む。攻撃の技術も知る必要がある。|211|数集機|社
+daiku|大工|だいく|建|1|saw|band|work|木を切り、組み立てて、家や建物の骨組みから内装までつくる。|ずれのないよう、木のくせを読んで組み合わせる。|○なし|工務店などに入り、現場で数年かけて技術を身につける。|233|機動集|町
+sakan|左官|さかん|建|2|kote|band|work|土やしっくい、モルタルを、こてで壁や床に美しく塗る。|乾いて固まる前に、一気に平らに仕上げる。|○なし|見習いとして働き、こての使い方を体で覚える。|132|機動絵|町
+denki|電気工事士|でんき こうじし|建|1|bolt|helm|work|建物に電線を通し、照明やコンセントを使えるようにする。|天井裏に入って、何本もの電線を間違えずにつなぐ。|●電気工事士（国家資格）|年齢の制限がないので、高校生で取る人もいる。|222|機集|町
+haikan|配管工|はいかんこう|建|2|pipe|helm|work|水やガスが通る管を、建物の中や地面の下につなぐ。|水を流し、つなぎ目から1滴も漏れないか確かめる。|△工事の種類によって資格がいる|会社に入って現場で学びながら、必要な資格を取る。|132|機動|町
+ishi|石工|いしく|建|3|stone|band|work|石を切り、彫り、磨いて、墓石や石垣、灯ろうをつくる。|石の目を読み、たたく場所を決めてから割る。|○なし|石材店で修業する。香川の庵治石のような石の産地で働く人もいる。|132|機集絵|工町
+ido|井戸を掘る人（さく井工）|いどを ほるひと（さくせいこう）|建|3|drill|helm|work|機械で地面を深く掘り、地下水や温泉をくみ上げる井戸をつくる。|掘り出した土の色で、水のある層が近いかを読む。|○なし|会社に入り、機械の動かし方と地質の知識を学ぶ。|133|機動空|町野
+toki|陶磁器製造|とうじき せいぞう|建|2|pot|band|apron|土をこね、形をつくり、窯で焼いて、皿やどんぶりにする。|1200度をこえる窯の温度を、何時間も見守る。|○なし|窯元や工場に入るか、学校で陶芸を学ぶ。|121|絵集|工
+eleva|エレベーター据付工|えれべーたー すえつけこう|建|3|lift|helm|work|建物の中に、レールとかごを組み立てて設置する。|高いビルの縦穴の中で、レールのゆがみを直す。|○なし|会社に入って研修と現場で学び、安全の講習を受ける。|132|機動集|町
+truck|トラックドライバー|とらっく どらいばー|運|1|truck|cap|work|食べ物から機械まで、あらゆる物を必要な場所へ届ける。|荷物がくずれないよう、積む順番を考える。|●車の大きさに合った運転免許|免許を取って運送会社に入る。大きな車ほど上の免許がいる。|122|乗動|道
+senin|船員|せんいん|運|3|anchor|cap|work|貨物船や客船を動かし、荷物や人を海の向こうへ運ぶ。|数か月を船で過ごし、仲間と交代で見張りをする。|△航海士や機関士には海技士の免許がいる|海の学校（高専、大学、海上技術学校など）で学ぶ人が多い。|223|乗空機|道野
+kowan|港湾荷役作業員|こうわん にやく さぎょういん|運|3|crane|helm|work|港に着いた船から、荷物やコンテナを積みおろす。|高いクレーンから、大きな箱を決まった場所にぴたりと置く。|△クレーンなどの運転には資格がいる|港の会社に入り、働きながら機械の資格を取る。|233|乗動機|道
+tsukan|通関士|つうかんし|運|3|stamp|none|suit|外国と物をやり取りするための書類をつくり、税金を計算する。|品物が何に分類されるか、分厚い表で確かめる。|●通関士（国家資格）|試験に合格し、通関業の会社などで働く。学歴の条件はない。|211|数本集|社道
+kansei|航空管制官|こうくう かんせいかん|運|3|tower|head|suit|無線で飛行機に指示を出し、空の安全な順番をつくる。|英語で何機もの飛行機と話し、間隔を保つ。|△資格はいらないが、国の採用試験に合格する|採用されたあと、航空保安大学校などで訓練を受ける。|311|乗空話|道
+dispa|飛行機の運航管理者|ひこうきの うんこう かんりしゃ|運|3|route|head|suit|天気や燃料を計算し、飛行機の通り道と高さの計画をつくる。|台風を避ける道を考え、機長と相談して決める。|●運航管理者（国家資格）|航空会社に入り、経験を積んでから試験を受ける。|211|乗空数|道社
+densha|電車運転士|でんしゃ うんてんし|運|2|train|cap|suit|何百人もの乗客を乗せ、時刻どおりに安全に走らせる。|秒単位の時刻表を見ながら、ぴたりと停車する。|●動力車操縦者の運転免許（国家資格）|鉄道会社で駅員や車掌を経験してから、免許を取ることが多い。|211|乗集|道
+ryoshi|漁師（沿岸漁業）|りょうし（えんがん ぎょぎょう）|自|2|fish|straw|work|陸に近い海で、網や釣りで魚や貝をとる。|夜明け前に港を出て、潮の流れを読んで網を入れる。|△船の操縦には免許がいる|漁師に弟子入りしたり、漁協の研修を受けたりする。|133|空生動|野
+yasai|ハウス野菜農家|はうす やさい のうか|自|2|negi|straw|work|温室で、ねぎやトマト、きゅうりを一年を通して育てる。|センサーで温度と水分を見て、窓や水やりを調節する。|○なし|農業高校や農業大学校、農家での研修で学ぶ。|132|生食空|野
+jui|獣医師|じゅういし|自|2|paw|none|coat|ペットや牛、豚、動物園の動物の病気を治し、防ぐ。|言葉を話せない動物の、しぐさから痛い場所を探す。|●獣医師免許（国家資格）|6年制の獣医学の学部を卒業して、国家試験を受ける。|322|生集話|病野
+suizoku|水族館の飼育員|すいぞくかんの しいくいん|自|3|penguin|cap|work|魚や海の動物の世話をし、健康と水の状態を管理する。|えさの魚を毎朝何十キロも切り分ける。|○なし|水産や生物を学ぶ人が多い。水槽に潜るには潜水士の免許がいる。|232|生動空|学
+kyusha|厩舎スタッフ|きゅうしゃ すたっふ|自|3|horse|cap|work|競走馬の食事、掃除、運動を担当し、体調を整える。|足をさわって、わずかな熱や腫れに気づく。|○なし|牧場で経験を積む。中央競馬では競馬学校で学んでから働く。|133|生動|野
+ringyo|林業の作業員|りんぎょうの さぎょういん|自|3|tree|helm|work|木を植え、育て、切って、山と森を守る。|倒す方向を決め、声をかけ合って大きな木を切る。|△チェーンソーを使うには講習がいる|森林組合や会社に入り、研修を受けながら働く。|133|空動機|野
+ranger|自然保護官（レンジャー）|しぜん ほごかん|自|3|mount|cap|work|国立公園の自然を守り、訪れる人とのルールをつくる。|登山道を歩いて、壊れた場所や動植物の変化を記録する。|△資格はいらないが、国の採用試験に合格する|国家公務員の試験に合格し、環境省に入る。|223|空生動|野社
+sensui|潜水士|せんすいし|自|3|dive|mask|work|水の中で、港の工事や船の修理、調査をする。|にごった海の底で、手さぐりで作業を進める。|●潜水士免許（国家資格）|免許を取り、潜水の会社などに入って経験を積む。|133|空動機|野道
+inu|犬の訓練士|いぬの くんれんし|自|3|dog|cap|plain|家庭犬や警察犬などに、合図や役割を教える。|できた瞬間にほめる。そのタイミングがいちばん大切。|●民間の団体が認める訓練士の資格|訓練所に見習いとして入り、世話をしながら学んで試験を受ける。|233|生動話|町
+kanban|看板制作|かんばん せいさく|伝|2|sign|cap|work|店や駅の看板をデザインし、つくって取り付ける。|車から一瞬で読めるよう、文字の大きさを決める。|△電気や高い所の工事には資格がいる|看板の会社に入る。デザインを学んだ人もいる。|222|絵機|工町
+hanabi|花火師|はなびし|伝|3|hanabi|helm|work|花火の玉を手作業でつくり、大会で安全に打ち上げる。|火薬の粒の並べ方で、空に開く色と形を決める。|○なし|花火の会社に入る。火薬を扱う資格や手帳を、働きながら取る。|133|絵空集|工野
+shomei|舞台照明スタッフ|ぶたい しょうめい すたっふ|伝|3|spot|cap|plain|劇やライブの場面に合わせて、光の色と動きをつくる。|役者のせりふに合わせ、0.5秒のずれもなく光を変える。|○なし|専門学校で学ぶか、照明の会社に入って現場で覚える。|221|音絵機|舞
+anime|アニメーター|あにめーたー|伝|2|pencil|none|plain|絵を少しずつ変えて何枚も描き、動いて見えるようにする。|風で髪がゆれる数秒のために、何十枚も描く。|○なし|絵の力を示す作品を用意して、制作会社に応募する。|111|絵集|社舞
+henshu|本の編集者|ほんの へんしゅうしゃ|伝|2|book|none|plain|本の企画を立て、作者と相談しながら1冊に仕上げる。|原稿を最初に読む人として、「ここが面白い」と伝える。|○なし|出版社や編集の会社に入る人が多い。|311|本話|社
+rokuon|録音エンジニア|ろくおん えんじにあ|伝|3|mic|head|plain|歌や演奏を録り、音の大きさや響きを整えて作品にする。|声と楽器がぶつからないよう、音を1つずつ調節する。|○なし|音響の専門学校で学び、スタジオの助手から始める人が多い。|211|音機集|舞
+shuwa|手話通訳者|しゅわ つうやくしゃ|伝|3|hand|none|suit|手話と声の言葉を訳し、耳の聞こえない人と聞こえる人をつなぐ。|病院に付きそい、医師の説明を正確に伝える。|△「手話通訳士」などの試験がある|地域の講座などで何年も学び、試験や登録をへて活動する。|311|話本|町病
+grap|グラフィックデザイナー|ぐらふぃっく でざいなー|伝|1|palette|none|plain|ポスターや包装、メニューなど、伝わる見た目をつくる。|文字を1ミリ動かしては、離れて見直す。|○なし|美術やデザインの学校で学び、作品を見せて応募する人が多い。|211|絵集|社
+ai|AIエンジニア|えーあい えんじにあ|技|2|chip|none|plain|データから学ぶAIをつくり、サービスや機械に組みこむ。|AIの間違いを集めて、なぜ間違えたかを考える。|○なし|大学などで数学や情報を学ぶ人が多い。独学から入る人もいる。|211|数機集|社研
+uchu|宇宙開発技術者|うちゅう かいはつ ぎじゅつしゃ|技|3|rocket|none|work|ロケットや人工衛星を設計し、つくり、打ち上げて動かす。|宇宙では直しに行けないので、地上で何度も試験する。|○なし|大学や大学院で工学や物理を学び、研究機関や会社に入る。|211|機数空|研工
+kisho|気象予報士|きしょう よほうし|技|3|weather|none|suit|観測のデータを読み、これからの天気を予想して伝える。|雲の動きを見て、大雨の危険を早めに知らせる。|●気象予報士（国家資格）|試験に年齢の制限はなく、小中学生の合格者もいる。|211|空数話|社舞
+robo|産業用ロボット開発|さんぎょうよう ろぼっと かいはつ|技|3|arm|none|work|工場で、組み立てや溶接をするロボットをつくる。|卵を割らずにつかめる、ちょうどよい力を探る。|○なし|大学や高専で機械、電気、情報を学ぶ人が多い。|211|機数|研工
+choko|調香師|ちょうこうし|技|3|perfume|none|coat|何千種類もの香りの材料を組み合わせ、新しい香りをつくる。|「雨上がりの森」のような言葉を、香りに変える。|○なし|化学などを学び、香料や化粧品の会社で訓練を積む。|111|集数絵|研
+actu|アクチュアリー|あくちゅありー|技|3|graph|none|suit|事故や病気が起こる確率を計算し、保険や年金の仕組みをつくる。|100年先まで約束を守れるか、数学で確かめる。|●専門の団体の試験に合格する|大学で数学などを学び、会社で働きながら試験を受ける人が多い。|211|数集|社
+hoiku|保育士|ほいくし|支|1|block|none|apron|小さな子どもの生活と遊びを支え、成長を見守る。|泣いている理由を、表情と前後の様子から考える。|●保育士（国家資格）|大学や専門学校で学ぶか、国家試験に合格する。|332|話動音|病
+kaigo|介護職員|かいご しょくいん|支|1|wheel|none|plain|お年寄りや障害のある人の、食事や入浴、移動を助ける。|全部手伝わず、「自分でできること」を見守る。|○なし|施設で働きながら研修や資格を重ねていける。|331|話動|病
+sc|スクールカウンセラー|すくーる かうんせらー|支|2|heart|none|plain|学校で、生徒や保護者、先生の悩みを聞いて一緒に考える。|すぐに答えを出さず、まず最後まで聞く。|●公認心理師や臨床心理士など|大学と大学院で心理学を学び、資格を取る人が多い。|311|話本|学
+nihongo|日本語教師|にほんご きょうし|支|3|aiu|none|plain|日本語を学びたい外国の人に、言葉と文化を教える。|「は」と「が」の違いを、例文と絵で説明する。|△働く学校によって、登録日本語教員の資格がいる|大学や養成講座で学ぶ。海外で教える人もいる。|311|本話|学
+sogi|葬祭ディレクター|そうさい でぃれくたー|支|2|flower|none|suit|亡くなった人とのお別れの式を、家族と相談して整える。|悲しみの中にいる家族の話を、急がせずに聞く。|○なし|葬儀の会社に入って経験を積む。技能を認める試験がある。|321|話集|町
+kyoshi|中学校の先生|ちゅうがっこうの せんせい|支|1|board|none|suit|授業をし、学級や部活動、進路を通して生徒の成長を支える。|授業のあとも、次の日の教材づくりが続く。|●中学校の教員免許|大学で必要な授業を取り、免許を取って採用試験を受ける。|321|本話|学
+shisho|図書館司書|としょかん ししょ|支|2|books|none|apron|本を選び、整理し、調べたい人と本をつなぐ。|「青い表紙の、犬の話」だけを手がかりに本を探す。|●司書の資格|大学や短大の授業、講習で資格を取り、採用試験を受ける。|311|本話集|学
+gakugei|学芸員|がくげいいん|支|3|museum|none|suit|博物館や美術館で、資料を集め、守り、研究して展示する。|古い絵が傷まないよう、光と湿度を管理する。|●学芸員の資格|大学で歴史や美術、生物などを学び、資格を取る。|211|本絵集|学研
+gomi|ごみ収集作業員|ごみ しゅうしゅう さぎょういん|暮|1|bag|cap|work|家や店のごみを決まった日に集め、処理する場所へ運ぶ。|1日に何百か所も回り、危ない物がまざっていないか見る。|○なし|会社や市町に採用されて働く。車を運転する人は免許がいる。|133|動乗|町
+biru|ビル清掃員|びる せいそういん|暮|1|mop|cap|work|病院や会社、駅などを清潔に保ち、建物を長持ちさせる。|床の材料に合わせて、洗剤と機械を使い分ける。|○なし|働きながら覚える。技能を認める国家検定もある。|131|動集|病社
+biyo|美容師|びようし|暮|1|scissors|none|plain|カットやカラー、セットで、その人に似合う髪をつくる。|会話から「なりたい感じ」をつかんで形にする。|●美容師免許（国家資格）|美容学校で2年以上学び、国家試験を受ける。|321|絵話集|店
+piano|ピアノ調律師|ぴあの ちょうりつし|暮|3|piano|none|suit|200本をこえる弦の張りを整え、正しい響きに直す。|コンサートの前、演奏者の好みの音に近づける。|○なし|専門の学校や楽器メーカーの養成所で学ぶ人が多い。|211|音集機|町舞
+shinkan|新幹線などの車両清掃|しんかんせん などの しゃりょう せいそう|暮|3|spray|cap|work|折り返しの短い時間で、車内を次の乗客のために整える。|チームで分担し、数分で座席と床、テーブルをきれいにする。|○なし|清掃の会社に入り、動きの手順を練習する。|131|乗動|道
+seri|せり人|せりにん|暮|3|gavel|cap|work|市場で魚や野菜の値段を、買い手の合図を見て決めていく。|指の形で示される値段を、一瞬で読み取る。|●市場ごとの登録や試験|市場の会社に入り、経験を積んでから試験を受ける。|322|話数食|店町
+shoe|シューフィッター|しゅー ふぃったー|暮|3|shoe|none|suit|足を測り、その人の足に合う靴を選んで調整する。|左右で違う足の形に合わせて、中敷きを足す。|△民間の資格がある|靴の店で働きながら、講座を受けて資格を取る。|321|話集絵|店
+`;
+// つながり: a b 理由
+const EDGES=`
+udon shoyu つゆのしょうゆ
+udon neri うどんにのせる具
+udon yasai 薬味のねぎ
+udon toki どんぶり
+udon kanban 店の看板
+udon seri 市場で決まる食材の値段
+shoyu tofu 大豆を使う仲間
+shoyu shoku 発酵と味の研究
+shoyu truck 工場から店へ
+neri ryoshi 材料の魚
+neri robo 工場の機械
+tofu kyu 給食の材料
+tofu waga 豆と小豆の職人どうし
+waga grap 箱や包み紙
+waga gakugei 昔の菓子の型や記録
+kyu kyoshi 同じ学校を支える
+kyu yasai 野菜を届けてもらう
+shoku choko 味と香りの開発
+shoku ai 味のデータの分析
+nurse kyukyu 病院での引きつぎ
+nurse yaku 患者の薬
+nurse kaigo お年寄りの体調
+nurse biru 病院の清潔
+gishi robo 動く義手や義足
+gishi shoe 足に合う形
+gishi kaigo 歩く練習を支える
+shino kogaku 検査と医療の機械
+shino hoiku 子どもの目の検査
+kogaku denki 止められない電気
+kogaku nurse 手術のチーム
+kyukyu shobo 同じ消防署
+kyukyu dispa 時間と道すじの判断
+gengo shuwa 伝わることを支える
+gengo sc 子どもの言葉と心
+gengo kaigo 安全に食べる工夫
+yaku choko 化学の知識
+yaku jui 動物の薬
+shobo inu 災害救助犬
+shobo hanabi 花火大会の安全
+shobo denki 火事を防ぐ設備
+kaiho sensui 海の中での救助
+kaiho kisho 海の天気
+kaiho senin 船の安全
+kaso kasai 事実を確かめる
+kaso choko においや成分の分析
+kaso secu デジタルの手がかり
+roki truck 働く時間を守る
+roki daiku 工事現場の安全
+roki eleva 高い所の安全
+kasai sc 子どもの気持ちを聞く
+secu ai あやしい通信を見つける
+secu actu 危険の大きさを計算する
+daiku sakan 壁を仕上げる
+daiku ringyo 家になる木
+daiku denki 家に電気を通す
+sakan haikan 同じ現場で働く
+sakan gakugei 古い建物の修理
+haikan ido くんだ水を運ぶ
+haikan toki トイレや洗面台も焼き物
+ishi gakugei 石垣や石像の保存
+ishi sogi お墓
+ishi sakan 日本の伝統の技
+ido yasai 畑の水
+ido ranger 地下水と自然
+toki gakugei 焼き物の展示
+eleva biru 同じビルを守る
+eleva robo 機械の動きを制御
+truck kowan 港で荷物を受け取る
+truck gomi 道を走って町を支える
+senin kowan 荷物の積みおろし
+senin tsukan 船で着いた輸入品
+tsukan seri 外国から来た食べ物
+tsukan shoku 輸入する食品の材料
+kansei dispa 飛行機の通り道
+kansei densha 時刻と間隔を守る
+dispa kisho 空の天気
+dispa uchu 通り道を計算する
+densha shinkan 走る前の車内
+densha kanban 駅の案内
+ryoshi seri とれた魚を売る
+ryoshi sensui 海で働く
+yasai gomi 生ごみから肥料
+jui kyusha 馬の健康
+jui suizoku 海の動物の診察
+jui inu 犬の健康
+suizoku gakugei 展示と研究
+suizoku sensui 水槽にもぐる
+kyusha truck 馬を運ぶ車
+kyusha inu 動物と息を合わせる
+ringyo ranger 森を守る
+ringyo henshu 紙の本のもとは木
+ranger kisho 山の天気
+kanban grap 見やすい文字と色
+hanabi shomei 光で見せる
+hanabi kisho 風と雨の予報
+shomei rokuon 同じ舞台をつくる
+shomei piano コンサートの準備
+anime rokuon 声と音を入れる
+anime ai 絵の作業を助ける道具
+anime henshu 原作になる本
+henshu grap 本の表紙
+henshu shisho 本を読者へ
+rokuon piano ピアノの録音
+shuwa kyoshi 授業の通訳
+shuwa kasai 話を正確に聞く場
+ai robo ロボットの頭脳
+uchu kisho 気象衛星
+uchu robo 宇宙で動くロボット
+actu kisho 災害の確率
+actu kaigo 長生きと年金
+hoiku kyu 園の給食
+hoiku kyoshi 成長のバトン
+sc kyoshi 同じ学校を支える
+nihongo kyoshi 外国から来た生徒
+nihongo shisho やさしい日本語の本
+nihongo nurse 外国から来た看護師
+sogi biyo 最後の身じたく
+shisho gakugei 資料を残す
+gomi biru 出たごみの行き先
+biyo shomei 舞台のヘアメイク
+shinkan biru 清掃の技
+biyo choko シャンプーの香り
+shoe biyo その人に合うものを選ぶ
+shoe kaigo 歩きやすい靴
+seri truck 朝いちばんの配送
+`;
+const MORE=`
+2|パン職人|ぱん しょくにん|食|1|bread|ba|粉をこねて発酵させ、いろいろなパンを焼く。朝がとても早い。|○|a|121|食集|店工
+3|パティシエ||食|2|cake|ba|ケーキや焼き菓子を、味も見た目も考えてつくる。|○|e|121|食絵集|店工
+5|乳製品製造|にゅうせいひん せいぞう|食|3|milk|cw|牛乳からチーズやヨーグルト、バターをつくる。|○|a|121|食|工
+7|冷凍食品製造|れいとう しょくひん せいぞう|食|3|ice|cw|料理を急いで凍らせ、おいしさを保った食品をつくる。|○|a|121|食|工
+8|そうざい製造|そうざい せいぞう|食|2|bento|ba|店で売るおかずや弁当を、決まった時間までにつくる。|○|a|121|食動|工店
+9|日本酒づくり（杜氏・蔵人）|にほんしゅづくり（とうじ・くらびと）|食|3|sake|bw|米とこうじ、水から日本酒をつくる。発酵の温度を見守る。|○|a|121|食集|工
+10|みそ製造|みそ せいぞう|食|3|jar|cw|大豆にこうじと塩を合わせ、長い時間をかけてみそにする。|○|a|121|食集|工
+12|ハム・ソーセージ製造|はむ・そーせーじ せいぞう|食|3|ham|cw|肉に味をつけ、いぶしたりゆでたりして加工する。|○|a|121|食|工
+13|ワイン製造|わいん せいぞう|食|3|wine|cw|ぶどうの出来を見きわめ、しぼって発酵させる。|○|a|122|食空集|工野
+14|ビール製造|びーる せいぞう|食|3|beer|cw|麦とホップから、味のそろったビールをつくる。|○|a|121|食機|工
+15|缶詰・レトルト食品製造|かんづめ・れとると しょくひん せいぞう|食|3|can|cw|食べ物を容器に詰めて熱を加え、長く保存できるようにする。|○|a|121|食機|工
+16|漬物製造|つけもの せいぞう|食|3|jar|bw|野菜を塩やぬかで漬け、味をなじませて仕上げる。|○|a|121|食|工
+18|ガラス食器製造|がらす しょっき せいぞう|製|3|glass|bw|真っ赤に溶けたガラスに息を吹きこみ、器の形にする。|○|a|121|絵集|工
+19|プラスチック成形|ぷらすちっく せいけい|製|3|gear|cw|溶かしたプラスチックを型に入れ、部品や容器をつくる。|○|a|121|機|工
+20|建築設計技術者|けんちく せっけい ぎじゅつしゃ|建|2|plan|-s|建物の形や部屋、強さを考えて、図面にまとめる。|△自分で設計をまかされるには建築士の資格がいる|b|211|絵数|社
+21|建築工事の現場監督|けんちく こうじの げんば かんとく|建|2|plan|hw|建物の工事が、安全に予定どおり進むよう指揮をとる。|△現場の責任者になるには資格がいる|b|322|話機|町
+22|土木設計技術者|どぼく せっけい ぎじゅつしゃ|建|3|plan|-s|道路や橋、トンネルを、地形に合わせて設計する。|○|b|211|数|社
+23|土木工事の現場監督|どぼく こうじの げんば かんとく|建|2|cone|hw|道路や橋の工事で、人と機械と日程をまとめる。|△現場の責任者になるには資格がいる|b|323|話機|町野
+24|測量士|そくりょうし|建|2|level|hw|機械を使って土地の形や高さを正確に測り、図にする。|●測量士などの資格（国家資格）|h|223|数空|町野
+25|CADオペレーター|きゃど おぺれーたー|建|2|laptop|-p|コンピュータで、建物や機械の図面を正確に描く。|○|e|111|絵機集|社
+27|型枠大工|かたわく だいく|建|3|saw|hw|コンクリートを流しこむための型を、木などで組み立てる。|○|a|133|機動|町
+28|鉄筋工|てっきんこう|建|3|rebar|hw|コンクリートの中に入れる鉄の棒を、図面どおりに組む。|○|a|133|動|町
+29|鉄骨工|てっこつこう|建|3|rebar|hw|ビルの骨組みになる鉄の柱やはりを、つくって組み立てる。|△溶接などの作業には講習がいる|h|132|機動|工町
+30|とび職|とびしょく|建|2|scaf|hw|高い所に足場を組み、建物の骨組みを立てる。|△作業の種類によって講習がいる|h|133|動|町
+31|建設機械オペレーター|けんせつ きかい おぺれーたー|建|2|digger|hw|ショベルカーなどを動かし、土を掘ったり運んだりする。|●機械に合った免許や講習|h|123|乗機|町
+32|建設作業員|けんせつ さぎょういん|建|1|cone|hw|工事現場で、資材を運び、土をならし、工事全体を支える。|○|a|133|動|町
+36|舗装工|ほそうこう|建|3|road|hw|道路にアスファルトをしき、平らに固める。|○|a|133|動機|町道
+37|ブロック積み職人|ぶろっくづみ しょくにん|建|3|brick|bw|ブロックやれんがを水平に積み、塀や壁をつくる。|○|a|133|動集|町
+38|タイル職人|たいる しょくにん|建|3|tile|bw|壁や床に、タイルをすき間なく美しくはる。|○|a|122|絵集|町
+40|建築板金工|けんちく ばんきんこう|建|3|roof|hw|金属の板を切って曲げ、屋根や雨どいを取り付ける。|○|a|133|機動|町
+41|サッシ取付工|さっし とりつけこう|建|3|window|hw|窓わくやドアを、ぴったり閉まるように取り付ける。|○|a|132|機動|町
+42|内装工|ないそうこう|建|2|roller|bw|壁紙や床材をはり、部屋の中を仕上げる。|○|a|122|絵集|町
+43|建築塗装工|けんちく とそうこう|建|2|roller|hw|建物にペンキを塗り、さびや雨から守る。|○|a|133|絵動|町
+44|防水工|ぼうすいこう|建|3|umb|hw|屋上や外壁に防水の材料をほどこし、雨もりを防ぐ。|○|a|133|動集|町
+45|保温工事の作業員|ほおん こうじの さぎょういん|建|3|pipe|hw|配管などに材料を巻き、熱が逃げないようにする。|○|a|122|動集|町工
+49|鉄道線路の保守員|てつどう せんろの ほしゅいん|運|3|rail|hw|線路のゆがみやすり減りを調べ、直す。夜の作業が多い。|○|a|133|乗機動|道
+50|送電線の工事員|そうでんせんの こうじいん|建|3|pole|hw|山の中などの高い鉄塔に登り、電線を張って点検する。|○|h|133|空動機|野
+51|解体工|かいたいこう|建|3|hammer|hw|古い建物を安全に壊し、使える材料を分ける。|△作業によって講習がいる|h|133|動機|町
+52|ホテル・旅館の支配人|ほてる・りょかんの しはいにん|店|3|hotel|-s|働く人をまとめ、泊まる人が心地よく過ごせる宿をつくる。|○|f|311|話|店
+53|銀行の支店長|ぎんこうの してんちょう|商|3|money|-s|支店の仕事全体に責任をもち、地域の会社や人を支える。|○|f|311|話数|社
+54|デパート店員|でぱーと てんいん|店|1|shopbag|-s|お客さんの希望を聞いて、合う品物をすすめる。|○|a|321|話|店
+55|スーパー店長|すーぱー てんちょう|店|2|cart|-a|品ぞろえや働く人の予定を決め、店全体を動かす。|○|f|321|話数|店
+56|スーパーのレジ係|すーぱーの れじがかり|店|1|regi|-a|品物の会計を、速く正確に、感じよく行う。|○|a|321|話|店
+57|スーパー店員|すーぱー てんいん|店|1|cart|-a|品物を並べ、値段をつけ、売り場を見やすく整える。|○|a|221|食動|店
+58|商社の営業|しょうしゃの えいぎょう|商|2|globe|-s|世界の国から品物や材料を買い、必要な会社に売る。|○|b|311|話数|社
+59|住宅・不動産の営業|じゅうたく・ふどうさんの えいぎょう|商|1|house|-s|家や土地をさがす人に、希望に合う物件を紹介する。|△契約の説明には宅地建物取引士の資格がいる|h|312|話|社町
+60|自動車の営業|じどうしゃの えいぎょう|店|1|car|-s|お客さんのくらしに合う車をすすめ、買ったあとも相談にのる。|△運転免許がいることが多い|a|311|乗話|店
+61|広告の営業|こうこくの えいぎょう|商|2|mega|-s|会社の「伝えたいこと」を聞き、広告の計画を提案する。|○|a|311|話絵|社
+62|印刷の営業|いんさつの えいぎょう|商|3|doc|-s|本やチラシを刷りたい人と工場をつなぎ、仕上がりまで見届ける。|○|a|311|話本|社
+76|医薬情報担当者（MR）|いやく じょうほう たんとうしゃ（えむあーる）|命|3|pill|-s|薬の効き目や注意点を医師に伝え、使った結果を会社に届ける。|△入社後にMRの認定を受けるのが一般的|b|311|話数|病社
+77|コールセンターの電話係|こーるせんたーの でんわがかり|商|2|phone|ep|電話やチャットで、困っている人の質問に答える。|○|a|311|話|社
+79|花屋の店員|はなやの てんいん|店|1|bouquet|-a|花の手入れをし、使う場面に合う花束をつくる。|○|a|221|絵生|店
+80|電器店の店員|でんきてんの てんいん|店|1|tv|-w|家電のちがいを説明し、くらしに合うものをすすめる。|○|a|321|機話|店
+81|書店員|しょてんいん|店|2|books|-a|本を選んで並べ、読みたい本との出会いをつくる。|○|a|221|本話|店
+82|メガネ販売員|めがね はんばいいん|店|2|glasses|-s|見え方に合うレンズを選び、顔にぴったり合わせる。|○|a|311|話集|店
+83|スポーツ用品店員|すぽーつ ようひん てんいん|店|2|soccer|-p|競技やレベルに合う道具を選ぶ手伝いをする。|○|a|321|動話|店
+84|ホームセンター店員|ほーむせんたー てんいん|店|1|tools|-a|木材や工具、園芸用品の場所と使い方を案内する。|○|a|221|機話|店
+85|ペットショップ店員|ぺっとしょっぷ てんいん|店|2|dog|-a|動物の世話をし、飼い方やえさをアドバイスする。|○|a|221|生話|店
+86|洋服の販売員|ようふくの はんばいいん|店|1|shirt|-p|似合う服や着こなしを提案し、売り場をきれいに見せる。|○|a|321|絵話|店
+87|検針員|けんしんいん|暮|3|meter|cw|家や店を回って、電気やガス、水道の使った量を調べる。|○|a|123|動|町
+88|チェーン店の経営アドバイザー|ちぇーんてんの けいえい あどばいざー|商|3|shop|-s|いくつもの店を回り、売り上げを伸ばす方法を店長と考える。|○|f|312|話数|店社
+90|駅の売店店員|えきの ばいてん てんいん|店|2|ticket|-a|急ぐ乗客に、飲み物や新聞などを手早く売る。|○|a|221|乗話|道店
+91|コンビニ店員|こんびに てんいん|店|1|shop|-a|レジ、品出し、宅配の受付など、たくさんの仕事をこなす。|○|a|221|話動|店
+92|パン屋の店員|ぱんやの てんいん|店|1|bread|ba|焼きたてのパンを並べて売り、店を清潔に保つ。|○|a|221|食話|店
+93|中小企業診断士|ちゅうしょう きぎょう しんだんし|商|3|graph|-s|小さな会社の悩みを調べ、経営をよくする方法を助言する。|●中小企業診断士（国家資格）|g|311|数話|社
+94|経営コンサルタント|けいえい こんさるたんと|商|3|bulb|-s|会社の課題を見つけ、解決の計画を立てて手伝う。|○|b|311|数話|社
+95|お金の相談員（FP）|おかねの そうだんいん（えふぴー）|商|2|coin|-s|家庭のお金の使い方や貯め方、保険を一緒に考える。|△ファイナンシャル・プランナーの資格を取る人が多い|h|311|数話|社
+96|社会保険労務士|しゃかい ほけん ろうむし|商|3|doc|-s|働く人の年金や保険の手続きをし、職場の決まりを整える。|●社会保険労務士（国家資格）|g|211|本数|社
+97|司法書士|しほう しょし|守|3|stamp|-s|家や土地の持ち主の記録など、法律の手続きを代わりに行う。|●司法書士（国家資格）|g|211|本集|社
+98|行政書士|ぎょうせい しょし|守|3|stamp|-s|店を開く許可など、役所に出す書類をつくる。|●行政書士（国家資格）|g|211|本|社
+99|土地家屋調査士|とち かおく ちょうさし|守|3|level|-w|土地の境目や建物を測り、役所の記録に残す。|●土地家屋調査士（国家資格）|g|222|数|町社
+100|翻訳者|ほんやくしゃ|伝|2|book|-p|外国語の文章を、意味と雰囲気をくんで日本語などに直す。|○|b|111|本集|社
+101|通訳者|つうやくしゃ|伝|3|bubble|-s|話された外国語を、その場で別の言葉に変えて伝える。|○|b|311|本話|社
+102|弁護士|べんごし|守|2|scale|-s|法律の知識で、困っている人の権利を守る。|●弁護士（司法試験に合格する）|g|311|本話|社
+103|公認会計士|こうにん かいけいし|商|3|calc|-s|会社のお金の記録が正しいかを、独立した立場で確かめる。|●公認会計士（国家資格）|g|211|数集|社
+104|弁理士|べんりし|守|3|bulb|-s|発明やデザイン、ロゴを、特許などの権利で守る。|●弁理士（国家資格）|g|211|本機|社
+105|税理士|ぜいりし|商|2|calc|-s|税金の計算や申告を手伝い、正しく納められるようにする。|●税理士（国家資格）|g|211|数|社
+106|不動産鑑定士|ふどうさん かんていし|商|3|house|-s|土地や建物の値打ちを、調べて判断する。|●不動産鑑定士（国家資格）|g|212|数|社町
+108|ビル設備の管理員|びる せつびの かんりいん|暮|2|gear|cw|建物の電気や空調、水道を見守り、故障を防ぐ。|○|h|121|機|町
+109|駐車場の管理員|ちゅうしゃじょうの かんりいん|暮|1|car|cw|車を案内し、料金を受け取り、事故がないよう見守る。|○|a|222|乗|町
+112|コック（西洋料理）|こっく（せいよう りょうり）|食|1|pan|ba|フランスやイタリアなどの料理をつくる。ソースが味の決め手。|○|e|131|食動|店
+113|板前（日本料理）|いたまえ（にほん りょうり）|食|2|knife|ba|旬の魚や野菜を使い、だしと包丁の技で料理をつくる。|○|a|131|食集|店
+114|すし職人|すし しょくにん|食|2|sushi|ba|魚を見きわめて仕込み、お客さんの前でにぎる。|○|a|221|食話|店
+116|中華料理人|ちゅうか りょうりにん|食|2|pan|ba|強い火力と大きな中華なべを使い、一気に仕上げる。|○|a|131|食動|店
+117|ハンバーガー店の店長|はんばーがーてんの てんちょう|店|2|burger|cp|働く人の予定や材料を管理し、店を動かす。|○|f|321|食話|店
+118|カフェ店員|かふぇ てんいん|店|1|cup|-a|飲み物や軽食を用意し、くつろげる空間をつくる。|○|a|321|食話|店
+119|ソムリエ||店|3|wine|-s|料理に合うワインを選び、味わい方を伝える。|△民間の資格を取る人が多い|h|311|食話|店
+120|バーテンダー||店|3|glass|-s|大人のお客さんに、飲み物を調合して出し、会話も楽しませる。|○|a|321|食話|店
+121|ラーメン職人|らーめん しょくにん|食|1|udon|ba|スープを何時間も煮こみ、麺と合わせて一杯を仕上げる。|○|a|131|食動|店
+122|旅行会社のカウンター係|りょこう がいしゃの かうんたーがかり|店|2|globe|-s|行きたい場所や予算を聞き、旅の計画と予約を手伝う。|○|a|311|乗話|店
+123|ツアーコンダクター||店|3|flag|-s|団体旅行に付きそい、予定どおり安全に案内する。|●旅程管理主任者の資格（責任者の場合）|h|323|乗話|道町
+124|バスガイド|ばすがいど|店|3|bus|cs|観光バスの中で、景色や歴史を楽しく紹介する。|○|a|322|乗話|道
+125|遊園地スタッフ|ゆうえんち すたっふ|店|2|ferris|cp|乗り物を安全に動かし、お客さんを笑顔で迎える。|○|a|322|話動|町
+126|キャディ||店|3|golf|cw|ゴルフをする人に付きそい、コースや風を読んで助ける。|○|a|333|動空|野
+127|通訳ガイド|つうやく がいど|店|3|flag|-p|外国から来た人に、外国語で日本の名所や文化を案内する。|○|b|323|本話|町
+128|理容師|りようし|店|1|razor|-p|髪を切り、ひげや顔をそって、身だしなみを整える。|●理容師免許（国家資格）|c|321|話集|店
+130|エステティシャン||店|3|lip|-c|肌の手入れなどをして、体と心をすっきりさせる。|○|e|321|話集|店
+131|メイクアップアーティスト||店|3|lip|-p|俳優やモデルなどに化粧をし、場面に合う顔をつくる。|△仕事で人に化粧をするには美容師免許がいる|e|321|絵話|舞店
+132|クリーニング師|くりーにんぐし|暮|2|shirt|-a|布としみの種類を見分け、服を傷めずに洗う。|●クリーニング師免許（都道府県の試験）|g|121|集|店
+133|スポーツインストラクター||店|2|dumb|-p|運動のやり方を教え、楽しく続けられるように応援する。|○|e|332|動話|町
+134|自動車教習所の指導員|じどうしゃ きょうしゅうじょの しどういん|支|2|steer|-s|運転のしかたと交通ルールを、となりに乗って教える。|●教習指導員の資格|h|312|乗話|町
+135|音楽教室の先生|おんがく きょうしつの せんせい|支|2|note|-p|楽器や歌を、その人のレベルに合わせて教える。|○|b|311|音話|町
+136|レンタルビデオ店員|れんたる びでお てんいん|店|3|film|-a|映画や音楽を貸し出し、棚を整える。|○|a|221|音|店
+137|レンタカー店員|れんたかー てんいん|店|2|car|-s|車を貸す手続きをし、返ってきた車を点検、掃除する。|●普通自動車の運転免許|a|322|乗話|店
+138|結婚式のコーディネーター|けっこんしきの こーでぃねーたー|店|3|ring|-s|ふたりの希望を聞き、結婚式の準備を何か月も支える。|○|a|311|話絵|店
+139|家事代行スタッフ|かじ だいこう すたっふ|暮|2|mop|-a|いそがしい家庭などで、掃除や料理を代わりに行う。|○|a|231|食動|町
+141|ネイリスト||店|2|nail|-p|つめを整え、小さな絵や飾りで美しく仕上げる。|△民間の資格を取る人が多い|e|311|絵集|店
+142|児童相談所の相談員|じどう そうだんじょの そうだんいん|支|3|heart|-p|子どもや家庭の心配ごとを聞き、子どもの安全を守る。|△公務員の試験に合格する|d|312|話|社
+143|福祉事務所のケースワーカー|ふくし じむしょの けーすわーかー|支|3|clip|-p|生活に困っている人を訪ね、使える制度につなぐ。|△公務員の試験に合格する|d|312|話|社町
+145|ケアマネジャー||支|2|clip|-p|介護がいる人の希望を聞き、必要なサービスの計画をつくる。|●介護支援専門員の資格|h|312|話|病
+146|ホームヘルパー||支|1|wheel|-a|お年寄りなどの家を訪ね、料理や着がえ、入浴を手伝う。|●介護の研修を修了する|h|331|話動|町
+149|キャリアコンサルタント||支|3|bubble|-s|仕事選びや働き方の悩みを聞き、一緒に道を考える。|△名乗るには国家資格がいる|h|311|話|社学
+150|福祉用具の相談員|ふくし ようぐの そうだんいん|支|3|wheel|-w|車いすやベッドなど、その人に合う道具を選んで届ける。|●指定の講習を修了する|h|322|話機|病町
+151|国家公務員（行政事務）|こっか こうむいん（ぎょうせい じむ）|支|2|parl|-s|国の省庁で、法律や制度の案をつくり、動かす。|△公務員の試験に合格する|d|311|本話|社
+152|市役所などの職員|しやくしょなどの しょくいん|支|1|office|-s|住民の手続きや、まちづくり、防災など幅広い仕事をする。|△公務員の試験に合格する|d|311|話|社
+153|警察官|けいさつかん|守|1|badge|cw|まちを見回り、事件や事故に対応して、人々の安全を守る。|△採用試験に合格する|d|333|動話乗|町
+155|麻薬取締官|まやく とりしまりかん|守|3|lens|-s|違法な薬物を取りしまり、使わないよう呼びかける。|△国の採用試験に合格する|d|322|数|社町
+156|入国警備官|にゅうこく けいびかん|守|3|passport|cw|決まりに反して日本にいる外国人について調べ、対応する。|△国の採用試験に合格する|d|322|本話|社
+157|裁判官|さいばんかん|守|3|scale|-s|双方の言い分と証拠を調べ、法律にもとづいて判断する。|●司法試験に合格する|g|211|本|社
+158|検察官|けんさつかん|守|3|scale|-s|事件を調べ、裁判にかけるかどうかを決める。|●司法試験に合格する|g|311|本話|社
+160|法務教官|ほうむ きょうかん|守|3|board|-s|少年院などで、少年たちの立ち直りを教育で支える。|△国の採用試験に合格する|d|321|話|社
+161|刑務官|けいむかん|守|3|badge|cw|刑務所などの安全を守り、社会に戻るための指導をする。|△国の採用試験に合格する|d|321|話|社
+162|税務署の職員|ぜいむしょの しょくいん|守|3|calc|-s|税金が正しく納められているか、調べたり相談にのったりする。|△国の採用試験に合格する|d|211|数|社
+163|外交官|がいこうかん|支|3|globe|-s|外国との話し合いや、海外にいる日本人の安全を守る仕事をする。|△国の採用試験に合格する|d|311|本話|社
+164|国際公務員|こくさい こうむいん|支|3|globe|-s|国連などで働き、貧困や病気、環境など世界の課題に取り組む。|△多くの場合、大学院を出ていることが条件|b|311|本話|社
+165|陸上自衛官|りくじょう じえいかん|守|2|badge|hw|日本の防衛を担い、災害のときは救助にもあたる。|△採用試験に合格する|d|233|動機|野
+166|海上自衛官|かいじょう じえいかん|守|3|ship|cw|船や航空機に乗り、日本のまわりの海を守る。|△採用試験に合格する|d|233|乗動|野
+167|航空自衛官|こうくう じえいかん|守|3|plane|cw|航空機やレーダーを使って、日本の空を守る。|△採用試験に合格する|d|222|乗空|道
+170|助産師|じょさんし|命|3|baby|-c|赤ちゃんの誕生に立ち会い、お母さんと赤ちゃんを支える。|●助産師免許（国家資格）|c|321|話|病
+172|歯科医師|しか いし|命|1|tooth|-c|虫歯や歯ぐきの病気を治し、歯を守る方法を伝える。|●歯科医師免許（国家資格）|i|311|集話|病
+173|保健師|ほけんし|命|2|heart|-p|病気を防ぐため、地域や会社で健康の相談にのる。|●保健師免許（国家資格）|c|312|話|病社
+174|臨床検査技師|りんしょう けんさ ぎし|命|3|micro|-c|血液や心電図などを調べ、病気を見つける手がかりを出す。|●臨床検査技師（国家資格）|c|211|数集|病
+175|細胞検査士|さいぼう けんさし|命|3|micro|-c|顕微鏡で細胞を見て、がんなどの異常を探す。|●細胞検査士の認定試験|h|111|集|病研
+176|診療放射線技師|しんりょう ほうしゃせん ぎし|命|3|xray|-c|エックス線などで体の中を撮影し、診断を助ける。|●診療放射線技師（国家資格）|c|221|機|病
+178|歯科技工士|しか ぎこうし|命|3|tooth|-c|入れ歯や差し歯を、その人の口に合わせて手づくりする。|●歯科技工士（国家資格）|c|111|集機絵|病工
+179|歯科衛生士|しか えいせいし|命|2|tooth|-c|歯の掃除や歯みがき指導で、虫歯を防ぐ。|●歯科衛生士（国家資格）|c|311|話集|病
+180|理学療法士|りがく りょうほうし|命|2|bone|-c|けがや病気のあと、立つ、歩くなどの動きを取り戻す練習を支える。|●理学療法士（国家資格）|c|331|動話|病
+181|作業療法士|さぎょう りょうほうし|命|3|hand|-c|食事や着がえ、手芸などを通して、その人らしい生活を取り戻す。|●作業療法士（国家資格）|c|321|話集|病
+184|栄養士|えいようし|命|2|apple|-c|栄養のバランスを考えて献立をつくり、食べ方を助言する。|●栄養士免許|c|311|食数|病学
+185|あんまマッサージ指圧師|あんま まっさーじ しあつし|命|2|hand|-c|手で体をもんだり押したりして、こりや痛みをやわらげる。|●専用の免許（国家資格）|c|331|話動|病店
+186|柔道整復師|じゅうどう せいふくし|命|2|bone|-c|骨折やねんざなどを、手術をせずに手当てする。|●柔道整復師（国家資格）|c|331|動話|病
+187|診療情報管理士|しんりょう じょうほう かんりし|命|3|folder|-p|患者の記録を整理し、病院のサービスをよくするために役立てる。|△持っていると有利な資格がある|h|111|数集|病
+188|はり師・きゅう師|はりし・きゅうし|命|3|needle|-c|はりやお灸で体のつぼを刺激し、調子を整える。|●専用の免許（国家資格）|c|311|集話|病店
+190|幼稚園の先生|ようちえんの せんせい|支|1|block|-a|遊びや生活を通して、小さな子の「できた」を育てる。|●幼稚園の教員免許|k|332|話音動|学
+191|小学校の先生|しょうがっこうの せんせい|支|1|board|-p|ほとんどの教科を教え、子どもの成長を毎日見守る。|●小学校の教員免許|k|322|本話動|学
+193|専門学校の先生|せんもん がっこうの せんせい|支|3|board|-s|仕事に役立つ専門の技術や知識を、経験をもとに教える。|△教える分野の経験や資格がいる|f|311|話|学
+195|高校の先生|こうこうの せんせい|支|1|board|-s|専門の教科を教え、進学や就職の相談にのる。|●高校の教員免許|k|311|本話|学
+196|大学の先生|だいがくの せんせい|支|3|hatgrad|-s|新しいことを研究し、学生にも教える。|△博士などの学位がいることが多い|b|211|本数集|学研
+198|路線バスの運転士|ろせん ばすの うんてんし|運|1|bus|cs|決まった道と時刻で、地域の人を安全に運ぶ。|●大型二種の運転免許|h|212|乗話|道
+199|観光バスの運転士|かんこう ばすの うんてんし|運|2|bus|cs|長い道のりを、乗客がゆれを感じにくいよう運転する。|●大型二種の運転免許|h|212|乗|道
+200|タクシー運転手|たくしー うんてんしゅ|運|1|taxi|cs|お客さんを目的地まで、道を選んで安全に送る。|●二種の運転免許|h|312|乗話|道
+201|パイロット||運|3|plane|cs|天気や機体の状態を確かめ、飛行機を操縦する。|●操縦士の資格（国家資格）|h|211|乗空機|道
+202|航海士|こうかいし|運|3|helmw|cs|船の位置と進む方向を決め、安全に目的地へ導く。|●海技士の免許（国家資格）|c|222|乗空|道野
+203|船の機関士|ふねの きかんし|運|3|gear|cw|船のエンジンを動かし、海の上で故障を直す。|●海技士の免許（国家資格）|c|121|乗機|道野
+205|電車の車掌|でんしゃの しゃしょう|運|2|train|cs|ドアを開け閉めし、車内放送をして、乗客の安全を守る。|○|a|321|乗話|道
+206|空港のグランドスタッフ|くうこうの ぐらんど すたっふ|運|2|ticket|-s|搭乗の手続きや案内をし、飛行機を時間どおりに出す。|○|a|321|乗話|道
+207|駅員|えきいん|運|1|ticket|cs|切符の案内、ホームの見守り、困った人の手助けをする。|○|a|322|乗話|道
+208|電車の運行管理|でんしゃの うんこう かんり|運|3|route|es|ダイヤを組み、遅れが出たら運転の順番を組み直す。|○|f|211|乗数|道社
+209|自動車整備士|じどうしゃ せいびし|運|1|tools|cw|車を点検し、故障の原因を見つけて直す。|△整備士の国家資格を取る人が多い|h|121|乗機|工
+210|ガソリンスタンド店員|がそりんすたんど てんいん|店|1|fuel|cw|給油や洗車、タイヤの点検をして、車の安全を助ける。|○|a|223|乗話|店道
+211|道路パトロール隊員|どうろ ぱとろーる たいいん|守|3|cone|hw|道路を車で見回り、落とし物や故障車に対応する。|●普通自動車の運転免許|a|223|乗動|道
+212|タクシーの配車係|たくしーの はいしゃがかり|運|3|phone|ep|電話やアプリの注文を受け、近くのタクシーを向かわせる。|○|a|311|乗話|社
+213|引越し作業員|ひっこし さぎょういん|運|2|box|cw|家具や荷物を傷つけないように包み、新しい家へ運ぶ。|○|a|232|動|町
+217|客室乗務員|きゃくしつ じょうむいん|運|2|plane|-s|飛行機の中で乗客の安全を守り、快適に過ごせるようにする。|○|a|331|乗話|道
+218|航空整備士|こうくう せいびし|運|3|tools|cw|飛ぶ前の飛行機を点検し、小さな異常も見のがさない。|△経験を積んで国家資格を取る|h|122|乗機集|道
+220|新聞記者|しんぶん きしゃ|伝|2|paper|-s|現場に行き、人に話を聞いて、正確な記事を書く。|○|b|322|本話|社町
+221|雑誌記者|ざっし きしゃ|伝|3|paper|-p|テーマを決めて取材し、読みごたえのある記事にまとめる。|○|b|312|本話|社
+223|雑誌の編集者|ざっしの へんしゅうしゃ|伝|3|paper|-p|特集の企画を立て、写真や記事を組み合わせて1冊にする。|○|b|311|本絵話|社
+224|テレビ・ラジオの放送技術者|てれび・らじおの ほうそう ぎじゅつしゃ|伝|3|tv|ep|カメラや音声、電波の機械を動かし、番組を届ける。|△電波をあつかうには無線の資格がいる|e|221|機音|舞
+226|映像編集者|えいぞう へんしゅうしゃ|伝|3|film|-p|撮った映像をつなぎ、音や文字を入れて作品にする。|○|e|111|絵音集|舞社
+227|放送記者|ほうそう きしゃ|伝|3|mic|-s|ニュースの現場を取材し、テレビやラジオで伝える。|○|b|322|本話|舞町
+228|アナウンサー||伝|2|mic|-s|ニュースや番組を、聞き取りやすい声で正しく伝える。|○|b|311|話本|舞
+229|番組ディレクター|ばんぐみ でぃれくたー|伝|3|clap|-p|番組の内容を考え、出演者やスタッフをまとめてつくる。|○|b|322|話絵|舞
+231|アウトドアの指導員|あうとどあの しどういん|自|3|tent|cw|登山やカヌー、スキーなどを、安全に楽しむ方法を教える。|△種目ごとの民間資格がある|h|333|空動話|野
+232|動物園の飼育員|どうぶつえんの しいくいん|自|3|tiger|cw|えさや掃除、観察で動物の健康を守り、魅力を伝える。|○|b|133|生動|野
+233|農業技術者|のうぎょう ぎじゅつしゃ|自|3|wheat|cw|作物の育て方や新しい品種を研究し、農家に伝える。|○|b|222|生数空|野研
+234|庭師・造園工|にわし・ぞうえんこう|自|2|tree|bw|木や石を配置して庭や公園をつくり、枝を整える。|○|a|133|空動絵|野町
+237|競走馬の調教師|きょうそうばの ちょうきょうし|自|3|horse|cp|馬の力を見きわめ、練習の計画を立てて厩舎をまとめる。|●調教師免許|f|323|生|野
+239|トリマー||店|2|comb|-a|犬などの毛を洗って切り、清潔で動きやすい姿に整える。|△民間の資格を取る人が多い|e|121|生絵集|店
+240|水産技術者|すいさん ぎじゅつしゃ|自|3|fish|cw|魚の増やし方や海の環境を調べ、漁業に役立てる。|○|b|222|生数空|研野
+241|林業技術者|りんぎょう ぎじゅつしゃ|自|3|tree|hw|森の木の成長を調べ、育てて使う計画を立てる。|○|b|223|空数|野研
+244|産業用ロボットの設定|さんぎょうよう ろぼっとの せってい|技|3|arm|hw|工場にロボットを置き、動き方を教えこむ。|△動きを教える作業には講習がいる|h|121|機数|工
+245|産業用ロボットの保守|さんぎょうよう ろぼっとの ほしゅ|技|3|arm|cw|ロボットを点検し、止まる前に部品を交換する。|△作業には講習がいる|h|121|機|工
+246|太陽光発電の企画|たいようこう はつでんの きかく|技|3|solar|-s|日当たりや土地を調べ、発電の計画を立てる。|○|a|312|空数|社野
+247|太陽光発電の設計・施工|たいようこう はつでんの せっけい・せこう|建|3|solar|hw|屋根や土地に合わせてパネルを設計し、取り付ける。|△電気の工事には資格がいる|h|133|空機動|町野
+248|太陽光発電のメンテナンス|たいようこう はつでんの めんてなんす|暮|3|solar|hw|パネルや機械を点検し、発電が落ちる原因を探す。|△電気をあつかう作業には資格がいる|h|123|空機|野
+249|フォークリフト運転員|ふぉーくりふと うんてんいん|運|2|fork|hw|重い荷物を持ち上げ、倉庫やトラックに積む。|●フォークリフトの講習修了証|h|122|乗動|工
+250|ネット通販の企画|ねっと つうはんの きかく|商|2|laptop|-p|ネットの店でどんな商品をどう売るかを考える。|○|a|211|絵数|社
+251|ネット通販の運営|ねっと つうはんの うんえい|商|2|cart|-p|注文の受付、発送の手配、質問への返事を行う。|○|a|211|集|社
+252|Webマーケティング|うぇぶ まーけてぃんぐ|商|3|graph|-p|サイトを見る人の動きを分析し、広告や見せ方を改善する。|○|a|211|数絵|社
+253|施設の警備員|しせつの けいびいん|守|1|badge|cw|建物を見回り、出入りする人を確かめて、事故や犯罪を防ぐ。|○|a|222|動|町
+254|学童保育の指導員|がくどう ほいくの しどういん|支|2|ball|-p|放課後の小学生の遊びと生活を見守る。|○|a|332|話動|学
+255|児童指導員|じどう しどういん|支|3|block|-p|施設でくらす子や障害のある子の生活と学びを支える。|△大学で学ぶなど、決められた条件がいる|b|331|話動|病
+256|障害者施設の支援員|しょうがいしゃ しせつの しえんいん|支|2|hand|-p|障害のある人が、自分らしくくらし、働くのを手伝う。|○|a|331|話動|病
+257|老人ホームの相談員|ろうじん ほーむの そうだんいん|支|3|bubble|-p|利用する人や家族の相談にのり、施設との間をつなぐ。|△社会福祉士などの資格がいることが多い|b|311|話|病
+258|看護助手|かんご じょしゅ|命|2|bed|-c|ベッドの準備や食事の手伝いなど、病院の仕事を支える。|○|a|231|話動|病
+259|植物工場の研究者|しょくぶつ こうじょうの けんきゅうしゃ|技|3|lettuce|-c|光や温度を変え、室内で野菜がよく育つ条件を探す。|○|b|111|生数|研
+260|植物工場の設計|しょくぶつ こうじょうの せっけい|技|3|lettuce|-w|野菜を育てる工場の棚や照明、空調を設計する。|○|b|211|機生|社工
+261|植物工場の栽培管理|しょくぶつ こうじょうの さいばい かんり|自|3|lettuce|bw|種まきから収穫まで、室内で野菜の育ちを見守る。|○|a|121|生食|工
+262|起業家|きぎょうか|商|3|flag|-p|新しいアイデアで、自分の会社や店を始める。|○|m|311|話|社
+263|鋳造工|ちゅうぞうこう|製|3|pour|hw|溶かした金属を型に流し、マンホールやエンジンの部品をつくる。|○|a|131|機動|工
+264|鍛造工|たんぞうこう|製|3|anvil|hw|熱した金属をたたいたり押したりして、強い部品にする。|○|a|131|機動|工
+265|金型工|かながたこう|製|3|gear|cw|同じ製品をたくさんつくるための、金属の型を精密につくる。|○|a|121|機集|工
+266|金属プレス工|きんぞく ぷれすこう|製|3|press|cw|金属の板を機械で押し、車の部品などの形にする。|△機械によって講習がいる|h|121|機|工
+267|溶接工|ようせつこう|製|2|spark|hw|高い熱で金属を溶かしてつなぎ、橋や船、機械をつくる。|●溶接の講習や資格|h|121|機集|工町
+268|数値制御の工作機械オペレーター|すうち せいぎょの こうさく きかい おぺれーたー|製|3|gear|cw|プログラムで動く機械を使い、金属を細かく削る。|○|a|121|機数|工
+269|めっき工|めっきこう|製|3|ingot|cw|金属や部品の表面を別の金属でおおい、さびや傷から守る。|○|a|121|機|工
+270|非鉄金属の製錬技術者|ひてつ きんぞくの せいれん ぎじゅつしゃ|製|3|ingot|hw|鉱石から、銅やアルミなどの金属を取り出す方法を管理する。|○|b|121|機数|工
+271|鉄鋼製造オペレーター|てっこう せいぞう おぺれーたー|製|3|pour|hw|巨大な設備を動かし、溶けた鉄から板や棒をつくる。|○|a|121|機|工
+272|非破壊検査技術者|ひはかい けんさ ぎじゅつしゃ|技|3|lens|hw|超音波などを使い、橋や機械を壊さずに中の傷を見つける。|△検査の種類ごとに資格を取る人が多い|h|122|機集|工町
+273|電子機器の組立員|でんし ききの くみたていん|製|2|ic|bw|スマホや家電の小さな部品を、正確に取り付ける。|○|a|111|機集|工
+274|機械設計技術者|きかい せっけい ぎじゅつしゃ|技|2|plan|-w|機械の動き方や部品の形を考え、図面にする。|○|b|211|機数|社
+275|光学機器の組立員|こうがく ききの くみたていん|製|3|camera|bw|カメラや望遠鏡のレンズを、ほこりを避けて組み立てる。|○|a|111|機集|工
+276|自動車の組立員|じどうしゃの くみたていん|製|2|car|cw|流れてくる車体に、決まった順番で部品を付ける。|○|a|131|乗機動|工
+277|工場の機械の組立員|こうじょうの きかいの くみたていん|製|3|gear|cw|工場で使う機械を、図面を見ながら組み立てる。|○|a|121|機|工
+278|はかる機械の組立員|はかる きかいの くみたていん|製|3|meter|bw|温度計やメーターなどを組み立て、正しく測れるか確かめる。|○|a|111|機集|工
+279|半導体技術者|はんどうたい ぎじゅつしゃ|技|3|ic|-c|電子機器の頭脳になる小さな部品を、開発して設計する。|○|b|111|機数|研工
+280|半導体製造|はんどうたい せいぞう|製|3|ic|bc|ほこりのない部屋で、目に見えないほど細かい回路をつくる。|○|a|121|機集|工
+281|倉庫の機械の保守員|そうこの きかいの ほしゅいん|暮|3|gear|cw|荷物を運ぶベルトなど、倉庫の機械を点検して直す。|○|a|121|機|工
+282|自動車技術者|じどうしゃ ぎじゅつしゃ|技|2|car|-w|安全で環境にやさしい車を、考えて試して開発する。|○|b|211|乗機数|研工
+283|精密機器技術者|せいみつ きき ぎじゅつしゃ|技|3|clock|-c|時計や医療機器など、細かく正確な機械を開発する。|○|b|111|機数集|研工
+284|電気技術者|でんき ぎじゅつしゃ|技|2|bolt|-w|発電所やビル、工場の電気の設備を設計し、管理する。|△管理の責任者には資格がいる|b|211|機数|社工
+285|電子機器技術者|でんし きき ぎじゅつしゃ|技|3|ic|-w|スマホや家電の、電子回路を設計する。|○|b|111|機数|研社
+286|電気通信技術者|でんき つうしん ぎじゅつしゃ|技|3|antenna|-w|電話やネットがいつでもつながるように、通信の設備をつくる。|△工事や管理の種類によって資格がいる|b|211|機数|社
+287|家電修理|かでん しゅうり|暮|2|tv|cw|こわれた冷蔵庫や洗濯機の原因を調べ、家で直す。|○|h|222|機話|町
+288|プラント設計技術者|ぷらんと せっけい ぎじゅつしゃ|技|3|factory|-w|石油や薬品をつくる巨大な工場を設計する。|○|b|211|機数|社
+289|医療用画像機器の組立員|いりょうよう がぞう ききの くみたていん|製|3|xray|cw|病院で体の中を写す大きな機械を組み立てる。|○|a|121|機|工
+290|織布工|しょくふこう|製|3|fabric|cw|織機を動かし、糸をたてとよこに組んで布にする。|○|a|121|機|工
+291|染色工|せんしょくこう|製|3|fabric|-a|布や糸を、ねらった色にむらなく染める。|○|a|121|絵集|工
+292|ミシン縫製|みしん ほうせい|製|2|sew|-a|布の部品をミシンで縫い合わせ、服に仕上げる。|○|a|111|集機|工
+293|木材製造|もくざい せいぞう|製|3|log|cw|丸太を切って乾かし、柱や板にする。|○|a|132|機空|工
+294|合板製造|ごうはん せいぞう|製|3|log|cw|うすくむいた木の板を重ねてはり、じょうぶな板にする。|○|a|121|機|工
+295|家具製造|かぐ せいぞう|製|3|chair|-a|木などを加工し、いすや机、たんすを組み立てる。|○|a|121|機絵集|工
+296|糸や布の工場の機械保守|いとや ぬのの こうじょうの きかい ほしゅ|製|3|gear|cw|糸や布をつくる機械を点検し、止まらないようにする。|○|a|121|機|工
+297|紙箱・段ボール製造|かみばこ・だんぼーる せいぞう|製|3|box|cw|紙を切って折り、商品を守る箱や袋をつくる。|○|a|121|機|工
+298|糸をつくるオペレーター|いとを つくる おぺれーたー|製|3|thread|cw|綿や羊毛をほぐし、機械でよって長い糸にする。|○|a|121|機|工
+299|ふすま・障子などの建具職人|ふすま・しょうじなどの たてぐ しょくにん|製|3|window|bw|戸や障子、ふすまを、すっと開くようにつくる。|○|a|121|集絵機|工
+301|靴職人・靴製造|くつ しょくにん・くつ せいぞう|製|3|shoe|-a|革や布を切って縫い、歩きやすい靴に仕上げる。|○|a|121|集絵|工
+302|かばん製造|かばん せいぞう|製|3|bagp|-a|革や布を裁って縫い、じょうぶで使いやすいかばんにする。|○|a|121|集絵|工
+303|漆器職人|しっき しょくにん|製|3|urushi|bw|木の器に漆を何度も塗り重ね、つややかに仕上げる。|○|a|111|絵集|工
+304|ジュエリー職人|じゅえりー しょくにん|製|3|ring|-a|金や銀を加工し、宝石をとめて指輪などをつくる。|○|e|111|絵集|工
+305|医薬品製造|いやくひん せいぞう|製|3|pill|bc|清潔な工場で、決められた量と手順で薬をつくる。|○|a|121|集機|工
+306|生産・品質の管理技術者|せいさん・ひんしつの かんり ぎじゅつしゃ|製|3|clip|-w|むだなく、同じ品質の製品がつくれる方法を考える。|○|b|211|数機|工
+307|タイヤ製造|たいや せいぞう|製|3|tire|cw|ゴムを練り、何枚も重ねて焼き固め、タイヤにする。|○|a|121|乗機|工
+308|化粧品製造|けしょうひん せいぞう|製|3|lip|bc|口紅やクリームの材料を混ぜ、容器に詰める。|○|a|121|集|工
+309|石油精製オペレーター|せきゆ せいせい おぺれーたー|製|3|drum|hw|原油を熱して分け、ガソリンや灯油にする設備を見守る。|△危険物などの資格を取ることが多い|h|121|機|工
+310|化学製品のオペレーター|かがく せいひんの おぺれーたー|製|3|flask|hw|薬品を反応させ、洗剤や塗料などの材料をつくる。|△危険物などの資格を取ることが多い|h|121|機|工
+311|原子力技術者|げんしりょく ぎじゅつしゃ|技|3|atom|hw|原子力発電の設備の設計や安全、放射線の利用を研究する。|○|b|211|機数|研
+312|発電所の運転員|はつでんしょの うんてんいん|暮|3|plug|hw|発電の機械を一日中見守り、電気を切らさないようにする。|○|h|121|機|工
+313|分析化学技術者|ぶんせき かがく ぎじゅつしゃ|技|3|flask|-c|水や食品、材料に何がどれだけふくまれるかを調べる。|○|b|111|数集|研
+314|陶磁器の技術者|とうじきの ぎじゅつしゃ|技|3|pot|-c|土やうわぐすりの配合を研究し、新しい焼き物を開発する。|○|b|111|絵数|研工
+315|ファインセラミックス技術者|ふぁいんせらみっくす ぎじゅつしゃ|技|3|gear|-c|熱に強い特別な焼き物の材料を開発し、電子部品などに使う。|○|b|111|機数|研工
+318|プラスチックなどの開発者|ぷらすちっくなどの かいはつしゃ|技|3|molec|-c|軽い、強い、燃えにくいなど、新しい性質の材料をつくる。|○|b|111|数集|研
+319|バイオテクノロジー技術者|ばいおてくのろじー ぎじゅつしゃ|技|3|dna|-c|微生物や細胞の働きを利用し、薬や食品をつくる。|○|b|111|生数|研
+321|ジェットエンジンの開発者|じぇっと えんじんの かいはつしゃ|技|3|plane|-w|飛行機のエンジンを、軽く強く安全になるよう設計する。|○|b|211|乗機数|研工
+322|システムエンジニア（注文に合わせた開発）|しすてむ えんじにあ（ちゅうもんに あわせた かいはつ）|技|1|laptop|-p|会社の困りごとを聞き、それを解決するシステムを設計する。|○|b|311|機話数|社
+323|プログラマー||技|1|laptop|-p|コンピュータへの命令を書き、アプリやシステムを動かす。|○|b|111|機数集|社
+324|Webサービスの開発者|うぇぶ さーびすの かいはつしゃ|技|2|laptop|-p|ネット上で使うサービスのしくみをつくり、改良を続ける。|○|b|211|機数|社
+325|機械に組みこむシステムの開発者|きかいに くみこむ しすてむの かいはつしゃ|技|3|ic|-p|家電や車の中で動くプログラムをつくる。|○|b|111|機数|社
+326|パソコンソフトの開発者|ぱそこん そふとの かいはつしゃ|技|3|laptop|-p|多くの人が使うソフトを企画し、つくって売り出す。|○|b|211|機数|社
+327|スマホアプリの開発者|すまほ あぷりの かいはつしゃ|技|2|phone|-p|スマホで使うアプリを、使いやすさを考えてつくる。|○|b|211|機絵数|社
+328|ネットワークなどの基盤エンジニア|ねっとわーくなどの きばん えんじにあ|技|3|server|-p|サービスが止まらないように、サーバーや通信の土台をつくる。|○|b|211|機数|社
+329|システムの運用管理者|しすてむの うんよう かんりしゃ|技|3|server|ep|動いているシステムを見守り、異常があればすぐ直す。|○|a|211|機集|社
+330|ITのヘルプデスク|あいてぃーの へるぷですく|技|2|phone|ep|「パソコンが動かない」などの相談に答え、解決する。|○|a|311|機話|社
+332|ITのプロジェクトマネージャ|あいてぃーの ぷろじぇくと まねーじゃ|技|3|clip|-s|大きなシステムづくりで、人と予算と日程をまとめる。|○|f|311|話数|社
+333|データサイエンティスト||技|3|graph|-p|大量のデータから、仕事に役立つ答えや予測を見つける。|○|b|211|数集|社
+334|DXプロデューサー|でぃーえっくす ぷろでゅーさー|技|3|bulb|-s|デジタルの技術で、会社の仕事のやり方を変える計画を立てる。|○|f|311|話機|社
+336|Webデザイナー|うぇぶ でざいなー|伝|2|laptop|-p|見やすく使いやすいサイトの見た目を設計する。|○|e|111|絵機|社
+337|Webディレクター|うぇぶ でぃれくたー|伝|3|laptop|-p|サイトづくりの計画を立て、デザイナーや開発者をまとめる。|○|f|311|話絵|社
+338|動画制作者|どうが せいさくしゃ|伝|2|film|-p|企画から撮影、編集までを行い、伝わる動画をつくる。|○|e|212|絵音|社舞
+339|CG制作者|しーじー せいさくしゃ|伝|3|cube|-p|コンピュータで、映画やゲームの立体的な映像をつくる。|○|e|111|絵機集|社舞
+340|ゲームクリエーター||伝|3|game|-p|物語やルール、絵や音を組み合わせ、新しいゲームをつくる。|○|e|211|絵機数|社
+341|アートディレクター||伝|3|palette|-p|広告や雑誌の見た目の方針を決め、デザイナーたちを導く。|○|f|311|絵話|社
+342|広告デザイナー|こうこく でざいなー|伝|3|palette|-p|商品の魅力が一目で伝わる広告をデザインする。|○|e|211|絵|社
+343|広告ディレクター|こうこく でぃれくたー|伝|3|mega|-s|広告の企画から完成まで、つくる人たちをまとめる。|○|f|311|話絵|社
+345|コピーライター||伝|3|pen|-p|商品や会社のよさを、短く心に残る言葉にする。|○|b|211|本|社
+346|店のディスプレイデザイナー|みせの でぃすぷれい でざいなー|伝|3|window|-p|店の窓や売り場を飾り、足を止めたくなる空間にする。|○|e|222|絵動|店
+347|インテリアデザイナー||伝|3|chair|-p|部屋の家具や照明、色を組み合わせて空間をデザインする。|○|e|211|絵|社
+348|インテリアコーディネーター||伝|3|chair|-s|住む人の希望を聞き、家具やカーテンの組み合わせを提案する。|△民間の資格を取る人が多い|e|311|絵話|店社
+349|カラーコーディネーター||伝|3|palette|-p|服や建物、商品などに、目的に合う色を提案する。|△民間の資格を取る人が多い|e|211|絵|社
+350|ファッションデザイナー||伝|3|dress|-p|時代や着る人を考えて、新しい服の形をデザインする。|○|e|211|絵集|社
+351|パタンナー||伝|3|sew|-p|デザインの絵をもとに、服の型紙をつくる。|○|e|111|絵集数|社工
+352|イラストレーター||伝|2|pencil|-p|本や広告、ゲームなどの絵を、注文に合わせて描く。|○|e|111|絵集|社
+355|説明図のイラストレーター|せつめいずの いらすとれーたー|伝|3|plan|-p|機械のしくみや組み立て方を、正確でわかりやすい図にする。|○|e|111|絵機集|社
+356|スタイリスト||伝|3|shirt|-p|撮影や舞台のために、服や小物を選んで用意する。|○|a|221|絵話|舞
+357|ブックデザイナー||伝|3|book|-p|本の内容に合わせ、表紙や紙、文字の並びをデザインする。|○|e|111|絵本|社
+358|布のデザイナー|ぬのの でざいなー|伝|3|fabric|-p|服やカーテンに使う布の、柄や色、手ざわりを考える。|○|e|111|絵集|社
+359|フラワーデザイナー||伝|3|bouquet|-a|式やイベントの会場を、花を組み合わせて飾る。|△民間の資格を取る人が多い|e|221|絵生|店
+360|ジュエリーデザイナー||伝|3|ring|-p|指輪やネックレスの形を考え、図や模型にする。|○|e|111|絵集|社
+361|フードコーディネーター||伝|3|pan|-a|新しいメニューの開発や、料理をおいしそうに見せる撮影を手がける。|△民間の資格を取る人が多い|e|221|食絵|社舞
+362|舞台美術スタッフ|ぶたい びじゅつ すたっふ|伝|3|stage|cw|劇の世界を表す背景や道具をつくり、場面ごとに動かす。|○|e|131|絵機動|舞
+364|工業デザイナー|こうぎょう でざいなー|伝|3|cube|-p|車や家電、文房具などの形を、使いやすさから考える。|○|b|211|絵機|社
+365|商業カメラマン|しょうぎょう かめらまん|伝|3|camera|-p|広告や雑誌のために、商品や人を魅力的に撮る。|○|e|222|絵機|舞
+366|テレビカメラマン|てれび かめらまん|伝|3|video|cw|番組の場面や人の表情を、動きに合わせて撮影する。|○|e|232|絵機動|舞
+367|報道カメラマン|ほうどう かめらまん|伝|3|camera|cw|事件や災害、スポーツの現場で、事実を写真や映像に残す。|○|b|233|絵動|町社
+368|説明書を書く人|せつめいしょを かくひと|伝|3|doc|-p|製品の使い方を、だれにでもわかる文章にまとめる。|○|b|211|本機|社
+369|印刷データをつくる人|いんさつ でーたを つくるひと|伝|3|laptop|-p|文字や写真をページに配置し、印刷できる形に仕上げる。|○|e|111|絵本集|社工
+370|印刷オペレーター|いんさつ おぺれーたー|製|3|printer|cw|大きな印刷機を動かし、色がずれないよう調節する。|○|a|121|機絵|工
+371|製本オペレーター|せいほん おぺれーたー|製|3|book|cw|印刷した紙を折ってとじ、1冊の本にする。|○|a|121|機本|工
+372|ITコンサルタント|あいてぃー こんさるたんと|技|3|bulb|-s|会社の目標に合うITの使い方を考え、提案する。|○|b|311|機話|社
+373|広報コンサルタント|こうほう こんさるたんと|商|3|mega|-s|会社や商品が世の中に正しく伝わる方法を助言する。|○|f|311|話本|社
+374|人事コンサルタント|じんじ こんさるたんと|商|3|bubble|-s|社員が力を出せる制度や研修を、会社に提案する。|○|f|311|話|社
+375|発明の活用をつなぐ人|はつめいの かつようを つなぐひと|技|3|bulb|-s|大学などの発明と、それを使いたい会社を結びつける。|○|f|311|話機|社研
+376|特許を調べる人|とっきょを しらべるひと|技|3|lens|-p|同じような発明がすでにないか、世界の資料を調べる。|○|b|111|本機集|社
+377|土木・建築の研究者|どぼく・けんちくの けんきゅうしゃ|技|3|bridge|-c|地震に強い建物や、長持ちする橋のつくり方を研究する。|○|b|211|数機|研
+378|情報工学の研究者|じょうほう こうがくの けんきゅうしゃ|技|3|ic|-p|コンピュータやAIの新しい技術のもとを研究する。|○|b|111|数機|研
+379|医学の研究者|いがくの けんきゅうしゃ|技|3|micro|-c|病気の原因や、新しい治し方を研究する。|○|b|111|数集|研
+381|薬の研究者|くすりの けんきゅうしゃ|技|3|pill|-c|病気に効く成分を探し、何年もかけて新しい薬にする。|○|b|111|数集|研
+382|バイオの研究者|ばいおの けんきゅうしゃ|技|3|dna|-c|生き物の遺伝子や細胞のしくみを調べ、医療や農業に生かす。|○|b|111|生数|研
+383|エコノミスト||技|3|graph|-s|景気や物価の動きを調べ、これからの経済を予測する。|○|b|211|数本|社
+384|特別支援学校などの先生|とくべつ しえん がっこうなどの せんせい|支|2|board|-p|障害のある子ども一人ひとりに合わせて、学びと生活を支える。|●教員免許|k|332|話|学
+385|塾の先生|じゅくの せんせい|支|1|board|-s|学校の勉強の復習や、受験のための授業をする。|○|b|311|本数話|学
+387|英会話の先生|えいかいわの せんせい|支|2|bubble|-p|英語で話す楽しさと、伝わる言い方を教える。|○|b|311|本話|学
+388|職業訓練の先生|しょくぎょう くんれんの せんせい|支|3|tools|-w|仕事につくための技術を、実習を通して教える。|●職業訓練指導員の免許|h|321|機話|学
+389|社会教育主事|しゃかい きょういく しゅじ|支|3|books|-s|公民館の講座など、地域の人が学べる場をつくる。|●社会教育主事の資格|d|311|話本|社学
+391|外科医|げかい|命|2|scalpel|-c|手術をして、病気やけがを治す。|●医師免許（国家資格）|i|321|集話|病
+392|小児科医|しょうにかい|命|2|stetho|-c|赤ちゃんから中学生くらいまでの病気をみて、成長を見守る。|●医師免許（国家資格）|i|311|話|病
+393|内科医|ないかい|命|1|stetho|-c|話を聞き、検査をして、体の中の病気を薬などで治す。|●医師免許（国家資格）|i|311|話数|病
+394|精神科医|せいしんかい|命|3|heart|-c|心の病気や不調を、会話と薬などで治療する。|●医師免許（国家資格）|i|311|話|病
+395|産婦人科医|さんふじんかい|命|3|baby|-c|妊娠や出産、女性の体の病気をみる。|●医師免許（国家資格）|i|321|話|病
+396|新しい薬の試験を支える人（病院）|あたらしい くすりの しけんを ささえるひと（びょういん）|命|3|clip|-c|薬の試験に参加する人の相談にのり、安全に進める。|△看護師などの資格をもつ人が多い|f|311|話集|病
+397|医療ソーシャルワーカー|いりょう そーしゃる わーかー|支|3|heart|-p|病気で生活や費用に困る人の相談にのり、制度につなぐ。|●社会福祉士か精神保健福祉士が求められる|b|311|話|病
+398|福祉のソーシャルワーカー|ふくしの そーしゃる わーかー|支|3|hand|-p|困りごとをかかえる人の話を聞き、役所や施設とつなぐ。|△社会福祉士などの資格をもつ人が多い|b|312|話|社病
+399|介護施設の施設長|かいご しせつの しせつちょう|支|3|office|-s|利用する人と働く人の両方が安心できるよう、施設全体を見る。|△施設の種類によって条件がある|f|311|話|病
+400|医療や福祉のカウンセラー|いりょうや ふくしの かうんせらー|支|3|bubble|-p|病院などで心の悩みを聞き、気持ちの整理を助ける。|●公認心理師など|b|311|話|病
+402|ベビーシッター||支|2|baby|-a|保護者が留守の間、家で子どもの世話をする。|△保育の研修や資格を求められることがある|a|331|話|町
+403|ホテルのフロント係|ほてるの ふろんとがかり|店|2|key|-s|宿泊の受付や案内をし、困りごとにもすぐ対応する。|○|a|321|話|店
+404|ホテルの客室清掃員|ほてるの きゃくしつ せいそういん|暮|2|bed|-a|次の人が気持ちよく泊まれるよう、部屋とベッドを整える。|○|a|131|動集|店
+405|ホテル・旅館の接客係|ほてる・りょかんの せっきゃくがかり|店|2|hotel|-s|荷物を運び、部屋や食事の案内をして、客をもてなす。|○|a|321|話|店
+406|レストランのホール係|れすとらんの ほーるがかり|店|1|pan|-a|注文を聞き、料理を運び、食事の時間を心地よくする。|○|a|331|食話|店
+407|飲食チェーン店の店員|いんしょく ちぇーんてんの てんいん|店|1|burger|ca|決まった手順で料理をつくり、注文や会計も行う。|○|a|231|食動|店
+409|アロマセラピスト||店|3|perfume|-c|植物の香りを使い、心と体をリラックスさせる。|△民間の資格を取る人が多い|e|321|話|店
+410|足裏のリフレクソロジスト|あしうらの りふれくそろじすと|店|3|hand|-p|足の裏などをほぐし、疲れをいやす時間をつくる。|△民間の資格を取る人が多い|e|331|話|店
+412|着付けの先生|きつけの せんせい|店|3|kimono|-p|着物の着方を教え、成人式などで着せる手伝いもする。|△民間の資格を取る人が多い|e|321|絵話|店
+413|会議などの記録を書き起こす人|かいぎなどの きろくを かきおこすひと|伝|3|pen|ep|会議や裁判などで話された言葉を、正確な文章にする。|○|e|111|本集|社
+414|弁護士を支える事務職員|べんごしを ささえる じむ しょくいん|守|3|folder|-s|裁判の資料づくりや調べものをして、弁護士を助ける。|○|a|211|本集|社
+415|秘書|ひしょ|商|3|diary|-s|社長などの予定を管理し、仕事に集中できるよう支える。|○|a|311|話集|社
+416|受付係|うけつけがかり|商|1|badge|-s|会社や病院に来た人を迎え、行き先を案内する。|○|a|311|話|社
+417|一般事務|いっぱん じむ|商|1|folder|-s|書類づくりや電話の対応で、職場のみんなを支える。|○|a|211|集|社
+418|データ入力|でーた にゅうりょく|商|1|laptop|-p|数字や文字を、速く正確にコンピュータに打ちこむ。|○|a|111|集|社
+419|経理|けいり|商|1|calc|-s|会社に入るお金と出るお金を記録し、まとめる。|○|a|111|数集|社
+420|営業事務|えいぎょう じむ|商|1|doc|-s|見積もりや注文の書類をつくり、営業の人を助ける。|○|a|211|集話|社
+421|人事|じんじ|商|2|badge|-s|社員を採用し、研修や給料の仕組みを整える。|○|a|311|話|社
+422|総務|そうむ|商|2|office|-s|備品や行事、建物の管理など、会社の土台を支える。|○|a|311|話|社
+423|企画・調査|きかく・ちょうさ|商|2|bulb|-s|世の中の動きを調べ、新しい事業や商品の計画を立てる。|○|b|211|数話|社
+424|薬局の事務|やっきょくの じむ|命|2|pill|-c|処方せんの受付や会計をし、薬剤師を支える。|○|a|311|話集|店病
+425|介護事務|かいご じむ|支|3|calc|-p|介護サービスの費用を計算し、請求の手続きをする。|○|a|211|数集|病
+426|生産の計画をつくる事務|せいさんの けいかくを つくる じむ|製|3|clip|-w|何をいつ何個つくるかを決め、材料と工場の予定を合わせる。|○|a|211|数|工
+427|銀行の窓口係|ぎんこうの まどぐちがかり|商|1|money|-s|お金の出し入れや振りこみ、口座づくりを受け付ける。|○|a|311|数話|社
+428|貿易事務|ぼうえき じむ|商|3|ship|-s|外国との売り買いに必要な書類を、英語なども使ってつくる。|○|a|211|本集|社
+429|損害保険の事務|そんがい ほけんの じむ|商|3|umb|-s|事故や災害にあった人に、保険金を払う手続きをする。|○|a|311|話数|社
+430|通信販売の受付|つうしん はんばいの うけつけ|商|2|phone|ep|電話やネットで注文を受け、商品の質問に答える。|○|a|311|話|社
+431|学校の事務職員|がっこうの じむ しょくいん|支|2|folder|-s|学校のお金や物品、書類を管理し、先生と生徒を支える。|△公立の学校では採用試験に合格する|d|211|集|学
+432|病院の事務（医療事務）|びょういんの じむ（いりょう じむ）|命|1|calc|-s|患者の受付や会計をし、医療費の書類をつくる。|○|a|311|話数|病
+433|会社の広報|かいしゃの こうほう|商|3|mega|-s|会社の取り組みや新商品を、新聞やSNSなどで世の中に伝える。|○|a|311|話本|社
+434|株主に会社を説明する人（IR）|かぶぬしに かいしゃを せつめいするひと（あいあーる）|商|3|graph|-s|会社の成績や計画を、お金を出してくれる人に説明する。|○|f|311|数話|社
+435|会社の法律担当|かいしゃの ほうりつ たんとう|商|3|scale|-s|契約書などを確かめ、会社が法律のトラブルにあうのを防ぐ。|○|b|211|本|社
+436|会社のルールを守らせる担当|かいしゃの るーるを まもらせる たんとう|商|3|clip|-s|社員が法律や決まりを守れるよう、仕組みと研修をつくる。|○|f|311|本話|社
+437|ドラッグストアの薬の販売員|どらっぐすとあの くすりの はんばいいん|店|1|pill|-c|症状を聞いて、市販の薬の選び方を案内する。|●登録販売者の資格（薬を売る場合）|h|311|話|店
+438|リサイクルショップ店員|りさいくる しょっぷ てんいん|店|2|recycle|-a|いらなくなった物を買い取り、手入れして次の人へつなぐ。|○|a|221|話機|店
+439|携帯電話の販売員|けいたい でんわの はんばいいん|店|1|phone|-s|使い方に合う機種や料金を案内し、契約の手続きをする。|○|a|311|機話|店
+440|CDショップ店員|しーでぃー しょっぷ てんいん|店|3|note|-a|音楽にくわしく、おすすめを紹介して売り場をつくる。|○|a|221|音話|店
+441|ITの営業|あいてぃーの えいぎょう|商|3|laptop|-s|会社の困りごとを聞き、合うシステムを提案する。|○|a|311|機話|社
+442|保険の営業|ほけんの えいぎょう|商|1|umb|-s|もしものときに備え、その人に合う保険を提案する。|●保険募集人の登録|h|312|話数|社
+443|銀行の外回り営業|ぎんこうの そとまわり えいぎょう|商|3|money|-s|会社やお店を訪ね、お金を貸す相談などにのる。|○|b|312|数話|社
+444|金融ディーラー|きんゆう でぃーらー|商|3|graph|-s|株や外国のお金を、値動きを読んで売り買いする。|△証券外務員などの資格がいる|b|111|数|社
+445|市場調査の専門家|しじょう ちょうさの せんもんか|商|3|graph|-p|アンケートなどで、人が何をほしがっているかを調べる。|○|b|211|数話|社
+446|証券アナリスト|しょうけん あなりすと|商|3|graph|-s|会社の力を調べ、株の価値を分析して伝える。|△民間の資格を取る人が多い|b|211|数本|社
+447|チェーン店の商品開発|ちぇーんてんの しょうひん かいはつ|商|3|bento|-p|コンビニやスーパーで売る、新しい商品を考える。|○|a|211|食絵|社
+448|コピー機などの営業|こぴーきなどの えいぎょう|商|3|printer|-s|会社を訪ね、事務の機械や使い方を提案する。|○|a|312|機話|社
+449|証券会社の営業|しょうけん がいしゃの えいぎょう|商|3|graph|-s|株や投資信託のしくみを説明し、お金の運用を手伝う。|●証券外務員の資格|h|311|数話|社
+450|化粧品の販売員|けしょうひんの はんばいいん|店|2|lip|-s|肌や好みに合う化粧品をすすめ、使い方を伝える。|○|a|321|絵話|店
+451|化粧品の訪問販売員|けしょうひんの ほうもん はんばいいん|店|3|lip|-s|お客さんの家などを訪ね、化粧品を紹介して売る。|○|a|312|話|町
+452|自動販売機の補充員|じどう はんばいきの ほじゅういん|運|1|vend|cw|飲み物をトラックで運び、自動販売機に入れて回る。|●自動車の運転免許|a|133|乗動|町道
+453|自転車屋|じてんしゃや|店|1|bike|-w|自転車を組み立てて売り、パンクや故障を直す。|△整備の資格を取る人もいる|a|221|乗機|店
+455|会社の中の監査役（内部監査）|かいしゃの なかの かんさやく（ないぶ かんさ）|商|3|lens|-s|会社の仕事が正しく行われているか、中から点検する。|○|f|211|数集|社
+456|ファンドマネージャー||商|3|coin|-s|多くの人から預かったお金を、株などで増やすよう運用する。|△証券の専門資格が求められることが多い|f|111|数|社
+457|会社の合併を助ける専門家|かいしゃの がっぺいを たすける せんもんか|商|3|shake|-s|会社どうしが一緒になるときの話し合いや手続きを支える。|○|f|311|数話|社
+458|保険の代理店を支える営業|ほけんの だいりてんを ささえる えいぎょう|商|3|umb|-s|保険を売る店を回り、商品の説明や研修で助ける。|○|a|312|話|社
+459|マンションの管理員|まんしょんの かんりいん|暮|1|office|cw|受付や掃除、点検をして、住む人のくらしを支える。|○|a|222|話|町
+460|マンション管理の担当者|まんしょん かんりの たんとうしゃ|商|3|office|-s|いくつものマンションを受け持ち、修理や会議の手伝いをする。|△国家資格を取る人が多い|h|312|話|社
+461|交通誘導の警備員|こうつう ゆうどうの けいびいん|守|1|cone|hw|工事現場やイベントで、人と車を安全に案内する。|△場所によって検定の合格者がいる|a|223|動|町道
+462|ボイラー技士|ぼいらー ぎし|暮|3|gear|cw|お湯や蒸気をつくる大きな機械を、安全に動かす。|●ボイラー技士の免許（国家資格）|h|121|機|工病
+464|トレーラーの運転手|とれーらーの うんてんしゅ|運|2|truck|cw|前後が分かれた長い車で、大きな荷物を運ぶ。|●大型とけん引の運転免許|h|122|乗|道
+465|ダンプカーの運転手|だんぷかーの うんてんしゅ|運|2|dump|hw|工事現場の土や砂利を積み、運んで降ろす。|●車の大きさに合った運転免許|h|123|乗動|道町
+466|送迎バスの運転手|そうげい ばすの うんてんしゅ|運|1|bus|cw|幼稚園や病院、ホテルなどの送り迎えをする。|●車の大きさに合った運転免許|h|212|乗話|道
+467|介護タクシーの運転手|かいご たくしーの うんてんしゅ|運|3|wheel|cw|車いすの人などの乗り降りを手伝い、病院などへ送る。|●二種の運転免許（介護の研修も）|h|322|乗話|道
+468|ルート配送の運転手|るーと はいそうの うんてんしゅ|運|1|truck|cw|決まった店や会社を順番に回り、商品を届ける。|●車の大きさに合った運転免許|a|133|乗動|道
+469|宅配便の配達員|たくはいびんの はいたついん|運|1|box|cw|家や会社に、荷物を時間どおりに届ける。|●普通自動車の運転免許|a|233|乗動|道町
+470|新聞配達員|しんぶん はいたついん|運|1|paper|cw|まだ暗いうちに、地域の家へ新聞を届ける。|△バイクで配る場合は免許がいる|a|133|乗動|町
+471|倉庫の作業員|そうこの さぎょういん|運|1|box|cw|届いた荷物を確かめて保管し、注文に合わせて出す。|○|a|131|動|工
+472|倉庫で品物を集める人|そうこで しなものを あつめるひと|運|2|cart|cw|注文の一覧を見て、広い倉庫から品物を集める。|○|a|131|動集|工
+473|家の掃除の専門家|いえの そうじの せんもんか|暮|2|mop|bw|エアコンや換気扇など、家では難しい所をきれいにする。|○|a|131|動集|町
+474|害虫を防ぐ専門家|がいちゅうを ふせぐ せんもんか|暮|3|bug|cw|ねずみやゴキブリ、シロアリなどの被害を調べて防ぐ。|○|h|122|生動|町店
+475|商品を包む作業員|しょうひんを つつむ さぎょういん|製|2|box|bw|できた商品を袋や箱に入れ、ラベルをはる。|○|a|121|集|工
+476|工場の作業員|こうじょうの さぎょういん|製|1|factory|cw|材料を運び、機械に入れ、製品を整えて工場を支える。|○|a|131|動|工
+477|スーパーの調理場スタッフ|すーぱーの ちょうりば すたっふ|食|1|fish|ba|売り場の裏で、魚や肉を切り、パックに詰める。|○|a|121|食動|店
+478|調理の補助|ちょうりの ほじょ|食|1|ladle|ba|野菜を切る、盛り付ける、食器を洗うなどで調理場を支える。|○|a|121|食動|店病
+481|産業廃棄物の処理技術者|さんぎょう はいきぶつの しょり ぎじゅつしゃ|暮|3|recycle|hw|工場などから出るごみを、安全に処理して資源に戻す。|○|h|121|機|工
+482|産業廃棄物の収集員|さんぎょう はいきぶつの しゅうしゅういん|暮|3|bag|hw|工場や工事現場のごみを集め、決められた場所へ運ぶ。|△運転する車に合った免許がいる|a|133|乗動|道
+483|荷物の積みおろし作業員|にもつの つみおろし さぎょういん|運|2|box|hw|トラックなどに、荷物を手早く安全に積みおろす。|○|a|132|動|工道
+484|荷造りの作業員|にづくりの さぎょういん|運|3|box|hw|大きな機械などを、輸送中にこわれないよう木箱などで包む。|○|a|131|動集|工
+486|ブリーダー||自|3|dog|-w|犬や猫などを健康に育て、新しい家族へ送り出す。|△営業には登録と、知識や経験の条件がある|j|122|生|野
+488|酪農家|らくのうか|自|2|cow|sw|牛の世話をして、毎日朝と夕方に乳をしぼる。|○|j|133|生食動|野
+489|養殖業|ようしょくぎょう|自|3|fish|cw|海や池のいけすで、魚や貝、のりを育てる。|○|j|133|生空動|野
+490|米農家|こめ のうか|自|1|rice|sw|田植えから稲刈りまで、水と天気を見ながら米を育てる。|○|j|133|食空動|野
+492|果物農家|くだもの のうか|自|2|apple|sw|枝を切り、実を選んで減らし、甘い果物を育てる。|○|j|133|食空生|野
+493|花農家|はな のうか|自|3|tulip|sw|花が売れる時期に合わせて、温度や光を調節して育てる。|○|j|132|生空絵|野
+494|畜産技術者|ちくさん ぎじゅつしゃ|自|3|cow|-c|牛や豚、鶏を健康に育てる方法や、品種を研究する。|○|b|122|生数|研野
+496|動物看護師|どうぶつ かんごし|自|2|paw|-c|動物病院で獣医師を助け、入院した動物の世話をする。|△愛玩動物看護師の国家資格がある|c|221|生話|病
+497|ドローンパイロット||技|3|drone|cw|空からの撮影、農薬まき、橋の点検などにドローンを飛ばす。|△飛ばす場所や方法によって許可や証明がいる|h|123|空機|野町
+498|国会議員|こっかい ぎいん|支|3|parl|-s|国民の代表として、法律や国の予算を話し合って決める。|△資格はいらないが、選挙で選ばれる|n|312|話本|社
+499|国際協力の専門家|こくさい きょうりょくの せんもんか|支|3|globe|-p|開発途上国で、農業や医療、教育などの技術を伝える。|○|f|323|話|野社
+500|会社の社長|かいしゃの しゃちょう|商|3|flag|-s|会社の進む方向を決め、働く人とその結果に責任をもつ。|○|m|311|話数|社
+501|おもちゃ職人|おもちゃ しょくにん|製|3|teddy|-a|安全で楽しいおもちゃを考え、形にする。|○|a|121|絵機集|工
+502|矯正施設の心理の専門家|きょうせい しせつの しんりの せんもんか|守|3|heart|-s|罪を犯した人や非行のある少年と面接し、立ち直りの方法を考える。|△国の採用試験に合格する|d|311|話|社
+503|入国審査官|にゅうこく しんさかん|守|3|passport|cs|空港などで、日本に出入りする人の旅券や目的を確かめる。|△国の採用試験に合格する|d|311|本話|道
+504|検察事務官|けんさつ じむかん|守|3|folder|-s|検察官を助け、事件の調べや書類づくりをする。|△国の採用試験に合格する|d|211|本|社
+506|システムの弱点を見つける専門家|しすてむの じゃくてんを みつける せんもんか|守|3|lock|-p|攻撃する側の目でシステムを調べ、弱い所を直してもらう。|○|b|111|機数集|社
+507|特許審査官|とっきょ しんさかん|技|3|bulb|-s|出された発明が、本当に新しいかを審査する。|△国の採用試験に合格する|d|111|機本|社
+508|NPOの職員|えぬぴーおーの しょくいん|支|3|shake|-p|環境や福祉など、社会の課題を解決する活動を計画する。|○|f|312|話|社
+509|データエンジニア||技|3|server|-p|ばらばらのデータを集めて整え、使いやすい形で保存する。|○|b|111|数機|社
+510|どの会社にも属さないお金の相談員|どの かいしゃにも ぞくさない おかねの そうだんいん|商|3|coin|-s|お客さんの立場で、お金の増やし方を一緒に考える。|●証券外務員の資格|f|311|数話|社
+511|タンクローリーの運転手|たんくろーりーの うんてんしゅ|運|3|tanker|hw|ガソリンやガスなどを、特別な車で安全に運ぶ。|●大型の運転免許や危険物の資格|h|122|乗|道
+512|工業製品の検査員|こうぎょう せいひんの けんさいん|製|2|lens|bw|できた製品に傷やずれがないか、目や機械で確かめる。|○|a|111|集|工
+513|食品メーカーの営業|しょくひん めーかーの えいぎょう|商|2|case|-s|自社の食品を店に紹介し、売り場の工夫も提案する。|○|a|312|食話|社店
+514|自動運転の開発者|じどう うんてんの かいはつしゃ|技|3|car|-p|車が自分で周りを見て走る技術を、つくって試す。|○|b|211|乗機数|研
+515|医療機器の開発者|いりょう ききの かいはつしゃ|技|3|wave|-c|病気を見つけたり治したりする機械を、医師と相談してつくる。|○|b|211|機数|研
+516|新しい薬の試験を見守る人（会社）|あたらしい くすりの しけんを みまもるひと（かいしゃ）|命|3|clip|-s|病院を回り、薬の試験が正しく行われているか確かめる。|○|b|312|数話|病社
+517|パソコンの設定作業員|ぱそこんの せってい さぎょういん|技|3|laptop|cw|会社で使うたくさんのパソコンを、すぐ使える状態にする。|○|a|121|機集|社
+518|料理の配達員|りょうりの はいたついん|運|1|bike|hp|店でできた料理を、温かいうちに家へ届ける。|△バイクや車を使う場合は免許がいる|a|233|食乗動|町
+519|デジタル鑑識の専門家|でじたる かんしきの せんもんか|守|3|lens|-p|消されたデータなどを調べ、事件やトラブルの証拠を見つける。|○|b|111|機数集|社
+520|情報セキュリティの監査人|じょうほう せきゅりてぃの かんさにん|守|3|lock|-s|会社の情報の守り方に問題がないか、点検して助言する。|○|f|211|機本|社
+521|風力発電のメンテナンス|ふうりょく はつでんの めんてなんす|暮|3|wind|hw|高さが何十メートルもある風車に登り、点検して直す。|●高い所で働くための特別な教育|h|133|空機動|野
+522|総務課長|そうむ かちょう|商|3|office|-s|会社の土台を支える総務の仕事をまとめる。|○|f|311|話|社
+523|人事課長|じんじ かちょう|商|3|badge|-s|採用や研修、評価の仕事をまとめ、働きやすい会社をつくる。|○|f|311|話|社
+524|経理課長|けいり かちょう|商|3|calc|-s|会社のお金の記録をまとめ、責任をもって報告する。|○|f|211|数|社
+525|営業課長|えいぎょう かちょう|商|3|case|-s|営業の目標を立て、部下を助けながら達成を目指す。|○|f|312|話数|社
+526|ゲームやアプリの不具合を探す人|げーむや あぷりの ふぐあいを さがすひと|技|3|game|-p|わざといろいろな操作をして、おかしな動きを見つける。|○|a|111|機集|社
+527|ナレーター||伝|3|mic|ep|テレビや案内放送などで、内容に合った声で語る。|○|e|111|話本音|舞
+528|荷物の受け入れ・発送の事務|にもつの うけいれ・はっそうの じむ|運|3|clip|-w|届く品物と送る品物の数や日時を確かめ、記録する。|○|a|211|集|工社
+529|郵便局の窓口係|ゆうびんきょくの まどぐちがかり|店|1|letter|-s|手紙や荷物を受け付け、切手を売り、料金を計算する。|○|a|311|話|店
+530|バイヤー（商品の買い付け）|ばいやー（しょうひんの かいつけ）|商|3|shopbag|-p|売れる商品を見つけて仕入れ、売り方の計画を立てる。|○|f|312|話数絵|社店
+531|歯科助手|しか じょしゅ|命|2|tooth|-c|歯医者で道具の準備や受付をし、治療を支える。|○|a|321|話|病
+532|保育の補助者|ほいくの ほじょしゃ|支|2|block|-a|保育士を手伝い、おもちゃの片づけや食事の準備をする。|○|a|331|話動|病
+533|造船工|ぞうせんこう|製|3|ship|hw|巨大な鉄の板を組み合わせて船体をつくり、設備を付ける。|△溶接などの作業には講習がいる|h|133|乗機動|工道
+534|食品の検査員|しょくひんの けんさいん|食|3|lens|bc|食品に異物がないか、重さや見た目が正しいか確かめる。|○|a|111|食集|工
+535|クレーン運転士|くれーん うんてんし|建|3|crane|hw|重い鉄骨などをつり上げ、合図に合わせて正確に下ろす。|●クレーンの免許や講習|h|122|乗機集|町工
+536|船の設計者|ふねの せっけいしゃ|技|3|ship|-w|速さや安定、積める量を計算し、新しい船を設計する。|○|b|211|乗機数|社
+537|バイオマス発電所の設計者|ばいおます はつでんしょの せっけいしゃ|技|3|factory|-w|木くずなどを燃料にする発電所を設計する。|○|b|211|機空数|社
+538|アプリの使いやすさのデザイナー|あぷりの つかいやすさの でざいなー|伝|3|phone|-p|迷わず気持ちよく使える画面を、使う人を調べて設計する。|○|e|211|絵機|社
+539|アニメの制作進行|あにめの せいさく しんこう|伝|3|clap|-p|絵や音の担当者の間を回り、放送に間に合うよう進める。|○|a|312|絵話|社
+540|プロスポーツ球団などの職員|ぷろ すぽーつ きゅうだんなどの しょくいん|店|3|ball|-p|チケットやイベントを考え、試合に来る人を増やす。|○|f|312|動話|社町
+541|訪問介護の計画担当者|ほうもん かいごの けいかく たんとうしゃ|支|3|clip|-p|利用者の希望を聞いて計画をつくり、ヘルパーを支える。|●介護福祉士など|h|312|話|町病
+542|グループホームの世話人|ぐるーぷほーむの せわにん|支|3|house|-a|障害のある人が一緒にくらす家で、食事や生活を手伝う。|○|a|321|話食|病町
+543|金属を削る職人（旋盤工など）|きんぞくを けずる しょくにん（せんばんこうなど）|製|3|gear|cw|回る金属に刃を当て、100分の1ミリの細かさで削る。|○|a|121|機集|工
+544|車体の修理・塗装工|しゃたいの しゅうり・とそうこう|製|2|car|cw|へこんだ車体を元の形に直し、同じ色に塗る。|○|a|121|乗絵集|工
+545|電気の制御盤の組立員|でんきの せいぎょばんの くみたていん|製|3|plug|cw|ビルや工場の電気を調節する盤に、部品を付けて配線する。|○|a|121|機集|工
+546|社会学の研究者|しゃかいがくの けんきゅうしゃ|技|3|books|-p|家族や学校、地域などで起きていることを、調査して考える。|○|b|211|本話|研学
+547|電車の設計者|でんしゃの せっけいしゃ|技|3|train|-w|乗り心地や安全を考えて、新しい車両を設計する。|○|b|211|乗機数|社
+548|探偵|たんてい|守|3|lens|-s|頼まれたことを、決まりを守って調べ、報告する。|○|a|222|数|町
+549|麻酔科医|ますいかい|命|3|wave|-c|手術の間、痛みをなくし、患者の命の状態を見守り続ける。|●医師免許（国家資格）|i|211|集|病
+550|検疫官（看護師）|けんえきかん（かんごし）|命|3|stetho|-c|空港や港で、外国から病気が入らないように確かめる。|●看護師免許|f|321|話|道
+551|保健室の先生（養護教諭）|ほけんしつの せんせい（ようご きょうゆ）|支|1|aid|-c|けがや体調不良の手当てをし、心と体の相談にのる。|●養護教諭の免許|k|311|話|学
+552|イベントの企画・運営|いべんとの きかく・うんえい|伝|3|stage|-p|まつりや展示会などを計画し、当日を成功させる。|○|a|322|話絵|町社
+553|大学の事務職員|だいがくの じむ しょくいん|支|3|hatgrad|-s|入試や授業、就職など、学生の生活を支える。|○|a|311|話|学
+554|障害のある子の支援計画をつくる人|しょうがいの あるこの しえん けいかくを つくるひと|支|3|clip|-p|子どもと家族の話を聞き、一人ひとりの支援の計画を立てる。|●実務の経験と研修|f|311|話|病
+555|納棺師|のうかんし|支|3|flower|-s|亡くなった人の体を清め、身じたくを整えて棺に納める。|○|a|321|集|町
+556|耐震診断の専門家|たいしん しんだんの せんもんか|建|3|quake|hw|建物が地震にたえられるかを調べ、補強の方法を提案する。|△建築士などの資格をもつ人が多い|f|222|数機|町社
+557|作業環境測定士|さぎょう かんきょう そくていし|守|3|flask|hw|工場などの空気や音を測り、働く人の健康を守る。|●作業環境測定士（国家資格）|h|122|数|工
+558|下水道の点検員|げすいどうの てんけんいん|暮|3|pipe|hw|地面の下の下水管をカメラなどで調べ、こわれる前に見つける。|○|h|133|機動|町
+559|オーケストラ奏者|おーけすとら そうしゃ|伝|3|violin|-s|毎日練習を重ね、大勢で心を合わせて曲を演奏する。|△資格はいらないが、オーディションに合格する|b|211|音集|舞
+560|ハローワーク職員|はろーわーく しょくいん|支|3|bubble|-s|仕事を探す人の相談にのり、合う仕事を紹介する。|△国の採用試験に合格する|d|311|話|社
+561|整形外科医|せいけい げかい|命|2|bone|-c|骨や関節、筋肉のけがや病気を治し、動けるようにする。|●医師免許（国家資格）|i|321|話|病
+562|衛生管理者|えいせい かんりしゃ|守|3|aid|-w|職場を見回り、働く人が病気やけがをしない環境をつくる。|●衛生管理者の免許（国家資格）|h|311|話|社工
+563|風力発電の企画|ふうりょく はつでんの きかく|技|3|wind|-s|風の強さや環境を調べ、地域の人と話し合って計画する。|△運転免許が求められる|f|312|空話数|社野
+564|税関職員|ぜいかん しょくいん|守|3|passport|cs|空港や港で、持ちこんではいけない物を見つける。|△国の採用試験に合格する|d|322|数話|道
+565|車検の検査員|しゃけんの けんさいん|運|3|car|cw|車が安全に走れる状態か、決まった基準で検査する。|●自動車検査員の資格|h|121|乗機集|工
+566|障害福祉サービスの計画責任者|しょうがい ふくし さーびすの けいかく せきにんしゃ|支|3|clip|-p|利用する人の目標を一緒に考え、支援の計画を管理する。|●実務の経験と研修|f|311|話|病
+567|ブロックチェーンの技術者|ぶろっくちぇーんの ぎじゅつしゃ|技|3|block3|-p|記録を書きかえられにくくする、新しい技術のしくみをつくる。|○|b|111|数機|社
+568|声優|せいゆう|伝|3|mic|ep|アニメや外国映画などの登場人物に、声で命をふきこむ。|△資格はいらないが、オーディションなどに合格する|e|211|音話|舞
+569|産業医|さんぎょうい|命|3|stetho|-s|会社で働く人の健康をみて、働き方への助言をする。|●医師免許と、産業医の研修など|i|311|話|社
+570|3Dプリンター技術者|すりーでぃー ぷりんたー ぎじゅつしゃ|技|3|cube|-w|立体のデータから、試作品や部品を形にする。|○|b|111|機絵数|工研
+`;
+const K='#2a2140',W='#fff',R='#e8432e',Y='#ffc21a',B='#2456c8',G='#2f9e57',SL='#b9c4d4',N='#9a6234',O='#f58a2a',P='#f49ab4',T='#1aa3a8',M='#f6e7c8';
+const r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,
+c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,
+p=(d,f)=>`<path d="${d}" fill="${f}"/>`,
+l=(d,s=K,w=2.5)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,
+t=(x,y,s,f,z)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" text-anchor="middle" fill="${f}" font-family="sans-serif">${s}</text>`;
+const ICON={
+udon:p('M4 18h32c0 10-6 16-16 16S4 28 4 18z',R)+e(20,18,16,5,M)+l('M10 18c3-3 6 3 10 0s6 2 10 0',W,2.5)+c(26,16,3,P)+l('M24 4 17 16M30 5 20 17',N,2),
+bottle:r(16,3,8,7,R,2)+p('M15 10h10c0 5 5 6 5 12v12a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V22c0-6 5-7 5-12z','#4a2413')+r(10,23,20,9,W)+r(14,26,12,3,R),
+kama:p('M5 29a15 15 0 0 1 30 0z',P)+p('M9 29a11 11 0 0 1 22 0z',W)+r(3,29,34,5,N,2),
+tofu:p('M6 16 22 10l13 5-15 7z',W)+p('M6 16l14 6v12L6 27z','#e6e9ef')+p('M20 22l15-7v11l-15 8z','#f3f5f8')+p('M14 15l8-3 6 3-8 3z',G),
+waga:[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 20 20)">${e(20,11,7,8,P)}</g>`).join('')+c(20,20,5,Y),
+ladle:l('M29 4 20 22',SL,4)+p('M6 21h20c0 8-4 12-10 12S6 29 6 21z',SL)+e(16,21,10,3,O),
+flask:p('M16 5h8v10l9 17a3 3 0 0 1-3 4H10a3 3 0 0 1-3-4l9-17z','#dfeaf5')+p('M12 24h16l5 9a2 2 0 0 1-3 3H10a2 2 0 0 1-3-3z',G)+r(14,3,12,4,K,2)+c(18,30,2,W)+c(24,28,1.5,W),
+stetho:l('M9 5v9a7 7 0 0 0 14 0V5M16 21v4a7 7 0 0 0 14 0v-5',K,3)+c(30,17,4.5,R)+c(30,17,2,W),
+leg:p('M13 3h13l-2 13h-9z',P)+r(17,16,5,14,SL)+c(19.5,17,3.5,K)+p('M15 29h9l9 4v3H15z',B),
+eye:l('M4 20c8-12 24-12 32 0-8 12-24 12-32 0z',K,3)+c(20,20,7,B)+c(20,20,3.4,K)+c(22.5,17.5,1.6,W),
+wave:r(3,6,34,24,K,3)+l('M7 19h6l3-7 5 13 4-9 2 3h6','#5ff0a0',2.2)+r(15,30,10,5,SL),
+ambu:r(2,11,24,18,W,2)+p('M26 16h7l5 7v6H26z',W)+r(2,22,36,3,R)+p('M28 18h4l3 5h-7z',T)+r(12,8,6,3,R,1)+c(10,30,4,K)+c(30,30,4,K)+r(11,13,3,8,R)+r(8.5,15.5,8,3,R)+`<rect x="2" y="11" width="24" height="18" rx="2" fill="none" stroke="${SL}"/>`,
+bubble:p('M4 6h32v21H20l-8 8v-8H4z',T)+c(13,16.5,2.2,W)+c(20,16.5,2.2,W)+c(27,16.5,2.2,W),
+pill:`<g transform="rotate(-40 20 20)">${r(4,13,32,14,W,7)}${p('M4 20a7 7 0 0 1 7-7h9v14h-9a7 7 0 0 1-7-7z',R)}<rect x="4" y="13" width="32" height="14" rx="7" fill="none" stroke="${SL}"/></g>`,
+flame:p('M21 2c1 8 11 12 11 22a12 12 0 0 1-24 0c0-6 4-8 5-13 3 2 4 4 4 7 3-4 5-9 4-16z',R)+p('M20 19c1 4 6 6 6 10a6 6 0 0 1-12 0c0-4 5-6 6-10z',Y),
+ship:p('M3 22h34l-5 11H9z',W)+p('M5 27h30l-3 6H9z',B)+r(13,13,14,9,W)+r(16,15,8,3,K)+r(19,5,2,8,K)+p('M21 5h8l-3 3 3 3h-8z',B)+`<path d="M3 22h34l-5 11H9zM13 13h14v9H13z" fill="none" stroke="${SL}"/>`,
+lens:c(17,17,13,K)+c(17,17,10,'#dff1f7')+l('M12 20c-1-8 11-8 10 0M15 22c0-5 4-5 4 0M10 16c2-7 12-7 14 0',B,1.6)+l('M27 27l8 8',K,5),
+clip:r(7,6,26,30,N,3)+r(10,10,20,23,W)+r(14,3,12,6,SL,2)+l('M13 16l2 2 3-4M13 25l2 2 3-4',R,2)+l('M21 17h6M21 26h6',K,2),
+scale:l('M20 5v28M12 35h16M6 11h28',K,3)+l('M6 11 2 23M6 11l4 12M34 11l-4 12M34 11l4 12',K,1.4)+p('M1 23h10a5 5 0 0 1-10 0zM29 23h10a5 5 0 0 1-10 0z',Y),
+lock:l('M12 19v-6a8 8 0 0 1 16 0v6',SL,4)+r(7,18,26,18,Y,3)+c(20,25,3,K)+r(18.7,26,2.6,6,K),
+saw:p("M2 22 29 8l6 9L8 35l0-4-2 0-1-4-2 0z",SL)+l("M8 34l3-5 1 3 3-5 1 3 3-5 1 3 3-5 1 3 3-5 1 2",K,1.3)+p("M27 7l7-5 5 9-5 6z",N),
+kote:p('M3 24h30l5 6H3z',SL)+l('M14 24v-6h6',K,3)+r(14,11,20,7,N,3.5),
+bolt:p('M23 2 8 22h10l-3 16 17-22H21z',Y),
+pipe:l('M8 4v12a8 8 0 0 0 8 8h8a6 6 0 0 1 6 6v6',SL,8)+r(3,9,10,5,K,1)+r(25,28,10,5,K,1)+c(15,33,2.6,T),
+stone:p('M3 32 8 18l12-5 13 6 4 13z','#8e97a6')+p('M8 18l12-5 13 6-12 4z','#b5bdc9')+l('M22 18 33 4',K,3)+r(28,1,10,5,N,2),
+drill:r(4,4,32,5,Y,1)+r(17,9,6,12,SL)+p('M14 21h12l-6 12z',K)+l('M15 24h9M17 28h6',SL,1.6)+p('M31 23c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z',T),
+pot:p('M13 4h14l-2 6c7 3 10 8 10 14 0 7-5 12-9 12H14c-4 0-9-5-9-12 0-6 3-11 10-14z',T)+l('M7 20c4-4 6 4 10 0s6 4 9 0 5 2 7 0',W,2.2),
+lift:r(6,3,28,34,K,2)+r(9,9,10.4,28,SL)+r(20.6,9,10.4,28,SL)+p('M15 4.5l2 3h-4zM25 7.5l2-3h-4z',Y),
+truck:r(2,9,23,19,O,2)+p('M25 14h7l6 7v7H25z',B)+p('M28 16.5h3.4l3.6 4.6h-7z',W)+c(10,30,4.4,K)+c(30,30,4.4,K)+c(10,30,1.6,W)+c(30,30,1.6,W),
+anchor:c(20,7,3.4,K)+c(20,7,1.4,W)+l('M20 11v24M12 16h16M5 24c1 8 8 11 15 11s14-3 15-11',K,3.2),
+crane:l('M10 37V5h26M10 5 4 12M10 12 24 5M6 37h10',O,3)+l('M31 5v9',K,1.6)+r(23,15,15,9,B,1)+l('M28 16v7M33 16v7',W,1.2)+r(20,28,17,9,R,1),
+stamp:r(5,3,22,30,B,2)+c(16,14,6,Y)+l('M10 25h12',W,2)+`<g transform="rotate(-15 28 28)">${r(20,23,17,11,W,2)}<rect x="20" y="23" width="17" height="11" rx="2" fill="none" stroke="${R}" stroke-width="2"/>${l('M24 28.5h9',R,2)}</g>`,
+tower:p('M16 18h8l2 19H14z',SL)+p('M8 7h24l-4 11H12z',K)+p('M11 9h18l-2 6H13z','#8fd3ee')+r(19,1,2,6,R),
+route:r(3,5,34,30,'#bfe6f5',3)+l('M8 29C10 16 18 14 27 13',W,2)+c(8,29,2.6,R)+p('M36 10 26 12l-5-5-2 1 3 6-6 2 1 2 7-1 1 6 2 0 1-7 9-3z',B),
+train:r(7,4,26,27,T,6)+r(10,9,20,10,K,2)+r(7,22,26,3,W)+c(13,27.5,1.8,Y)+c(27,27.5,1.8,Y)+l('M11 32 7 37M29 32l4 5M9 35h22',K,2.2),
+fish:p('M3 20c7-11 20-11 26 0-6 11-19 11-26 0z',B)+p('M27 20l10-8v16z',B)+c(10,18,2,W)+c(10,18,1,K)+l('M16 14c3 4 3 8 0 12',W,1.6),
+negi:l('M12 36 18 20',W,6)+l('M12 36 18 20','#eef5d8',5)+l('M18 20 21 4M18 20 30 6M18 20 34 14',G,4.5)+l('M10 37l-3 2M13 37l0 2',N,1.4),
+paw:e(20,27,9,8,N)+e(9,18,4,5,N)+e(16,11,4,5.4,N)+e(25,11,4,5.4,N)+e(32,18,4,5,N),
+penguin:e(20,21,12,16,K)+e(20,25,8,11,W)+c(16,14,1.8,W)+c(24,14,1.8,W)+c(16,14,.9,K)+c(24,14,.9,K)+p('M17 17h6l-3 4z',O)+p('M11 35h8l-4 4zM21 35h8l-4 4z',O),
+horse:p('M14 37c1-8-1-10-5-11-3-1-5-4-3-6l9-12 1-5 5 4c9 2 12 10 11 30z',N)+p('M20 6c9 2 13 10 12 31h4C38 18 33 6 22 4z',K)+c(16,14,1.6,K)+c(8,21,1,K),
+tree:r(18,27,5,11,N)+p('M20 2 31 16h-6l9 12H6l9-12H9z',G),
+mount:p('M2 34 15 10l8 12 5-7 10 19z',G)+p('M15 10l5 8-3 2-3-3-3 2z',W)+c(31,8,4,Y),
+dive:r(5,9,27,16,K,6)+r(8,12,9,10,'#8fd3ee',4)+r(20,12,9,10,'#8fd3ee',4)+l('M35 4v22a7 7 0 0 1-12 3',R,3)+c(10,32,2.4,T)+c(16,36,1.6,T),
+dog:p('M9 14 5 6l9 3h12l9-3-4 8v12c0 6-5 10-11 10S9 32 9 26z',N)+p('M5 6l9 3-5 9zM35 6l-9 3 5 9z',K)+c(15,20,1.8,K)+c(25,20,1.8,K)+e(20,27,6,5,M)+e(20,25,2.4,1.7,K),
+sign:r(4,5,32,20,R,3)+r(7,8,26,14,W,1)+t(20,20,'店',R,13)+r(9,25,3,12,K)+r(28,25,3,12,K),
+hanabi:[0,45,90,135,180,225,270,315].map((a,i)=>`<g transform="rotate(${a} 20 20)">${l('M20 14V8',i%2?R:O,2.6)}${c(20,4,2.2,i%2?Y:T)}</g>`).join('')+c(20,20,3,Y),
+spot:p('M17 15 4 37h32L23 15z','#ffe89a')+`<g transform="rotate(0 20 10)">${r(12,3,16,13,K,3)}${r(14,14,12,3,Y)}</g>`,
+pencil:`<g transform="rotate(45 20 20)">${r(15,2,10,24,Y)}${r(15,0,10,5,P,2)}${p('M15 26h10l-5 10z',M)}${p('M18 32h4l-2 4z',K)}</g>`,
+book:p('M20 10C15 6 8 6 3 8v24c5-2 12-2 17 2 5-4 12-4 17-2V8c-5-2-12-2-17 2z',B)+p('M20 12c-4-3-9-3-14-2v19c5-1 10-1 14 2 4-3 9-3 14-2V10c-5-1-10-1-14 2z',W)+l('M9 15c3 0 5 0 7 1M9 20c3 0 5 0 7 1M24 16c2-1 4-1 7-1M24 21c2-1 4-1 7-1',SL,1.6),
+mic:r(13,2,14,22,SL,7)+l('M16 8h8M16 12h8M16 16h8',K,1.4)+l('M8 18a12 12 0 0 0 24 0M20 30v7M13 37h14',K,2.8),
+hand:p('M12 20V8a2.5 2.5 0 0 1 5 0v9-12a2.5 2.5 0 0 1 5 0v12-10a2.5 2.5 0 0 1 5 0v14l3-4c2-2 5 0 4 2l-6 11c-2 4-5 6-9 6-6 0-10-4-10-10v-6z','#f3bd92')+l('M4 8c-2 4-2 8 0 12M36 4c2 3 2 6 1 9',R,2),
+palette:p('M20 4C9 4 2 12 2 20s7 15 15 15c4 0 4-3 3-5-1-3 1-5 4-5h6c5 0 8-3 8-8C38 9 30 4 20 4z',M)+c(11,15,3,R)+c(19,10,3,Y)+c(28,13,3,B)+c(10,24,3,G),
+chip:[10,17,24,30].map(v=>l(`M${v} 2v36M2 ${v}h36`,SL,1.8)).join('')+r(7,7,26,26,K,3)+t(20,25.5,'AI','#5ff0a0',14),
+rocket:p('M20 1c8 7 9 17 7 27H13C11 18 12 8 20 1z',W)+p('M20 1c4 3 6 7 7 11H13c1-4 3-8 7-11z',R)+c(20,17,3.6,B)+p('M13 20l-7 9 7 0zM27 20l7 9-7 0z',R)+p('M15 29h10l-5 10z',O)+`<path d="M13 28c-1-6-1-11 0-16M27 28c1-6 1-11 0-16" stroke="${SL}" fill="none"/>`,
+weather:c(14,14,8,Y)+p('M12 32a7 7 0 0 1 1-14 9 9 0 0 1 17 1 6.5 6.5 0 0 1 1 13z',SL)+l('M15 35l-1 3M22 35l-1 3M29 35l-1 3',B,2.2),
+arm:r(5,32,18,5,K,1)+l('M13 32 10 18 25 10',O,5)+c(13,31,3.5,K)+c(10,18,3.5,K)+c(25,10,3.5,K)+l('M26 11l7 4M33 15l-2 6M33 15l5 4',SL,2.6),
+perfume:r(16,2,8,6,Y,1)+r(17.5,8,5,4,SL)+r(7,12,26,24,P,5)+r(12,19,16,10,W,1)+l('M30 6c3-2 5 1 8-1',T,1.8),
+graph:l('M5 4v31h32',K,3)+r(10,24,5,9,T)+r(18,18,5,15,T)+r(26,11,5,22,T)+l('M9 18l9-7 6 2 10-9',R,2.6),
+block:r(3,21,16,16,R,2)+r(21,21,16,16,B,2)+p('M20 3l10 16H10z',Y)+t(11,34,'あ',W,11)+c(29,29,5,W),
+wheel:c(17,27,10,K)+c(17,27,7,W)+c(17,27,2,K)+l('M10 4h3l3 16h13l4 13h4',B,3.2)+c(32,35,3,K)+l('M15 13h11',B,3),
+heart:p('M4 5h32v22H21l-8 8v-8H4z',W)+`<path d="M4 5h32v22H21l-8 8v-8H4z" fill="none" stroke="${K}" stroke-width="2"/>`+p('M20 23c-10-6-8-13-4-13 2 0 3 1 4 3 1-2 2-3 4-3 4 0 6 7-4 13z',R),
+aiu:r(3,5,34,30,W,3)+`<rect x="3" y="5" width="34" height="30" rx="3" fill="none" stroke="${B}" stroke-width="2.4"/>`+t(20,28,'あ',R,22),
+flower:l('M20 20v18M20 31c-6 0-8-3-9-6M20 34c5 0 7-3 8-6',G,2.6)+[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 20 14)">${e(20,7,3.6,6,W)}<ellipse cx="20" cy="7" rx="3.6" ry="6" fill="none" stroke="${SL}"/></g>`).join('')+c(20,14,4,Y),
+board:r(2,5,36,25,N,2)+r(4.5,7.5,31,20,'#1f6b4a')+l('M9 13h12M9 18h16',W,1.8)+r(24,24,7,2.4,Y)+l('M10 30 7 37M30 30l3 7',N,2.6),
+books:r(5,8,8,28,R,1)+r(14,4,8,32,B,1)+`<g transform="rotate(14 28 22)">${r(24,9,8,27,Y,1)}</g>`+r(5,13,8,3,W)+r(14,10,8,3,W),
+museum:p('M20 3 37 13H3z',SL)+r(5,14,30,3,K)+[7,14.5,22,29.5].map(x=>r(x,18,4,13,SL)).join('')+r(3,32,34,5,K),
+bag:p('M13 9c-9 6-12 27-4 28h22c8-1 5-22-4-28z','#5b6b86')+l('M13 9h14',Y,4)+p('M14 2l6 5 6-5-1 6H15z','#5b6b86')+l('M14 19c-2 5-2 8-1 12',W,1.8),
+mop:l('M28 2 18 24',N,3)+p('M9 24h18l3 12H5z',W)+l('M12 26l-2 10M17 26v10M22 26l2 10',SL,2)+r(9,21,18,4,B,2)+c(34,31,2.4,T)+c(36,24,1.5,T),
+scissors:l('M12 25 29 4M28 25 11 4',SL,3.4)+`<circle cx="10" cy="30" r="5" fill="none" stroke="${R}" stroke-width="3.4"/><circle cx="30" cy="30" r="5" fill="none" stroke="${R}" stroke-width="3.4"/>`+c(20,15,1.6,K),
+piano:r(3,8,34,26,W,2)+[0,1,2,3].map(i=>l(`M${9.8+i*6.8} 9v24`,SL,1.2)).join('')+[7.5,14.3,27.9].map(x=>r(x,8,4.6,15,K)).join('')+r(3,5,34,5,K,2),
+spray:r(13,16,15,21,T,4)+r(17,10,7,6,W)+p('M12 4h14v6H14l-4 5-2-1 4-6z',R)+r(16,23,9,8,W,1)+c(5,5,1.5,B)+c(6,10,1.2,B)+c(2,8,1.2,B),
+gavel:`<g transform="rotate(-35 18 14)">${r(7,7,20,12,N,2)}${r(5,6,4,14,K,1)}${r(25,6,4,14,K,1)}${r(15.5,19,4,18,N,2)}</g>`+r(3,33,18,4,K,2),
+shoe:p('M4 12c4 3 8 3 11 0 5 8 9 10 18 11 4 1 5 4 5 7H4z',N)+r(4,30,34,4,K,1)+l('M17 17l4-3M21 20l3-3',W,1.8)+r(4,5,9,2.4,Y)
+};
+function hash(s){let h=7;for(const x of s)h=(h*31+x.charCodeAt(0))>>>0;return h}
+function person(j){
+ const h=hash(j.id+'x'),skin=['#f7cfa9','#eebb8f','#d99f73','#fbd9bb'][h%4],hc=['#2a2030','#4b2e20','#6e4426','#3a3a44','#8b8f9a'][(h>>>3)%5],hs=(h>>>6)%5,cl=[j.col,'#3f5f8f','#4d7a6a','#8a5a7a'][(h>>>9)%4];
+ let s='';
+ if(hs==1)s+=p('M28 44c-4 26-2 30-2 32h48c0-2 2-6-2-32z',hc);
+ if(hs==2)s+=c(50,15,9,hc);
+ const bc=j.cloth=='suit'?'#34405e':j.cloth=='coat'?'#fff':j.cloth=='apron'?'#f4f4f0':j.cloth=='work'?cl:cl;
+ s+=p('M10 112c0-28 16-38 40-38s40 10 40 38z',bc);
+ s+=r(43,60,14,20,skin,6);
+ if(j.cloth=='suit')s+=p('M40 74l10 14 10-14 3 4-13 34-13-34z','#fff')+p('M47 84h6l2 20-5 6-5-6z',j.col);
+ if(j.cloth=='coat')s+=l('M41 75l9 16 9-16M50 91v20','#b9c4d4',2);
+ if(j.cloth=='apron')s+=p('M34 82h32l6 30H28z',j.col)+l('M36 82l6-8M64 82l-6-8',j.col,4);
+ if(j.cloth=='work')s+=l('M42 75l8 8 8-8M50 83v28','#fff',2)+r(26,92,12,9,'rgba(255,255,255,.35)',2);
+ if(j.cloth=='plain')s+=l('M41 75c3 8 15 8 18 0','#fff',3);
+ s+=c(31,47,4,skin)+c(69,47,4,skin)+e(50,45,19,21,skin);
+ s+=[p('M30 44c-2-26 42-26 40 0-4-8-10-12-20-12s-16 4-20 12z',hc),p('M29 46c-3-28 45-28 42 0-3-6-8-10-14-13-6 5-20 5-28 13z',hc),p('M30 42c0-22 40-22 40 0-8-9-32-9-40 0z',hc),p('M29 47c-5-30 47-32 42 0l-4-9-6 2-5-6-6 6-6-5-6 5-5-2z',hc),p('M30 43c-1-24 41-24 40 0-10-3-18-6-24-12-3 6-9 10-16 12z',hc)][hs];
+ s+=c(43,48,2.1,K)+c(57,48,2.1,K)+l('M44 56c3 4 9 4 12 0',K,2)+c(38,54,3,'rgba(232,67,46,.22)')+c(62,54,3,'rgba(232,67,46,.22)');
+ if(j.hat=='band')s+=p('M29 37c0-20 42-20 42 0-12-5-30-5-42 0z','#fff')+l('M29 37c12-5 30-5 42 0',j.col,3.5);
+ if(j.hat=='cap')s+=p('M30 35c0-20 40-20 40 0z',j.col)+p('M28 34h44c4 0 6 5 2 6-16-4-32-4-48 0-4-1-2-6 2-6z',K);
+ if(j.hat=='helm')s+=p('M28 37c-1-27 45-27 44 0z',Y)+r(24,35,52,5,'#e2a400',2.5)+r(46,15,8,21,'#fff',3);
+ if(j.hat=='straw')s+=e(50,35,34,7,'#e0b45c')+p('M33 34c0-21 34-21 34 0z','#efc979')+r(33,29,34,5,j.col);
+ if(j.hat=='head')s+=l('M30 46c-2-30 42-30 40 0',K,3.5)+r(26,41,8,13,j.col,4)+r(66,41,8,13,j.col,4)+l('M30 54c1 6 6 8 11 8',K,2);
+ if(j.hat=='mask')s+=r(31,39,38,16,K,8)+r(34,42,32,10,'#8fd3ee',5)+c(43,48,2,K)+c(57,48,2,K);
+ return s;
+}
+function pic(j){return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${j.tint}"/><g transform="translate(-9 3)">${person(j)}</g><circle cx="76" cy="75" r="21" fill="#fff"/><g transform="translate(60.5 59.5) scale(.775)">${ICON[j.icon]||''}</g></svg>`}
+
+const ring=(x,y,q,f,w=3)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="none" stroke="${f}" stroke-width="${w}"/>`,box=(x,y,w,h,f,q=0,b=1.6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="#fff" stroke="${f}" stroke-width="${b}"/>`,rot=(a,s,x=20,y=20)=>`<g transform="rotate(${a} ${x} ${y})">${s}</g>`,wh=(x,y=31,q=4.2)=>c(x,y,q,K)+c(x,y,1.5,W),lines=(x,y,w,n,g=4)=>Array.from({length:n},(_,i)=>l(`M${x} ${y+i*g}h${i==n-1?w*.6:w}`,SL,1.8)).join(''),sp=(n,f)=>Array.from({length:n},(_,i)=>rot(i*360/n,f)).join('');
+Object.assign(ICON,{
+spark:l('M4 4l12 14',K,4)+r(14,16,7,7,'#7c8799',1)+c(23,25,6,Y)+c(23,25,3,W)+l('M23 13v5M32 18l-4 3M35 27h-5M31 35l-4-4M22 37v-5M13 33l4-3',O,2.400),
+laptop:r(6,7,28,20,K,2)+r(8.5,9.5,23,15,'#8fd3ee')+p('M2 28h36l-3 5H5z',SL)+l('M15 14l-4 3 4 3M25 14l4 3-4 3',B,2),
+gear:sp(8,r(17,2,6,9,'#7c8799',1))+c(20,20,13,'#7c8799')+c(20,20,5,W),
+car:p('M8 18l4-8h15l6 8z',SL)+p('M13.500 12h6v6h-9zM21 12h5l4 6h-9z','#8fd3ee')+r(3,17,34,12,R,4)+wh(11,29)+wh(29,29)+r(33,20,4,3,Y),
+phone:r(11,2,18,36,K,3)+r(13,6,14,26,'#8fd3ee')+c(20,35,1.4,W)+[0,1,2].map(i=>r(15,9+i*7,4,4,[R,G,Y][i],1)+r(21,9+i*7,4,4,[B,O,W][i],1)).join(''),
+calc:r(8,3,24,34,'#4a5a78',3)+r(11,6,18,7,'#cfeee6')+[0,1,2].map(a=>[0,1,2].map(b=>r(11+b*6.5,16+a*6.5,5,5,b==2?O:W,1)).join('')).join(''),
+bulb:c(20,15,12,Y)+p('M14 24h12l-2 6h-8z',Y)+r(15,29,10,3,K,1)+r(16,33,8,3,K,1)+l('M16 15l4 4 4-4M20 19v8',O,2),
+box:p('M4 13 20 6l16 7-16 7z','#d9a566')+p('M4 13l16 7v16L4 29z',N)+p('M36 13l-16 7v16l16-7z','#b57d45')+p('M11 10l16 7v5l-4-2v-2L8 11z',M),
+badge:p('M20 2 35 8c0 14-4 24-15 30C9 32 5 22 5 8z',B)+p('M20 10l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',Y),
+office:r(8,4,24,33,'#8e9fc0',1)+[0,1,2,3].map(a=>[0,1,2].map(b=>r(11+b*7,8+a*6,4.500,3.500,a%2^b%2?Y:W)).join('')).join('')+r(17,31,6,6,K),
+plan:r(3,6,34,28,B,2)+l('M8 29V14l8-4 8 4v15zM8 20h16M28 12v17M26 12h4M26 29h4',W,1.6),
+lip:r(13,22,14,15,K,1)+r(14.500,16,11,7,Y)+p('M16 16V8l8-5v13z',R),
+globe:c(20,20,16,'#4aa8d8')+p('M10 9c5-2 9 0 8 4s-5 3-6 7 4 4 3 9-5 2-7-1-5-12 2-19zM24 12c4-3 8 0 10 4s0 8-3 8-3 5-6 4 0-6-2-9-2-5 1-7z',G),
+folder:p('M3 9h13l3 4h18v22H3z',Y)+p('M3 17h34v18H3z','#ffd65c')+box(9,5,20,12,SL,1)+p('M3 17h34l-2 18H5z','#f2b21a'),
+umb:p('M3 20a17 16 0 0 1 34 0c-3-3-6-3-8.500 0-3-3-5.500-3-8.500 0-3-3-6-3-8.500 0-2.500-3-5.500-3-8.500 0z',R)+l('M20 19v14a4 4 0 0 1-8 0M20 2v3',K,2.4),
+tooth:p('M10 6c4-3 7 0 10 0s6-3 10 0c6 5 2 13 1 18s-2 12-5 12-3-10-6-10-3 10-6 10-4-7-5-12S4 11 10 6z','#f3f6fb')+`<path d="M10 6c4-3 7 0 10 0s6-3 10 0c6 5 2 13 1 18s-2 12-5 12-3-10-6-10-3 10-6 10-4-7-5-12S4 11 10 6z" fill="none" stroke="${SL}" stroke-width="2"/>`+l('M12 11c1-1 3-1 4 0',T,2),
+tools:rot(45,r(17,12,6,25,SL,3)+p('M12 2v8l4 5h8l4-5V2h-4v7h-8V2z',SL))+rot(-45,r(18.500,3,3,15,'#7c8799')+r(16,17,8,19,R,3)),
+plane:p('M38 5c-2-3-5-2-8 1l-7 7L7 8l-3 3 13 8-7 8-5-1-2 2 6 4 4 6 2-2-1-5 8-7 8 13 3-3-5-16 7-7c3-3 4-5 3-6z','#5a87c8'),
+paper:box(5,4,30,32,K,1)+r(8,7,24,5,K)+r(8,15,11,10,SL)+lines(22,16,10,3)+lines(8,29,24,2,3),
+pan:c(16,20,13,K)+c(16,20,10,'#4a4560')+rot(0,r(28,17.500,11,5,N,2))+c(16,20,6,W)+c(16,20,3,Y),
+mega:p('M6 15 28 5v28L6 25z',R)+r(3,15,8,10,W,2)+r(3,15,8,10,'rgba(232,67,46,.35)',2)+l('M11 26l3 9h4l-2-8',K,2.6)+l('M32 12l4-3M33 19h5M32 26l4 3',O,2.4),
+flag:l('M9 3v34',K,3)+p('M10 4c8-4 12 4 24 0v17c-12 4-16-4-24 0z',T)+p('M10 10c8-4 12 4 24 0v5.500c-12 4-16-4-24 0z',W),
+ic:[12,20,28].map(v=>l(`M${v} 3v34M3 ${v}h34`,SL,2)).join('')+r(8,8,24,24,K,3)+r(13,13,14,14,'#2f9e57',1)+c(11.500,11.500,1.200,W),
+doc:box(8,3,24,34,SL,2)+lines(12,10,16,4)+c(26,30,4.500,R),
+cone:p('M17 4h6l9 28H8z',O)+p('M14.500 12h11l2 6h-15zM11.500 22h17l2 6h-21z',W)+r(3,32,34,4,O,1),
+cart:l('M3 6h5l5 19h18l4-14H10',K,2.600)+p('M10.500 12h24l-3 12h-18z',T)+c(15,31,3,K)+c(29,31,3,K)+l('M18 12v12M25 12v12',W,1.400),
+bus:r(3,7,34,23,G,4)+r(6,11,28,8,'#cfeaf4',1)+l('M13 11v8M20 11v8M27 11v8',G,2)+r(3,22,34,2,W)+wh(11)+wh(29),
+window:r(5,4,30,32,N,1)+r(8,7,11,26,'#bfe6f5')+r(21,7,11,26,'#bfe6f5')+l('M10 15l6-6M23 17l7-7',W,2),
+tv:r(3,6,34,23,K,3)+r(6,9,28,17,'#4aa8d8',1)+p('M16 12l10 5.500-10 5.500z',W)+r(12,32,16,3,K,1),
+ticket:rot(-15,p('M3 12h34v6a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6z',Y)+l('M26 14v14',W,1.600)+lines(8,17,14,3)),
+solar:c(31,8,5,O)+p('M9 13h20l7 20H3z',B)+l('M16 13l-3 20M22.500 13l3 20M7 19.500h24M5 26h29',W,1.400),
+shirt:p('M13 5 3 11l4 8 5-2v19h16V17l5 2 4-8-10-6c-2 4-12 4-14 0z',T)+l('M20 16v17',W,1.200),
+server:[4,15,26].map(y=>r(6,y,28,9,'#4a5a78',2)+c(12,y+4.500,1.800,'#5ff0a0')+l(`M18 ${y+4.500}h12`,SL,1.600)).join(''),
+ring:ring(20,26,11,Y,4)+p('M13 4h14l4 5-11 10L9 9z','#8fd3ee')+l('M9 9h22M16 9l4 10 4-10',W,1.200),
+passport:r(8,3,24,34,'#8a2433',2)+ring(20,16,6,Y,1.800)+l('M14 16h12M20 10v12M14 28h12M16 32h8',Y,1.600),
+money:r(3,10,34,20,'#bfe0c2',2)+`<rect x="5" y="12" width="30" height="16" rx="1" fill="none" stroke="${G}" stroke-width="1.400"/>`+c(20,20,6,G)+t(20,23.500,'円',W,9),
+micro:l('M8 36h24M12 31h12',K,3)+rot(20,r(15,3,8,16,B,2)+r(16.500,18,5,6,K))+l('M25 11c9 5 9 17-1 25',K,3)+r(11,27,12,2.600,SL),
+lettuce:c(20,17,13,'#7cc85a')+c(11,17,7,'#93d873')+c(29,17,7,'#93d873')+c(20,11,7,'#a9e38c')+l('M20 10v16M20 18l-6-4M20 20l6-5',W,1.600)+r(6,30,28,6,SL,1),
+house:p('M20 3 38 19H2z',R)+r(7,18,26,18,M)+r(17,25,7,11,N)+r(10,22,5,5,'#8fd3ee')+r(26,22,5,5,'#8fd3ee'),
+film:r(4,7,32,26,K,2)+r(10,11,20,18,'#8fd3ee')+[0,1,2,3].map(i=>r(5.500,10+i*5.700,3,3,W)+r(31.500,10+i*5.700,3,3,W)).join('')+p('M17 15l8 5-8 5z',W),
+factory:p('M3 36V18l9 5v-5l9 5v-5l9 5V6h6v30z','#7c8799')+[7,15,23].map(x=>r(x,27,4.500,4.500,Y)).join('')+c(31,4,3,SL)+c(26,3,2.200,SL),
+fabric:r(4,6,10,28,'#5a6fc0',5)+p('M9 6h27v24c-9 4-18-4-27 4z','#7f93e0')+[[17,13],[26,13],[21,21],[31,20],[15,27]].map(a=>c(a[0],a[1],2,W)).join(''),
+cube:p('M20 3 35 11v17l-15 9-15-9V11z',T)+p('M20 3 35 11l-15 8L5 11z','#7fd6d8')+p('M20 19l15-8v17l-15 9z','#0f7f85'),
+coin:c(20,20,16,'#e0a100')+c(20,20,13,Y)+t(20,26,'¥','#a87400',17),
+chair:r(9,3,22,18,O,3)+r(7,20,26,5,'#c96a14',2)+l('M10 25v12M30 25v12',N,3),
+camera:r(3,10,34,23,K,4)+r(13,6,13,6,K,2)+c(20,21.500,9,W)+c(20,21.500,6.500,B)+c(18,19.500,2,W)+c(32,14.500,1.800,R),
+bone:rot(45,r(16,9,8,22,M)+c(15.500,8,5,M)+c(24.500,8,5,M)+c(15.500,32,5,M)+c(24.500,32,5,M))+l('M4 26l5 1M6 32l3-3',R,2),
+baby:c(20,18,13,'#f7cfa9')+c(15,18,1.700,K)+c(25,18,1.700,K)+l('M16 23c2 3 6 3 8 0M18 6c3-3 6 0 4 3',K,1.800)+c(11,22,2.200,P)+c(29,22,2.200,P)+p('M7 33c6-5 20-5 26 0v4H7z','#bfe6f5'),
+xray:r(5,3,30,34,'#1d2c4a',2)+l('M20 8v24','#dff1ff',2.600)+[12,17,22,27].map(y=>l(`M11 ${y+2}c3-4 6-3 9-2 3-1 6-2 9 2`,'#dff1ff',1.800)).join(''),
+wine:p('M12 3h16c2 12-2 17-8 17S10 15 12 3z','#e9eef5')+p('M11.500 10h17c0 7-3 10-8.500 10s-8.500-3-8.500-10z','#8a2446')+l('M20 20v13M13 35h14',SL,2.800),
+wind:l('M20 18v20',SL,3.200)+[0,120,240].map(a=>rot(a,p('M19 16c-3-6-1-12 1-15 2 3 3 9 1 15z',T),20,16)).join('')+c(20,16,2.600,K),
+stage:r(2,3,36,5,R)+p('M2 8h9c0 10-3 16-9 18zM38 8h-9c0 10 3 16 9 18z',R)+r(2,29,36,7,N)+c(20,19,5,Y)+p('M13 29c0-7 14-7 14 0z',B),
+shopbag:p('M6 13h28l2 24H4z',P)+l('M14 17v-6a6 6 0 0 1 12 0v6',K,2.200),
+shop:r(5,16,30,20,M)+p('M5 5h30l3 11H2z',R)+p('M11 5h6l-1 11H9.500zM23 5h6l1.500 11H24z',W)+r(9,21,11,10,'#8fd3ee')+r(24,21,7,15,N),
+shake:p('M2 13l9-3 9 4 9-4 9 3v14l-6 2-9 7-5-1-9-8-7-1z','#f3bd92')+r(1,11,6,17,B,1)+r(33,11,6,17,G,1)+l('M20 14l-6 6 4 2 5-4 8 8M18 34l-4-4M23 33l-5-5',K,1.500),
+sew:p('M5 8h26v7h-5v9h-5v-9H12v14H5z',B)+r(2,29,36,6,K,1)+l('M23.500 24v5',SL,2)+c(33,11,4,Y)+c(9,12,1.800,W),
+roller:r(5,4,26,10,T,3)+l('M31 9h5v9H20v6',K,2.600)+r(17,23,6,14,O,2)+p('M7 14h4v5a2 2 0 0 1-4 0z',T),
+recycle:sp(3,p('M14 13 20 4l6 9h-3.500l3 5h-5L20 12l-3 1z',G))+c(20,20,2.500,W),
+rebar:[8,16,24,32].map(y=>l(`M3 ${y}h34`,'#7c8799',2.600)+l(`M${y} 3v34`,N,2.600)).join(''),
+printer:r(10,3,20,11,W)+box(10,3,20,11,SL)+r(4,13,32,15,'#5b6b86',3)+box(9,23,22,13,SL)+lines(12,27,15,2)+c(31,18,1.800,'#5ff0a0'),
+pour:p('M4 5h20l-2 13H8z','#5b6b86')+p('M22 9l7 2c3 2 3 6 3 11h-4c0-5 0-7-3-8l-4-1z',O)+r(17,24,21,12,N,1)+r(21,24,13,7,Y),
+plug:r(10,14,20,13,Y,3)+l('M15 5v9M25 5v9M20 27v4c0 5 8 2 8 7',K,3),
+pen:rot(40,r(16,2,8,23,B,2)+p('M16 25h8l-4 10z',Y)+r(16,8,8,3,W))+l('M4 37h14',K,2),
+parl:p('M16 4h8v8h-8z',SL)+p('M20 0l6 6H14zM13 12h14l2 8H11z',SL)+r(3,20,34,16,'#d8cdb8')+[6,11,16,21,26,31].map(x=>r(x,23,3,9,K)).join('')+r(2,34,36,3,N),
+note:l('M13 29V7l20-4v22',K,3)+e(9,30,6,4.500,R)+e(29,26,6,4.500,R)+l('M13 12l20-4',K,3),
+meter:c(20,20,16,K)+c(20,20,13,W)+l('M11 24a10 10 0 0 1 18 0',SL,3)+l('M20 24l6-9',R,2.600)+c(20,24,2.400,K),
+log:p('M11 13h20a8 8 0 0 1 0 16H11z',N)+c(11,21,8,M)+ring(11,21,5,N,1.400)+c(11,21,1.800,N)+l('M22 18h8M20 24h9','#7a4b24',1.600),
+level:l('M20 19 9 37M20 19l11 18M20 19v18',N,2.600)+r(9,7,20,12,Y,2)+c(31,13,4,K)+r(14,3,10,4,K,1),
+jar:r(11,3,18,6,N,2)+p('M8 10h24c3 9 2 19-3 27H11C6 29 5 19 8 10z','#a8673a')+r(12,17,16,11,M,1)+l('M16 22h8',N,2),
+ingot:p('M8 20h12l4 9H4zM22 20h12l3 9H20zM15 9h12l4 9H11z',Y)+p('M15 9h12l1 2H14zM8 20h12l1 2H7zM22 20h12l1 2H21z','#fff3b8'),
+hotel:r(7,6,26,31,'#b85a6e',1)+r(12,2,16,7,Y,1)+t(20,8,'HOTEL',K,5)+[0,1,2].map(a=>[0,1,2].map(b=>r(10.500+b*7,13+a*6,4.500,3.500,Y)).join('')).join('')+r(16,31,8,6,K),
+hatgrad:p('M20 7 39 16l-19 9L1 16z',K)+p('M10 21v9c5 5 15 5 20 0v-9l-10 5z','#51466f')+l('M34 18v12',Y,2.400)+c(34,31,2.400,Y),
+glass:p('M9 6h22l-3 28H12z','#d8f0fa')+p('M10.300 16h19.400l-1.800 18H12z','#f7a13d')+r(15,20,6,6,W,1)+l('M24 18l7-15',R,2.400),
+game:p('M11 11h18c9 0 11 20 5 21-4 0-5-5-8-5H14c-3 0-4 5-8 5C0 31 2 11 11 11z','#51466f')+l('M8 19h7M11.500 15.500v7',W,2.600)+c(27,17,2,R)+c(31,21,2,Y),
+dna:l('M11 3c0 12 18 12 18 22s-3 10-3 12',R,3)+l('M29 3c0 12-18 12-18 22s3 10 3 12',B,3)+l('M14 7h12M17 13h6M13 22h14M13 28h14',SL,1.800),
+cow:e(20,19,12,12,W)+p('M10 11C6 8 3 10 2 14c4 2 7 1 9-1zM30 11c4-3 7-1 8 3-4 2-7 1-9-1z',K)+p('M12 9c4-4 8 0 7 7-4 4-9 0-7-7z',K)+e(20,29,10,7,P)+c(16,29,1.500,K)+c(24,29,1.500,K)+c(15,18,1.600,W)+c(15,18,.9,K)+c(25,18,1.600,K),
+clap:r(4,16,32,20,K,2)+rot(-12,r(4,7,32,7,K,1)+[7,15,23,31].map(x=>p(`M${x} 7h4l-3 7h-4z`,W)).join(''),4,14)+lines(9,22,22,3),
+case:l('M14 11V6h12v5',K,2.800)+r(3,11,34,24,N,3)+r(3,20,34,3,'#6e4426')+r(17,18,6,7,Y,1),
+burger:p('M4 17C4 8 12 5 20 5s16 3 16 12z','#e0a052')+r(3,17,34,4,G,2)+r(4,21,32,5,'#6e3a20',2)+p('M4 24h32l-7 4-5-3-5 3z',Y)+r(4,28,32,7,'#e0a052',3)+c(14,11,1,W)+c(21,9,1,W)+c(27,12,1,W),
+bread:p('M7 18c-6-3-3-13 6-13h14c9 0 12 10 6 13v17H7z','#b8702c')+p('M10 17c-4-3-2-9 4-9h12c6 0 8 6 4 9v15H10z','#f5d49a'),
+bouquet:[[13,11,R],[21,7,P],[28,12,Y],[17,16,W],[24,17,R]].map(a=>c(a[0],a[1],5,a[2])+c(a[0],a[1],1.800,O)).join('')+p('M8 18h24l-9 19h-6z',T)+l('M14 28h12',W,2.400),
+bike:ring(10,26,8,K,2.400)+ring(30,26,8,K,2.400)+l('M10 26l7-13h9l4 13M17 13l5 13h-12M22 26l5-13M14 11h6M26 13l-1-5h5',R,2.200),
+bento:r(3,8,34,25,K,3)+r(6,11,15,19,W,1)+c(13.500,20.500,3,R)+r(23,11,11,8,Y,1)+r(23,21,11,9,G,1)+c(28.500,25.500,3,O),
+bed:r(3,9,4,26,N,1)+r(5,21,32,9,B,2)+r(7,15,11,8,W,2)+box(7,15,11,7,SL,2)+r(34,20,4,15,N,1),
+ball:c(20,20,16,O)+l('M4 20h32M20 4v32M9 9c8 6 8 16 0 22M31 9c-8 6-8 16 0 22',K,1.600),
+soccer:c(20,20,16,W)+ring(20,20,16,K,1.800)+p('M20 13l7 5-3 8h-8l-3-8z',K)+l('M20 13V5M27 18l8-3M24 26l5 7M16 26l-5 7M13 18l-8-3',K,1.600),
+apple:p('M20 12c-9-6-16 1-15 10s8 16 15 13c7 3 14-4 15-13s-6-16-15-10z',R)+l('M20 12c0-4 1-7 4-9',N,2.400)+p('M23 8c3-5 8-4 10-4-1 4-5 7-10 4z',G)+e(12,19,2,4,'#ff9d8c'),
+aid:r(4,11,32,24,W,4)+`<rect x="4" y="11" width="32" height="24" rx="4" fill="none" stroke="${R}" stroke-width="2.400"/>`+l('M14 11V6h12v5',R,2.600)+r(17,16,6,14,R)+r(13,20,14,6,R),
+wheat:l('M20 38V12',G,2.400)+[10,16,22].map(y=>e(15,y,3,5,Y)+e(25,y,3,5,Y)).join('')+e(20,6,3,5,Y),
+rice:p('M4 19h32c0 10-6 16-16 16S4 29 4 19z',B)+p('M6 19C7 9 14 6 20 6s13 3 14 13z',W)+`<path d="M6 19C7 9 14 6 20 6s13 3 14 13" fill="none" stroke="${SL}" stroke-width="1.600"/>`+l('M14 14l2 1M20 10l2 1M25 15l2 0',SL,1.600),
+violin:rot(35,r(18.500,0,3,17,K)+c(20,17,6.500,N)+c(20,28,8.500,N)+r(16,20,8,5,N)+l('M18.500 16v14M21.500 16v14',M,1)+l('M15 24c1 2 0 4 1 6M25 24c-1 2 0 4-1 6',K,1.400)),
+video:r(2,11,25,20,K,3)+p('M27 18l10-6v18l-10-6z',K)+c(10,7,5,'#51466f')+c(20,7,5,'#51466f')+r(6,15,9,6,'#8fd3ee',1)+c(21,18,2,R),
+vend:r(7,2,26,36,R,2)+r(10,5,15,18,'#cfeaf4',1)+[0,1].map(a=>[0,1,2].map(b=>r(11.500+b*4.500,7+a*8,3,6,[B,Y,G][(a+b)%3],1)).join('')).join('')+r(27,9,3.500,8,W)+r(10,28,20,6,K,1),
+urushi:p('M4 14h32c0 10-6 15-16 15S4 24 4 14z','#a3201c')+e(20,14,16,4.500,'#3a1210')+p('M13 28h14l2 6H11z','#a3201c')+p('M16 22c2-3 6-3 8 0-3 2-5 2-8 0z',Y),
+tulip:l('M20 20v18M20 34c-6 0-9-5-9-10M20 34c6 0 9-5 9-10',G,2.800)+p('M10 5l5 5 5-7 5 7 5-5c2 10-2 17-10 17S8 15 10 5z',P),
+tire:c(20,20,17,K)+c(20,20,10,SL)+c(20,20,4,W)+sp(10,r(18.500,2,3,4,'#7c8799')),
+tile:[0,1,2].map(a=>[0,1,2].map(b=>r(3+b*12,3+a*12,10.500,10.500,(a+b)%2?'#bfe6f5':T,1)).join('')).join(''),
+tiger:c(20,21,15,O)+c(9,8,4.500,O)+c(31,8,4.500,O)+p('M20 6v8M13 8l2 6M27 8l-2 6M6 20l6 1M6 26l6-1M34 20l-6 1M34 26l-6-1',K)+l('M20 7v6M14 8l1.500 5M26 8l-1.500 5M6 20l5 1M6 26l5-1M34 20l-5 1M34 26l-5-1',K,2)+e(20,27,6,5,W)+c(14,19,1.800,K)+c(26,19,1.800,K)+p('M17.500 24h5L20 27z',K),
+thread:r(9,4,22,5,N,2)+r(9,31,22,5,N,2)+r(12,9,16,22,R)+l('M12 13l16 3M12 18l16 3M12 23l16 3',W,1.300)+l('M28 28c6 0 8 4 9 8',R,1.800),
+tent:p('M20 6 38 34H2z',O)+p('M20 14l9 20H11z',K)+l('M20 6l-2-4M20 6l3-4',N,2),
+teddy:c(10,9,5,N)+c(30,9,5,N)+c(20,16,11,N)+e(20,20,5,4,M)+c(15.500,14,1.600,K)+c(24.500,14,1.600,K)+c(20,18.500,1.600,K)+e(20,33,11,8,N)+e(20,33,6,5,M),
+taxi:r(15,5,10,5,Y,1)+p('M8 18l4-8h16l5 8z',SL)+r(3,17,34,12,Y,4)+wh(11,29)+wh(29,29)+t(20,26,'TAXI',K,7),
+tanker:r(2,11,24,14,SL,7)+p('M26 13h7l5 7v7H26z',R)+p('M29 15.500h3l3 4.500h-6z',W)+r(2,25,36,3,K)+wh(9)+wh(17)+wh(31)+r(10,15,8,5,Y),
+sushi:p('M4 21c0-5 32-5 32 0v5c0 6-32 6-32 0z',W)+`<path d="M4 21v5c0 6 32 6 32 0v-5" fill="none" stroke="${SL}" stroke-width="1.600"/>`+p('M2 20c4-11 30-13 36-2-4 6-8 2-18 3S6 25 2 20z',O)+l('M11 13l3 6M19 11l3 7M27 12l3 6',W,1.800),
+steer:ring(20,20,15,K,4.500)+c(20,20,5,K)+l('M6 18h10M24 18h10M20 25v10',K,4),
+scalpel:rot(45,r(17,15,6,22,SL,2)+p('M17 15c0-7 2-11 6-13v13z','#7c8799')+l('M20 21v12',W,1.400)),
+scaf:l('M8 37V3M32 37V3M8 11h24M8 24h24M8 24 32 11M8 37l24-13','#7c8799',2.400)+r(4,9.500,32,3,Y)+r(4,22.500,32,3,Y),
+sake:p('M14 3h8v7c6 3 5 9 5 14v12H9V24c0-5-1-11 5-14z','#4d7a6a')+r(12,21,12,11,W)+t(18,30,'酒',K,8)+p('M28 27h10l-2 9h-6z',W)+box(28,28,10,8,B,2),
+roof:p('M20 5 39 20H1z','#4a5a78')+l('M14 11l-3 8M20 8v11M26 11l3 8','#8e9fc0',1.800)+r(6,21,28,15,M)+r(16,26,8,10,N),
+road:p('M14 3h12l11 34H3z','#5b6b86')+l('M20 5v5M20 15v6M20 27v8',W,2.600)+r(1,28,8,3,Y),
+regi:r(8,4,17,9,K,1)+r(10,6,13,5,'#cfeee6')+p('M6 15h28l3 11H3z','#8e9fc0')+r(3,26,34,10,'#4a5a78',1)+[0,1,2].map(i=>r(10+i*6,18,4,4,W,1)).join('')+r(16,30,8,2,Y),
+razor:r(13,4,14,33,SL,5)+p('M13 10l14 6v5l-14-6zM13 22l14 6v5l-14-6z',R)+p('M13 16l14 6v3l-14-6z',B)+r(11,2,18,5,K,2)+r(11,34,18,4,K,2),
+rail:l('M12 3 5 37M28 3l7 34','#7c8799',3.400)+[8,15,23,32].map((y,i)=>l(`M${9-i*2} ${y}h${22+i*4}`,N,3)).join(''),
+quake:p('M20 8 34 19H6z',R)+r(9,19,22,14,M)+l('M21 18l-3 5 5 3-3 7',K,2)+l('M2 37c3-4 5 3 9 0s5 3 9 0 5 3 9 0 5 3 9 0',O,2.400),
+press:r(5,3,30,6,'#5b6b86',1)+r(16,9,8,8,SL)+r(10,17,20,5,K)+r(5,31,30,6,'#5b6b86',1)+p('M10 26h20v3H10z',O),
+pole:l('M20 3v35',N,3.600)+l('M6 9h28M9 16h22',N,2.800)+l('M0 12c8 4 12 0 20-2M40 12c-8 4-12 0-20-2',K,1.400)+[8,32,12,28].map((x,i)=>r(x-1.500,i<2?5:12,3,4,T,1)).join(''),
+needle:rot(40,l('M20 4v32',SL,2)+r(17.500,2,5,12,Y,2))+c(10,12,3,R)+c(30,29,2,P),
+nail:p('M12 17c0-18 16-18 16 0v20H12z','#f3bd92')+p('M14.500 14c0-13 11-13 11 0v6c-3 3-8 3-11 0z',R)+c(18,11,1.500,W)+c(22,15,1.500,Y),
+molec:l('M10 12l11 8 10-8M21 20v12',K,2.600)+c(10,11,6,R)+c(31,11,5,B)+c(21,20,6,Y)+c(21,33,4.500,T),
+milk:p('M11 12l4-8h10l4 8v25H11z',W)+`<path d="M11 12l4-8h10l4 8v25H11zM11 12h18" fill="none" stroke="${SL}" stroke-width="1.600"/>`+r(11,19,18,10,B)+t(20,27,'牛乳',W,7),
+letter:r(3,8,34,24,M,2)+l('M4 10l16 13L36 10',N,2.200)+r(27,20,7,9,R,1),
+knife:p('M3 10h22c0 7-3 11-8 11H3z',SL)+r(24,9,14,7,N,2)+c(29,12.500,1,W)+c(34,12.500,1,W)+p('M6 27h26l2 8H4z','#e6c58f'),
+kimono:p('M14 4h12l3 4 10 4v12h-8v13H9V24H1V12l10-4z','#b8327f')+l('M14 4l7 12M26 4l-8 14',W,2.200)+r(9,18,22,6,Y)+c(6,17,1.600,W)+c(34,17,1.600,W),
+key:ring(13,13,8,Y,4.500)+l('M19 19l15 15M28 28l4-4M32 32l4-4',Y,4),
+ice:p('M8 10 22 5l11 6-14 6zM8 10l11 7v17L8 27zM33 11v16l-14 7V17z','#a9def2')+l('M8 10l11 7 14-6M19 17v17',W,1.800),
+helmw:ring(20,20,11,N,4)+sp(8,r(18.700,0,2.600,12,N,1))+sp(4,l('M20 20V10',N,2.400))+c(20,20,3.500,Y),
+hammer:rot(-35,r(17,12,6,26,N,2)+r(8,3,24,11,'#5b6b86',2)),
+ham:e(17,20,14,12,'#e58a86')+e(17,20,10,8,'#f5b8b0')+c(17,20,3,W)+r(29,17,8,6,M,3)+c(38,17,2.400,M)+c(38,23,2.400,M),
+golf:l('M14 3v33',K,2.200)+p('M15 3l15 6-15 6z',R)+e(18,36,15,3,G)+c(30,31,4,W)+ring(30,31,4,SL,1.200),
+glasses:ring(11,21,8,K,3)+ring(29,21,8,K,3)+l('M19 20h2M3 19l1-8M37 19l-1-8',K,2.600)+l('M8 20l4-3M26 20l4-3','#8fd3ee',2),
+fuel:r(6,4,19,33,R,2)+r(9,8,13,9,W,1)+r(3,34,25,4,K,1)+l('M25 18h5v12a3 3 0 0 0 6 0V14l-6-6',K,2.600),
+fork:p('M4 18h14v12H4z',Y)+l('M7 18V6h10l4 12',K,2.400)+l('M24 4v28h13',K,2.800)+r(26,17,11,12,'#d9a566')+wh(8,32)+wh(18,32,3.400),
+ferris:ring(20,17,13,T,2)+l('M20 17 10 37M20 17l10 20M6 37h28',K,2.400)+sp(8,r(17.500,1,5,5,R,1)).replace(/rotate\((\d+(?:\.\d+)?) 20 20\)/g,'translate(0 -3) rotate($1 20 20)')+c(20,17,2,Y),
+dump:p('M2 9h24l-3 14H6z',Y)+p('M26 13h7l5 7v7H26z',O)+p('M29 15.500h3l3 4.500h-6z',W)+r(3,24,35,3,K)+wh(10)+wh(31)+p('M6 9c4-6 14-6 17 0z',N),
+dumb:r(10,17.500,20,5,SL)+r(4,9,6,22,K,2)+r(30,9,6,22,K,2)+r(1,14,4,12,R,1)+r(35,14,4,12,R,1),
+drum:r(8,5,24,31,B,2)+e(20,6,12,3,'#5f86e0')+l('M8 15h24M8 26h24',W,1.800)+p('M20 15c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z',Y),
+drone:r(14,16,12,8,K,3)+l('M15 17 7 11M25 17l8-6M15 23l-8 6M25 23l8 6',K,2.400)+[[7,10],[33,10],[7,30],[33,30]].map(a=>e(a[0],a[1],7,2,T)).join('')+c(20,25,3,R),
+dress:p('M14 3l3 5h6l3-5 2 10-3 4 9 20H6l9-20-3-4z','#b8327f')+r(14,15,12,3,Y),
+digger:r(4,28,20,8,K,4)+r(6,17,15,11,Y,1)+r(8,11,9,8,'#8fd3ee',1)+l('M20 19 28 7l8 10',Y,3.400)+p('M31 17h8l-2 8h-5z','#5b6b86'),
+diary:r(7,3,26,34,'#8a5a2b',2)+r(11,3,22,34,N,2)+box(15,9,14,8,M,1)+l('M30 3v34',R,2)+[8,15,22,29].map(y=>r(5,y,5,2.400,SL,1)).join(''),
+cup:p('M6 13h23v12c0 6-4 10-11.500 10S6 31 6 25z',W)+`<path d="M6 13h23v12c0 6-4 10-11.500 10S6 31 6 25zM29 17c9-2 9 10 0 9" fill="none" stroke="${N}" stroke-width="2.400"/>`+e(17.500,14,10,2.400,'#6e3a20')+l('M13 8c-2-2 2-3 0-6M21 8c-2-2 2-3 0-6',SL,1.800),
+comb:r(4,9,32,7,T,2)+[6,10,14,18,22,26,30].map(x=>r(x,15,2.400,14,T,1)).join('')+c(34,28,2.400,P),
+clock:c(20,20,17,K)+c(20,20,14,W)+l('M20 10v10l7 4',K,2.600)+sp(12,r(19.300,7,1.400,2.600,R)),
+can:r(8,5,24,31,SL,3)+r(8,11,24,18,R)+c(20,20,6,Y)+e(20,6,12,2.600,'#dfe5ee'),
+cake:p('M4 22 31 13c4 2 5 5 5 9z',W)+`<path d="M4 22 31 13c4 2 5 5 5 9" fill="none" stroke="${SL}" stroke-width="1.400"/>`+r(4,22,32,13,'#f5d49a')+r(4,26.500,32,3.500,P)+c(22,12,5,R)+l('M22 7l2-4',G,2),
+bug:e(20,23,9,12,'#7a4b24')+c(20,10,5,K)+l('M20 14v21M11 18 4 13M11 24H3M12 30l-7 5M29 18l7-5M29 24h8M28 30l7 5M17 6l-3-4M23 6l3-4',K,2),
+bridge:l('M2 27h36',K,3.400)+l('M11 5v31M29 5v31',R,3.400)+l('M2 20C7 18 10 12 11 6c3 18 15 18 18 0 1 6 4 12 9 14',R,1.800)+l('M16 17v9M20 19v7M24 17v9',R,1.400),
+brick:[0,1,2,3].map(i=>(i%2?[3,9,24]:[3,20]).map((x,k)=>r(x,5+i*8,i%2?(k==0?5:k==1?14:13):16,6.500,k%2?'#c25b3a':'#d9744f',1)).join('')).join(''),
+block3:[[4,13],[23,4],[23,24]].map(a=>r(a[0],a[1],13,12,B,2)+r(a[0]+3,a[1]+4,7,2,W)).join('')+l('M17 17l6-6M17 21l6 7',K,2.200),
+beer:r(6,11,21,25,Y,2)+r(27,16,8,14,'none',3)+`<rect x="27" y="17" width="7" height="12" rx="3" fill="none" stroke="${SL}" stroke-width="3"/>`+c(10,10,5,W)+c(17,8,6,W)+c(24,10,5,W)+l('M6 13h21',W,4)+l('M12 20v11M19 20v11','#e0a100',2),
+bagp:r(4,14,32,21,N,4)+p('M4 18a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4l-16 9z','#b57d45')+l('M13 14c0-12 14-12 14 0',K,2.600)+c(20,26,2.600,Y),
+atom:[0,60,120].map(a=>rot(a,`<ellipse cx="20" cy="20" rx="17" ry="6.500" fill="none" stroke="${T}" stroke-width="2.200"/>`)).join('')+c(20,20,4,R),
+anvil:p('M3 12h31v5c-6 0-9 2-10 6v5h5v6H10v-6h5v-5C11 21 5 19 3 12z','#5b6b86')+r(19,6,14,4,O,1),
+antenna:l('M20 17 11 37M20 17l9 20M14 30h12',K,2.800)+c(20,14,3,R)+l('M13 8c-4 4-4 9 0 13M27 8c4 4 4 9 0 13M8 4C1 10 1 19 8 25M32 4c7 6 7 15 0 21',T,2.200)
+});
+
+const $=i=>document.getElementById(i),CAT={食:['食べ物','#e8742a','#fde3cc'],命:['命と健康','#d43d55','#fbdbe0'],守:['守る・調べる','#2456c8','#d7e2fa'],建:['建てる・工事','#8a5a2b','#eedfca'],製:['ものをつくる','#5b6b86','#dde3ec'],運:['運ぶ・乗り物','#0f7f95','#cfebf0'],自:['自然・生き物','#2b8a4b','#d5efd9'],伝:['伝える・見せる','#b8327f','#f8d9ea'],技:['技術・研究','#6a43c0','#e4dbf8'],支:['人を支える','#c2601a','#fbe6b8'],暮:['くらしを支える','#1a8577','#cfeee6'],店:['お店・接客','#c2456b','#fde0d8'],商:['会社・お金','#4a5a9a','#e3e6f6']},
+RARE=['','よく出会う','たまに出会う','めったに出会えない','ほとんど出会えない'],
+LIKE={食:'食べること',生:'生き物',乗:'乗り物',絵:'絵やデザイン',音:'音や音楽',機:'機械や工作',話:'人と話すこと',動:'体を動かすこと',集:'コツコツ集中',本:'本やことば',数:'数字やなぞ解き',空:'空・海・自然'},
+PLACE={町:'まちの中',店:'お店',工:'工場・工房',野:'海・山・田畑',病:'病院・施設・園',社:'会社・役所',道:'駅・道路・港・空港',舞:'スタジオ・舞台',学:'学校・図書館・博物館',研:'研究室'},
+JU={udon:102,shoyu:11,neri:6,tofu:1,waga:4,kyu:493,shoku:288,nurse:156,gishi:176,shino:170,kogaku:164,kyukyu:401,gengo:169,yaku:158,shobo:155,kaiho:141,kaso:391,roki:519,kasai:146,secu:321,daiku:26,sakan:39,denki:46,haikan:47,ishi:306,ido:35,toki:17,eleva:48,truck:477,senin:207,kowan:499,tsukan:202,kansei:203,dispa:204,densha:192,ryoshi:509,yasai:505,jui:223,suizoku:224,kyusha:218,ringyo:230,ranger:501,sensui:33,inu:226,kanban:344,hanabi:307,shomei:353,anime:343,henshu:210,rokuon:213,shuwa:135,grap:334,ai:325,uchu:310,kisho:94,robo:231,choko:419,actu:468,hoiku:131,kaigo:134,sc:412,nihongo:397,sogi:422,kyoshi:180,shisho:182,gakugei:185,gomi:494,biru:97,biyo:116,piano:127,shinkan:98,seri:65,shoe:76};
+const WAY={a:'会社や店などに入り、働きながら仕事を覚える人が多い。',b:'大学などで関係のある分野を学んでから入る人が多い。',c:'高校のあと、大学や専門の学校で学び、試験などを受けて資格を取る。',d:'公務員などの採用試験に合格し、研修を受けて働き始める。',e:'専門学校や大学で技術を学んだり、自分の作品や実技を見せたりして入る人が多い。',f:'関係のある仕事で経験を積んでから就く人が多い。',g:'法律や専門の知識を勉強し、試験に合格して登録する。',h:'会社などに入り、働きながら必要な講習や資格を取る人が多い。',i:'大学で6年間学び、国家試験に合格したあと、研修で経験を積む。',j:'研修を受けたり、経験のある人のもとで学んだりして始める。家の仕事を継ぐ人もいる。',k:'大学などで必要な授業を取り、免許を取ってから採用試験などを受ける。',m:'決まった道はない。ほかの仕事で経験を積んでから始める人も、若いうちに始める人もいる。',n:'選挙に立候補し、国民の投票で選ばれると就ける。'},
+HAT={b:'band',c:'cap',h:'helm',s:'straw',e:'head',m:'mask'},CLO={p:'plain',a:'apron',c:'coat',s:'suit',w:'work'},MOVE={shoe:'店',biyo:'店',seri:'店',toki:'製'};
+// 収録番号からjob tagのページ番号へ
+const pageNo=n=>n<=62?n:n<=189?n-13:n<=304?n-12:n<=376?n-10:n<=446?n+11:n+14;
+const J=RAW.trim().split('\n').map(s=>{const a=s.split('|');return{id:a[0],n:a[1],y:a[2],cat:MOVE[a[0]]||a[3],rare:+a[4],icon:a[5],hat:a[6],cloth:a[7],d:a[8],s:a[9],q:a[10],w:a[11],m:a[12],like:a[13],place:a[14],u:JU[a[0]]}}).concat(MORE.trim().split('\n').map(s=>{const a=s.split('|'),u=pageNo(+a[0]);return{id:'n'+u,n:a[1],y:a[2],cat:a[3],rare:+a[4],icon:a[5],hat:HAT[a[6][0]]||'none',cloth:CLO[a[6][1]],d:a[7],s:'',q:a[8],w:WAY[a[9]],m:a[10],like:a[11],place:a[12],u}})),by={};
+const TOP='航空管制官 国会議員 競走馬の調教師 麻薬取締官 労働基準監督官 自然保護官（レンジャー） 宇宙開発技術者 花火師 調香師 科捜研の鑑定員 家庭裁判所調査官 裁判官 検察官 気象予報士 アクチュアリー 飛行機の運航管理者 外交官 検疫官（看護師） 国際公務員 オーケストラ奏者 漆器職人 せり人 義肢装具士 ピアノ調律師 井戸を掘る人（さく井工） 水族館の飼育員 動物園の飼育員 特許審査官 納棺師 日本酒づくり（杜氏・蔵人） 犬の訓練士 法務教官 潜水士 パイロット 声優 しょうゆ製造'.split(' ');J.forEach(j=>{if(TOP.includes(j.n))j.rare=4;j.col=CAT[j.cat][1];j.tint=CAT[j.cat][2];j.ln=[];by[j.id]=j});EDGES.trim().split('\n').forEach(s=>{const[a,b,...c]=s.split(' '),w=c.join(' ');by[a].ln.push([b,w]);by[b].ln.push([a,w])});
+// 手書きのつながりがない仕事には、特徴の近い仕事を選ぶ
+function near(j){if(j.ln.length)return j.ln;const hit=(a,b)=>[...a].filter(x=>b.includes(x));return J.filter(k=>k!==j).map(k=>{const L=hit(j.like,k.like),P=hit(j.place,k.place);return[(k.icon===j.icon?3:0)+(k.cat===j.cat?2:0)+L.length*1.5+(P.length?1:0)+(hash(j.id+k.id)%100)/200,k,L,P]}).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([,k,L,P])=>[k.id,k.cat===j.cat?'同じ「'+CAT[j.cat][0]+'」の仕事':L.length?'どちらも「'+LIKE[L[0]]+'」に関係':'同じ場所で働く'])}
+const NEW=()=>({met:[],first:[],pull:[],dup:0,snd:false,v:'town',tb:'',tl:''});let S=NEW();
+const KEY='shigoto-zukan-1',load=d=>{if(d&&Array.isArray(d.met)){S=Object.assign(S,d);for(const k of['met','first'])S[k]=(S[k]||[]).filter(i=>by[i]);delete S.last;S.pull=(Array.isArray(S.pull)?S.pull:[]).filter(x=>x&&by[x.i]);S.dup=+S.dup||0}},
+save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},met=i=>S.met.includes(i),
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const qpic='<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a2140"/><path d="M10 112c0-28 16-38 40-38s40 10 40 38z" fill="#51466f"/><circle cx="50" cy="44" r="22" fill="#51466f"/><text x="50" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#ffcd2e" font-family="sans-serif">?</text></svg>';
+const CC=['#e03a25','#2456c8','#1aa3a8','#f58a2a','#f49ab4','#2f9e57'],cap=(x,y,q,c,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><circle r="${q}" fill="#fff"/><path d="M${-q} 0a${q} ${q} 0 0 0 ${2*q} 0z" fill="#e3e8f0"/><path d="M${-q} 0a${q} ${q} 0 0 0 ${2*q} 0q${-q*.5} ${q*1.1} ${-2*q} 0z" fill="#fff"/><path d="M${-q} 0a${q} ${q} 0 0 1 ${2*q} 0z" fill="${c}"/><path d="M${-q*.6} ${-q*.35}a${q*.7} ${q*.7} 0 0 1 ${q*.5} ${-q*.4}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+{let o='',k=0;for(let y=0;y<5;y++)for(let x=0;x<7;x++){k++;o+=cap(36+x*41+(y%2)*20,222-y*35,21,CC[(x*5+y*2)%6],(k*67)%120-60)}$('caps').innerHTML=o}
+const firstBtn=i=>`<button class="new" data-first="${i}" aria-pressed="${S.first.includes(i)}">${S.first.includes(i)?'★ 気になる':'☆ 気になる'}</button>`;
+function meet(i){if(!met(i)){S.met.push(i);save()}count()}
+function count(){$('cnt').textContent=S.met.length;$('all').textContent=J.length;$('fc').textContent=S.first.length?' '+S.first.length:''}
+// ガチャの色：まちで会える仕事は青・銀、まちにいない仕事は金（当たり）、そのうち特にめずらしい仕事は虹（大当たり）
+const GT=j=>PL[j.id]?(j.rare>1?2:1):(j.rare>3?4:3);
+const TC=['','#2456c8','#aab6c8','#f0b400','url(#rb)'],ball=(t,a=-20)=>`<svg viewBox="-25 -25 50 50" aria-hidden="true"><defs><linearGradient id="rb"><stop offset="0" stop-color="#e03a25"/><stop offset=".25" stop-color="#ffcd2e"/><stop offset=".5" stop-color="#2f9e57"/><stop offset=".75" stop-color="#2456c8"/><stop offset="1" stop-color="#b8327f"/></linearGradient></defs>${cap(0,0,22,TC[t],a)}${t>2?`<path d="M0-13l2.500 5.500 6 .5-4.500 4 1.500 6L0-.5-5.500 2.500-4-3.500-8.500-7l6-.5z" fill="#fff" transform="rotate(${a}) translate(0 -1)"/>`:''}</svg>`,
+CN=['','青','銀','金','虹'],still=matchMedia('(prefers-reduced-motion:reduce)');
+$('odds').innerHTML='<p>まちにいない仕事は「当たり」。仕事の上下ではなく、まちの中では出会えないという意味です。</p>'+['','まちで会える仕事','まちで会える、少しめずらしい仕事','当たり：まちにいない仕事','大当たり：まちにいない、めずらしい仕事'].map((w,t)=>t?`<span>${ball(t)}${CN[t]}：${w}</span>`:'').join('');
+// 音（はじめはオフ）
+let ac=null;function snd(seq,type='triangle'){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime;for(const[f,d]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.75}}catch(e){}}
+const SE={1:[[520,.1]],2:[[520,.1],[660,.14]],3:[[523,.13],[659,.13],[784,.13],[1047,.35]],4:[[523,.12],[659,.12],[784,.12],[1047,.18],[784,.12],[1047,.18],[1319,.5]]};
+function sndBtn(){$('snd').textContent='音：'+(S.snd?'オン':'オフ');$('snd').setAttribute('aria-pressed',!!S.snd)}
+function confetti(el,n){if(still.matches)return;const b=el.getBoundingClientRect(),h=el.closest('dialog')||document.body;for(let k=0;k<n;k++){const d=document.createElement('i'),a=Math.random()*6.28,q=90+Math.random()*190;d.className='cf';d.style.cssText=`left:${b.left+b.width/2}px;top:${b.top+b.height/2}px;background:${CC[k%6]};--x:${Math.cos(a)*q}px;--y:${Math.sin(a)*q+70}px;--r:${Math.random()*720-360}deg`;h.appendChild(d);setTimeout(()=>d.remove(),1600)}}
+const shut=()=>S.pull.filter(x=>!x.o).length;
+function face(x,k,anim){const j=by[x.i];return x.o?`<div class="card r${GT(j)}${anim?' in1':''}"><button data-open="${x.i}">${pic(j)}<b>${j.n}</b><small>${GT(j)>2?'まちにいない仕事':'まちで会える仕事'}</small></button>${firstBtn(x.i)}${x.d?'<span class="rk dp">ダブり</span>':GT(j)>2?`<span class="rk">${GT(j)>3?'大当たり':'当たり'}</span>`:''}</div>`:`<button class="caps${anim==='drop'?' drop':''}" data-cap="${k}" aria-label="${CN[GT(j)]}のカプセルを開ける">${ball(GT(j),k*25-25)}<span>開ける</span></button>`}
+function tri(anim){if(!anim&&S.pull.length&&shut())$('say').textContent='カプセルを押して開けよう。';$('tri').innerHTML=S.pull.length?S.pull.map((x,k)=>face(x,k,anim)).join(''):[1,3,2].map((t,k)=>`<div class="caps">${ball(t,k*25-25)}<span>？</span></div>`).join('');ctl()}
+function ctl(){const n=shut(),g=S.dup>=3;$('pull').textContent=n?(n<S.pull.length?'残りを開ける':'全部開ける'):g?'金以上確定で回す':S.met.length?'もう一度回す':'ガチャを回す';
+ $('gz').innerHTML=`ダブり${[0,1,2].map(i=>`<i class="${S.dup>i?'on':''}"></i>`).join('')}${g?'次は金か虹が確定！':'3つで金以上が確定'}`;
+ const m=n?Math.max(...S.pull.map(x=>x.d?0:GT(by[x.i]))):0;$('gacha').classList.toggle('hot3',m===3);$('gacha').classList.toggle('hot4',m===4)}
+// くじ：虹6%・金30%・銀30%・青34%。6職以上に出会うと、ときどき(12%)ダブる
+const tier=sure=>{const r=Math.random();return sure?(r<.25?4:3):r<.06?4:r<.36?3:r<.66?2:1},any=a=>a[Math.floor(Math.random()*a.length)];
+function draw1(got,sure){const free=j=>!got.includes(j.id);
+ if(!sure&&S.met.length>=6&&Math.random()<.12){const o=J.filter(j=>met(j.id)&&GT(j)<3&&free(j));if(o.length)return{i:any(o).id,d:1}}
+ const t=tier(sure);for(const k of t===4?[4,3,2,1]:t===3?[3,4,2,1]:t===2?[2,1,3,4]:[1,2,3,4]){const o=J.filter(j=>GT(j)===k&&!met(j.id)&&free(j));if(o.length)return{i:any(o).id,d:0}}
+ return{i:any(J.filter(free)).id,d:1}}
+let busy=0;
+function pull(){if(busy)return;if(shut()){S.pull.map((x,k)=>k).filter(k=>!S.pull[k].o).forEach((k,n)=>{busy=1;setTimeout(()=>{openCap(k,1);if(!shut()){busy=0;const w=S.pull.find(x=>!x.d&&GT(by[x.i])===4);if(w)win(w.i)}},still.matches?0:n*420)});return}
+ busy=1;$('pull').disabled=true;$('mac').classList.add('spin');snd([[180,.12],[150,.12],[180,.12],[150,.12],[200,.2]],'square');
+ const sure=S.dup>=3,at=sure?Math.floor(Math.random()*3):-1,got=[],out=[];for(let k=0;k<3;k++){const x=draw1(got,k===at);got.push(x.i);out.push(x)}if(sure)S.dup-=3;
+ setTimeout(()=>{S.pull=out;save();tri('drop');const m=Math.max(...out.map(x=>x.d?0:GT(by[x.i])));$('say').textContent=m===4?'虹のカプセルが出た！ 何の仕事だろう？':m===3?'金のカプセルが出た！ 開けてみよう。':'カプセルを押して開けよう。';
+  $('mac').classList.remove('spin');$('pull').disabled=false;busy=0;if(innerWidth<=680)$('say').scrollIntoView({block:'center',behavior:still.matches?'auto':'smooth'})},still.matches?50:950)}
+function openCap(k,all){const x=S.pull[k];if(!x||x.o)return;x.o=1;const j=by[x.i];if(x.d)S.dup++;else if(!met(x.i))S.met.push(x.i);save();count();
+ const old=$('tri').children[k],t=document.createElement('div');t.innerHTML=face(x,k,1);const el=t.firstChild;old.replaceWith(el);ctl();
+ snd(x.d?[[300,.12],[220,.2]]:SE[GT(j)]);if(!x.d&&GT(j)>2)confetti(el,GT(j)>3?40:18);
+ $('say').textContent=x.d?`「${j.n}」はダブり！ ダブりがたまると、いいことがある。`:GT(j)>3?`大当たり！「${j.n}」`:GT(j)>2?`当たり！「${j.n}」`:S.met.length===J.length?'図鑑の仕事には、全部出会いました！':'気になるカードを開いてみよう。';
+ if(!all&&!x.d&&GT(j)===4)win(x.i)}
+function win(i){const j=by[i];$('wb').innerHTML=`<h2>大当たり！</h2><div class="pc">${pic(j)}</div><h3 id="wn">${j.n}</h3><p>まちでは出会えない、めずらしい仕事。<br>${j.d}</p><button class="go" data-win="${i}">くわしく見る</button><button class="cl2" data-shut="1">とじる</button>`;$('win').showModal();confetti($('wb').querySelector('.pc'),50)}
+function fav(){const L=S.first.slice().reverse();$('fl').textContent=L.length?`${L.length}職が気になっています。共通点はあるかな？`:'';
+ $('fb').innerHTML=L.length?`<div class="favs">${L.map(i=>{const j=by[i];return`<div class="card"><button data-open="${i}">${pic(j)}<b>${j.n}</b><p>${j.d}</p></button>${firstBtn(i)}</div>`}).join('')}</div>`:'<div class="none"><p>カードの「☆ 気になる」を押すと、ここに集まります。</p><button class="go" data-go="town">まちを見に行く</button></div>'}
+// 図鑑
+const SEG={like:['好きなこと',LIKE],place:['働く場所',PLACE],cat:['分野',CAT],met:['出会った仕事'],all:['すべて'],find:['名前']};let seg='like',chip='食',lim=60;
+function zukan(){$('seg').innerHTML=Object.keys(SEG).map(k=>`<button data-seg="${k}" aria-pressed="${k===seg}">${SEG[k][0]}</button>`).join('');
+ const o=SEG[seg][1];$('chips').innerHTML=o?Object.keys(o).map(k=>`<button data-chip="${k}" aria-pressed="${k===chip}">${seg==='cat'?o[k][0]:o[k]}</button>`).join(''):'';$('find').hidden=seg!=='find';
+ const f=$('find').value.trim(),L=J.filter(j=>seg==='all'||(seg==='met'?met(j.id):seg==='find'?f&&(j.n+j.y.replace(/ /g,'')).includes(f):j[seg].includes(chip))).sort((a,b)=>met(b.id)-met(a.id)),hv=L.filter(j=>met(j.id)).length;
+ $('zc').textContent=seg==='met'||!L.length?'':`出会った仕事 ${hv}／${L.length}`;
+ const left=J.length-S.met.length;$('zl').textContent=left?`まだ出会っていない仕事は、あと${left}。「？」は、まちで開くか、ガチャで当てると開きます。`:'全部の仕事に出会いました！';
+ $('more').hidden=L.length<=lim;$('more').textContent=`もっと見る（あと${L.length-lim}）`;$('grid').innerHTML=L.slice(0,lim).map(j=>met(j.id)?`<button class="tile${GT(j)>2?' t'+GT(j):''}" data-open="${j.id}">${pic(j)}<span>${j.n}${S.first.includes(j.id)?'<i>★ 気になる</i>':''}</span></button>`:`<div class="tile q">${qpic}<span>${seg==='find'?j.n+'<small>まだ出会っていない</small>':CAT[j.cat][0]}</span></div>`).join('')||`<p style="grid-column:1/-1">${seg==='met'?'まだありません。ガチャを回してみよう。':seg==='find'?(f?'この図鑑にはない仕事です。どんな仕事か、調べて教えてください。':'知っている仕事が、この図鑑にあるか確かめられます。'):''}</p>`}
+// くわしいカード
+// ---- まち ----
+const TOWN=[
+{id:'farm',n:'田んぼと畑',c:0,r:0,d:'米や野菜、果物、牛乳。食べ物のはじまりの場所。',g:[['育てる',['米農家','ハウス野菜農家','果物農家','酪農家','花農家']],['農業を助ける',['農業技術者','ドローンパイロット','獣医師']],['食べ物にする',['しょうゆ製造','豆腐職人','パン職人','うどん・そば職人','日本酒づくり（杜氏・蔵人）']]],to:[['school','給食の材料になる'],['conv','お店に並ぶ'],['factory','工場で加工される']]},
+{id:'factory',n:'工場',c:1,r:0,d:'材料を組み合わせて、毎日たくさんの物をつくる。',g:[['工場で働く',['工場の作業員','自動車の組立員','溶接工','金型工','工業製品の検査員']],['工場を考える',['機械設計技術者','生産・品質の管理技術者','産業用ロボット開発']],['働く人の安全',['衛生管理者','作業環境測定士','産業医']],['運び出す',['フォークリフト運転員','トラックドライバー','倉庫の作業員']]],to:[['port','材料は船でも届く'],['conv','できた物はお店へ'],['build','工場も誰かが建てた']]},
+{id:'port',n:'港',c:2,r:0,d:'船で世界とつながる、海の玄関。',g:[['船を動かす',['船員','航海士','船の機関士']],['荷物を出し入れする',['港湾荷役作業員','クレーン運転士','通関士','税関職員','貿易事務']],['海を守る',['海上保安官','潜水士']],['魚をとる・売る',['漁師（沿岸漁業）','養殖業','せり人','かまぼこ・ちくわ製造']],['船をつくる',['造船工','船の設計者']]],to:[['factory','届いた材料は工場へ'],['conv','魚や外国の商品がお店へ'],['airport','空にも玄関がある']]},
+{id:'airport',n:'空港',c:3,r:0,d:'飛行機が毎日、人と荷物を運ぶ。',g:[['飛ぶ',['パイロット','客室乗務員','飛行機の運航管理者']],['空の安全',['航空管制官','航空整備士','気象予報士']],['空港で働く',['空港のグランドスタッフ','入国審査官','税関職員','検疫官（看護師）']],['旅を支える',['ツアーコンダクター','旅行会社のカウンター係','ホテルのフロント係']]],to:[['port','海の玄関もある'],['station','電車で空港へ'],['tv','空の天気を伝える']]},
+{id:'school',n:'学校',c:0,r:1,d:'きみが毎日来る場所にも、たくさんの仕事がある。',g:[['学校で働く',['中学校の先生','保健室の先生（養護教諭）','スクールカウンセラー','学校の事務職員','図書館司書','特別支援学校などの先生']],['給食',['給食調理員','栄養士','ルート配送の運転手']],['学校を守る・直す',['施設の警備員','電気工事士','大工','ビル清掃員']]],to:[['farm','給食の米や野菜はどこから？'],['hall','学校のことを決める役所'],['build','校舎を建てた人たち']]},
+{id:'hall',n:'市役所',c:1,r:1,d:'まちの人のくらしを、まるごと支える。',g:[['役所で働く',['市役所などの職員','保健師','福祉事務所のケースワーカー','社会教育主事']],['まちのくらし',['ごみ収集作業員','下水道の点検員','マンションの管理員']],['相談にのる',['ハローワーク職員','行政書士','司法書士']]],to:[['school','学校のしくみ'],['police','まちの防災'],['build','道路や公園の工事']]},
+{id:'station',n:'駅',c:2,r:1,d:'電車が時刻どおりに走るのは、たくさんの人のおかげ。',g:[['駅と電車',['駅員','電車運転士','電車の車掌','電車の運行管理']],['線路と車両を守る',['鉄道線路の保守員','新幹線などの車両清掃','電車の設計者','電気技術者']],['駅前',['駅の売店店員','路線バスの運転士','タクシー運転手','タクシーの配車係']]],to:[['airport','遠くへ行くなら空港へ'],['conv','駅前のお店'],['tv','交通情報を伝える']]},
+{id:'tv',n:'放送局',c:3,r:1,d:'テレビやラジオの番組をつくり、届ける。',g:[['番組をつくる',['番組ディレクター','アナウンサー','放送記者','気象予報士']],['撮る・音を録る',['テレビカメラマン','録音エンジニア','テレビ・ラジオの放送技術者','映像編集者']],['出演者を支える',['メイクアップアーティスト','スタイリスト','舞台照明スタッフ','ナレーター']]],to:[['police','事件や災害を取材する'],['airport','空の天気'],['station','交通情報']]},
+{id:'build',n:'工事現場',c:0,r:2,d:'家もビルも道路も、ここから始まる。',g:[['計画する',['建築設計技術者','測量士','建築工事の現場監督']],['建てる',['とび職','鉄筋工','型枠大工','大工','左官','内装工']],['電気と水道',['電気工事士','配管工']],['機械と安全',['クレーン運転士','建設機械オペレーター','ダンプカーの運転手','交通誘導の警備員']]],to:[['school','できた建物は？'],['factory','鉄骨や材料をつくる'],['hall','道路の工事を頼むのは？']]},
+{id:'hosp',n:'病院',c:1,r:2,d:'病気やけがを治し、命を守る。',g:[['治す',['内科医','外科医','小児科医','麻酔科医','歯科医師']],['治療を支える',['看護師','薬剤師','臨床検査技師','診療放射線技師','臨床工学技士','理学療法士','看護助手']],['病院を動かす',['病院の事務（医療事務）','調理の補助','ビル清掃員','ボイラー技士']],['薬や機械をつくる',['薬の研究者','医薬品製造','医療機器の開発者','医薬情報担当者（MR）']]],to:[['police','救急車が運んでくる'],['factory','薬や機械をつくる工場'],['hall','まちの健康を守る保健師']]},
+{id:'conv',n:'コンビニ',c:2,r:2,d:'24時間開いている店の、裏側をのぞいてみよう。',g:[['店で働く・経営する',['コンビニ店員','スーパー店長','チェーン店の経営アドバイザー']],['商品を運ぶ',['ルート配送の運転手','トラックドライバー','倉庫の作業員','倉庫で品物を集める人','フォークリフト運転員']],['商品をつくる',['そうざい製造','パン職人','冷凍食品製造','乳製品製造','チェーン店の商品開発','紙箱・段ボール製造']],['店を支える',['自動販売機の補充員','看板制作','システムの運用管理者','経理']]],to:[['factory','弁当やパンはどこでつくる？'],['farm','材料の米や野菜'],['port','外国から来る商品']]},
+{id:'office',n:'会社（オフィス）',c:1,r:3,d:'多くの大人が働く場所。会社の中にも、いろいろな仕事がある。',g:[['会社を動かす',['会社の社長','総務課長','人事課長','経理課長','営業課長']],['事務・管理',['一般事務','営業事務','経理','人事','総務','秘書','受付係']],['売る・広める',['商社の営業','ITの営業','会社の広報','Webマーケティング','市場調査の専門家']],['考える・つくる',['企画・調査','システムエンジニア（注文に合わせた開発）','データサイエンティスト','プログラマー']],['会社を支える専門家',['会社の法律担当','税理士','社会保険労務士','産業医','ITのヘルプデスク']]],to:[['factory','つくる物を決めるのは会社'],['conv','商品をお店に売りこむ'],['station','毎朝、電車で通勤']]},
+{id:'food',n:'レストラン街',c:0,r:3,d:'料理をつくる人、運ぶ人、材料を届ける人。',g:[['料理をつくる',['コック（西洋料理）','板前（日本料理）','すし職人','中華料理人','ラーメン職人','パティシエ']],['お店で迎える',['レストランのホール係','カフェ店員','飲食チェーン店の店員','ハンバーガー店の店長','ソムリエ']],['材料と安全',['せり人','食品の検査員','フードコーディネーター','害虫を防ぐ専門家','調理の補助']]],to:[['port','魚は港から'],['farm','野菜や米は畑から'],['office','お昼はみんなランチへ']]},
+{id:'mall',n:'ショッピングモール',c:2,r:3,d:'たくさんの店が集まる、大きな建物。',g:[['お店で働く',['洋服の販売員','書店員','電器店の店員','スポーツ用品店員','化粧品の販売員','携帯電話の販売員','メガネ販売員','花屋の店員']],['モールを動かす',['バイヤー（商品の買い付け）','店のディスプレイデザイナー','イベントの企画・運営','ビル設備の管理員','施設の警備員','ビル清掃員']],['商品を届ける',['トラックドライバー','倉庫の作業員','荷物の積みおろし作業員','ネット通販の運営']]],to:[['factory','売っている物をつくる'],['food','フードコートの料理'],['tv','セールのCMを流す']]},
+{id:'infra',n:'発電所と浄水場',c:3,r:3,d:'電気、水、ごみ。止まると困るくらしの土台。',g:[['電気をつくる・送る',['発電所の運転員','電気技術者','送電線の工事員','原子力技術者','風力発電のメンテナンス','太陽光発電のメンテナンス']],['水を届ける・きれいにする',['配管工','下水道の点検員','井戸を掘る人（さく井工）','分析化学技術者']],['通信とメーター',['電気通信技術者','ネットワークなどの基盤エンジニア','検針員']],['ごみとリサイクル',['ごみ収集作業員','産業廃棄物の収集員','産業廃棄物の処理技術者']]],to:[['hosp','病院の電気は止められない'],['factory','工場はたくさんの電気を使う'],['hall','水道やごみは市の仕事']]},
+{id:'police',n:'警察署と消防署',c:3,r:2,d:'事件、事故、火事、急病。いつでも出動できるように。',g:[['消防署',['消防官','救急救命士']],['警察署',['警察官','科捜研の鑑定員','デジタル鑑識の専門家']],['まちの安全',['交通誘導の警備員','道路パトロール隊員','施設の警備員']]],to:[['hosp','けが人を病院へ'],['hall','まちの防災計画'],['tv','事件や災害を伝える']]}
+],TB={},PL={},NM={};
+J.forEach(j=>NM[j.n]=j.id);TOWN.forEach(b=>{TB[b.id]=b;b.g.forEach(g=>{g[1]=g[1].map(n=>NM[n]);g[1].forEach(i=>{(PL[i]=PL[i]||[]).includes(b.id)||PL[i].push(b.id)})})});
+// 等角の絵
+const KZ=7,IP=(x,y,z=0)=>`${((x-y)*.866*KZ).toFixed(1)},${((x+y)*.5*KZ-z*KZ).toFixed(1)}`,
+ipg=(a,f,e='')=>`<polygon points="${a.map(q=>IP(...q)).join(' ')}" fill="${f}"${e}/>`,
+imix=(h,t,a)=>{const n=parseInt(h.slice(1),16),m=parseInt(t.slice(1),16),f=s=>Math.round(((n>>s)&255)*(1-a)+((m>>s)&255)*a);return'#'+((1<<24)+(f(16)<<16)+(f(8)<<8)+f(0)).toString(16).slice(1)},
+ish=h=>[imix(h,'#ffffff',.25),h,imix(h,'#1a1530',.25)],
+ibx=(x,y,z,w,d,h,col)=>{const c=Array.isArray(col)?col:ish(col);return ipg([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],c[1])+ipg([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c[2])+ipg([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],c[0])},
+ipl=(x,y,w,d,f,z=0)=>ipg([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],f),
+iln=(a,b,s,w=1.5)=>`<line x1="${IP(...a).split(',')[0]}" y1="${IP(...a).split(',')[1]}" x2="${IP(...b).split(',')[0]}" y2="${IP(...b).split(',')[1]}" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`,
+iwin=(x,y,z,w,d,h,rows,cols,f='#bfe6f5')=>{let o='';for(let i=0;i<rows;i++)for(let k=0;k<cols;k++){const zz=z+(i+.3)*h/rows,hh=.42*h/rows,xx=x+(k+.25)*w/cols,ww=.5*w/cols;o+=ipg([[xx,y+d,zz],[xx+ww,y+d,zz],[xx+ww,y+d,zz+hh],[xx,y+d,zz+hh]],f);const yy=y+(k+.25)*d/cols,dd=.5*d/cols;o+=ipg([[x+w,yy,zz],[x+w,yy+dd,zz],[x+w,yy+dd,zz+hh],[x+w,yy,zz+hh]],imix(f,'#1a1530',.18))}return o},
+igab=(x,y,z,w,d,rh,f)=>{const c=ish(f),t=z+rh,m=y+d/2;return ipg([[x,y,z],[x+w,y,z],[x+w,m,t],[x,m,t]],c[0])+ipg([[x,m,t],[x+w,m,t],[x+w,y+d,z],[x,y+d,z]],c[1])+ipg([[x+w,y,z],[x+w,y+d,z],[x+w,m,t]],c[2])};
+const DRAW={
+farm:(x,y)=>ipl(x,y,10,10,'#9ccf6a')+[0,1,2,3].map(i=>ipl(x+.6,y+.6+i*2.3,5.4,1.9,i%2?'#7cbb4a':'#b7dd7c')+[0,1,2,3,4].map(k=>iln([x+.9+k*1.1,y+.8+i*2.3,.05],[x+.9+k*1.1,y+2.3+i*2.3,.05],'#5c9a32',1)).join('')).join('')+ipl(x+6.6,y+5.2,3,4.2,'#3b8fd0')+ibx(x+6.8,y+.8,0,2.8,3.4,2,'#c94a3a')+igab(x+6.8,y+.8,2,2.8,3.4,1.6,'#7a2f22')+ibx(x+7.2,y+5.6,0,1.4,.9,.7,'#ffffff'),
+factory:(x,y)=>ipl(x,y,10,10,'#cfd6df')+ibx(x+.8,y+1,0,7.2,6,2.8,'#9aa8ba')+[0,1,2,3].map(i=>ipg([[x+.8+i*1.8,y+1,2.8],[x+.8+i*1.8,y+7,2.8],[x+2.6+i*1.8,y+7,4],[x+2.6+i*1.8,y+1,4]],'#7f8ea3')+ipg([[x+2.6+i*1.8,y+1,4],[x+2.6+i*1.8,y+7,4],[x+2.6+i*1.8,y+7,2.8],[x+2.6+i*1.8,y+1,2.8]],'#cfe6f5')).join('')+ibx(x+8.4,y+1.4,0,1,1,6.4,'#c94a3a')+ibx(x+8.4,y+1.4,4.6,1,1,.5,'#ffffff')+iwin(x+.8,y+1,0,7.2,6,2.4,1,4,'#e8f3fb')+ibx(x+1.5,y+8,0,1.6,1.2,1.1,'#2456c8')+ibx(x+3.6,y+8,0,1.6,1.2,1.1,'#f0b400')+'<circle class="smk" cx="'+IP(x+8.9,y+1.9,7.4).split(',')[0]+'" cy="'+IP(x+8.9,y+1.9,7.4).split(',')[1]+'" r="5" fill="#ffffff" opacity=".8"/>',
+port:(x,y)=>ipl(x,y,10,10,'#4aa8d8')+[1,3,5,7].map(i=>iln([x+i,y+1,0],[x+i+1.2,y+1,0],'#9fd6f0',1)).join('')+ibx(x,y,0,3.2,10,.6,'#b9c4d4')+[0,1,2].map(i=>ibx(x+.4,y+.6+i*1.6,.6,2.2,1.2,1,['#e45a42','#2456c8','#f0b400'][i])).join('')+ibx(x+.6,y+6,.6,1.6,1.6,.5,'#5b6b86')+iln([x+1.4,y+6.8,1],[x+1.4,y+6.8,7],'#f58a2a',2.4)+iln([x+1.4,y+6.8,7],[x+6,y+6.8,7],'#f58a2a',2.4)+iln([x+5.4,y+6.8,7],[x+5.4,y+6.8,4.6],'#2a2140',1)+ibx(x+4.4,y+3.4,0,5,2.4,1,'#ffffff')+ibx(x+4.4,y+3.4,0,5,2.4,.5,'#c94a3a')+ibx(x+7.2,y+3.8,1,1.8,1.6,1.4,'#ffffff')+iwin(x+7.2,y+3.8,1,1.8,1.6,1.4,1,2),
+airport:(x,y)=>ipl(x,y,10,10,'#a9cf80')+ipl(x+.4,y+5.6,9.2,2.6,'#5b6b86')+[0,1,2,3].map(i=>ipl(x+1+i*2.2,y+6.7,1.2,.35,'#ffffff',.02)).join('')+ipl(x+.4,y+.4,9.2,4.6,'#b9c4d4')+ibx(x+.8,y+.8,0,5.4,2.4,1.6,'#e9eef5')+iwin(x+.8,y+.8,0,5.4,2.4,1.6,1,6,'#8fd3ee')+ibx(x+7.2,y+1,0,1.2,1.2,5,'#e9eef5')+ibx(x+6.9,y+.7,5,1.8,1.8,1,'#8fd3ee')+ibx(x+6.9,y+.7,6,1.8,1.8,.3,'#2a2140')+ipg([[x+3,y+3.6,.3],[x+7.4,y+3.6,.3],[x+7.8,y+3.9,.3],[x+3.4,y+4.3,.3]],'#ffffff')+ipg([[x+5,y+2.8,.32],[x+5.8,y+2.8,.32],[x+5.6,y+5.4,.32],[x+5,y+5.4,.32]],'#dfe5ee'),
+school:(x,y)=>ipl(x,y,10,10,'#a9cf80')+ipl(x+.4,y+6,9.2,3.6,'#d9b98a')+iln([x+1,y+7.8,0],[x+9,y+7.8,0],'#ffffff',1)+ibx(x+.6,y+1,0,8.8,4,3.6,'#f3e6c8')+iwin(x+.6,y+1,0,8.8,4,3.6,3,7)+ibx(x+4.2,y+2,3.6,1.6,1.6,1.8,'#f3e6c8')+'<circle cx="'+IP(x+5,y+3.6,4.6).split(',')[0]+'" cy="'+IP(x+5,y+3.6,4.6).split(',')[1]+'" r="3.2" fill="#ffffff" stroke="#2a2140"/>'+ibx(x+4.2,y+2,5.4,1.6,1.6,.3,'#2f9e57')+iln([x+8.8,y+6.6,0],[x+8.8,y+6.6,4],'#7c8799',1.2)+ipg([[x+8.8,y+6.6,4],[x+8.8,y+7.8,3.6],[x+8.8,y+6.6,3.2]],'#e03a25'),
+hall:(x,y)=>ipl(x,y,10,10,'#a9cf80')+ipl(x+1,y+7.4,8,2.2,'#d8d3c6')+ibx(x+1.2,y+1.2,0,7.6,5.4,1.6,'#d8cdb8')+ibx(x+2.6,y+2,1.6,4.8,3.8,4.2,'#e7dfcf')+iwin(x+2.6,y+2,1.6,4.8,3.8,4.2,4,4,'#9fc6e8')+iwin(x+1.2,y+1.2,0,7.6,5.4,1.6,1,6,'#9fc6e8')+ibx(x+4.6,y+3.6,5.8,.8,.8,.3,'#7c8799')+iln([x+5,y+4,6.1],[x+5,y+4,8.2],'#7c8799',1.2)+ipg([[x+5,y+4,8.2],[x+5,y+5.4,7.8],[x+5,y+4,7.4]],'#2456c8'),
+station:(x,y)=>ipl(x,y,10,10,'#b9c4d4')+ipl(x,y+3.8,10,2.2,'#8a8f9a')+iln([x,y+4.3,0],[x+10,y+4.3,0],'#5b6b86',1)+iln([x,y+5.5,0],[x+10,y+5.5,0],'#5b6b86',1)+ibx(x+.4,y+6.4,0,9.2,1.4,.5,'#dfe5ee')+ibx(x+.4,y+4,0,8,1.6,1.3,'#1aa3a8')+ibx(x+.4,y+4,.6,8,1.6,.3,'#ffffff')+iwin(x+.4,y+4,.7,8,1.6,.5,1,8,'#2a2140')+iln([x+1,y+7.6,.5],[x+1,y+7.6,2.2],'#7c8799',1.2)+iln([x+9,y+7.6,.5],[x+9,y+7.6,2.2],'#7c8799',1.2)+ibx(x+.6,y+6.4,2.2,8.8,1.4,.2,'#2a2140')+ibx(x+1.6,y+.6,0,6.8,2.8,2.4,'#e9e2d3')+igab(x+1.6,y+.6,2.4,6.8,2.8,1.4,'#c94a3a')+iwin(x+1.6,y+.6,0,6.8,2.8,2.2,1,5),
+tv:(x,y)=>ipl(x,y,10,10,'#a9cf80')+ipl(x+.6,y+7,8.8,2.6,'#b9c4d4')+ibx(x+1,y+1.2,0,6.4,5.2,4.4,'#e8e2f2')+iwin(x+1,y+1.2,0,6.4,5.2,4.4,4,5,'#b4a6e6')+ibx(x+1,y+1.2,4.4,6.4,5.2,.3,'#6a43c0')+iln([x+8.6,y+3,0],[x+8.6,y+3,9],'#e03a25',1.6)+iln([x+8.6,y+3,9],[x+7.8,y+3,0],'#e03a25',.8)+iln([x+8.6,y+3,9],[x+9.4,y+3,0],'#e03a25',.8)+[3,6].map(z=>iln([x+8.1,y+3,z],[x+9.1,y+3,z],'#e03a25',1)).join('')+'<ellipse cx="'+IP(x+3,y+3,5.6).split(',')[0]+'" cy="'+IP(x+3,y+3,5.6).split(',')[1]+'" rx="6" ry="4" fill="#ffffff" stroke="#7c8799" transform="rotate(-25 '+IP(x+3,y+3,5.6).replace(',',' ')+')"/>',
+build:(x,y)=>ipl(x,y,10,10,'#c9a87a')+ibx(x+1,y+1,0,5.6,4.6,4,'#b9c4d4')+[0,1,2,3,4].map(i=>iln([x+1+i*1.4,y+5.6,0],[x+1+i*1.4,y+5.6,5.4],'#f0b400',1)).join('')+[1.6,3.2,4.8].map(z=>iln([x+1,y+5.6,z],[x+6.6,y+5.6,z],'#f0b400',1)).join('')+[1,2.5,4].map(i=>iln([x+6.6,y+1+i,0],[x+6.6,y+1+i,5.4],'#f0b400',1)).join('')+iln([x+8,y+2,0],[x+8,y+2,10],'#f0b400',2.4)+iln([x+3,y+2,10],[x+9.6,y+2,10],'#f0b400',2.4)+iln([x+4,y+2,10],[x+4,y+2,7.4],'#2a2140',.8)+ibx(x+3.5,y+1.6,6.6,1,1,.8,'#c94a3a')+ibx(x+7,y+6.8,0,2.2,1.4,1.2,'#f58a2a')+ibx(x+7.4,y+6.9,1.2,1.2,1.1,.8,'#8fd3ee')+[0,1,2].map(i=>ipg([[x+1.6+i*1.6,y+8.6,0],[x+2.3+i*1.6,y+8.6,0],[x+1.95+i*1.6,y+8.6,1]],'#f58a2a')).join(''),
+hosp:(x,y)=>ipl(x,y,10,10,'#a9cf80')+ipl(x+5.4,y+6.4,4.2,3.2,'#b9c4d4')+ibx(x+.8,y+4.6,0,4,4.6,2.4,'#f3f6fb')+iwin(x+.8,y+4.6,0,4,4.6,2.4,2,3)+ibx(x+1.6,y+.8,0,6,3.8,6.4,'#f3f6fb')+iwin(x+1.6,y+.8,0,6,3.8,6.4,5,4,'#a9d6ee')+ibx(x+3.8,y+1.6,6.4,1.6,1.6,.2,'#2f9e57')+ipg([[x+4.2,y+2.4,6.62],[x+5,y+2.4,6.62],[x+5,y+2.6,6.62],[x+4.2,y+2.6,6.62]],'#ffffff')+ibx(x+6.2,y+7,0,2.4,1.4,1.2,'#ffffff')+ibx(x+6.2,y+7,.9,2.4,1.4,.15,'#e03a25'),
+conv:(x,y)=>ipl(x,y,10,10,'#b9c4d4')+[0,1,2,3].map(i=>iln([x+1.4+i*2,y+6.6,0],[x+1.4+i*2,y+9.4,0],'#ffffff',1)).join('')+ibx(x+1,y+1.2,0,7.6,4.6,2.4,'#ffffff')+ibx(x+1,y+1.2,1.7,7.6,4.6,.25,'#2f9e57')+ibx(x+1,y+1.2,1.95,7.6,4.6,.2,'#f58a2a')+ibx(x+1,y+1.2,2.15,7.6,4.6,.2,'#2456c8')+iwin(x+1,y+1.2,0,7.6,4.6,1.6,1,4,'#cfeaf4')+iln([x+9.4,y+5.8,0],[x+9.4,y+5.8,4],'#7c8799',1.4)+ibx(x+9,y+5.4,4,.8,.8,1.2,'#2f9e57')+ibx(x+2,y+7,0,2.6,1.4,1,'#e03a25')+ibx(x+2.4,y+7.1,1,1.6,1.2,.6,'#8fd3ee'),
+office:(x,y)=>ipl(x,y,10,10,'#b9c4d4')+ipl(x+.6,y+7,8.8,2.6,'#d8d3c6')+ibx(x+5.6,y+1.4,0,3.8,4.6,3.4,'#d8cdb8')+iwin(x+5.6,y+1.4,0,3.8,4.6,3.4,3,3,'#9fc6e8')+ibx(x+.8,y+.8,0,4.4,4.4,11,'#5f86b8')+iwin(x+.8,y+.8,0,4.4,4.4,11,9,4,'#bfe6f5')+ibx(x+.8,y+.8,11,4.4,4.4,.4,'#2a2140')+ibx(x+2.4,y+2.4,11.4,1.2,1.2,.8,'#7c8799')+[0,1,2].map(i=>ibx(x+1.2+i*2.6,y+8,0,.6,.6,1.2,'#2f9e57')+ibx(x+.9+i*2.6,y+7.7,1.2,1.2,1.2,1,'#5bb06a')).join(''),
+food:(x,y)=>ipl(x,y,10,10,'#d8d3c6')+[[.6,.6,'#e8742a','#f3e6c8'],[5.4,.6,'#c94a3a','#ffffff'],[.6,5.2,'#2f9e57','#fde3cc']].map(a=>ibx(x+a[0],y+a[1],0,3.8,3.6,2.4,a[3])+iwin(x+a[0],y+a[1],0,3.8,3.6,1.8,1,2,'#ffe9a8')+ipg([[x+a[0],y+a[1]+3.6,1.9],[x+a[0]+3.8,y+a[1]+3.6,1.9],[x+a[0]+3.8,y+a[1]+4.6,1.3],[x+a[0],y+a[1]+4.6,1.3]],a[2])+ipg([[x+a[0]+3.8,y+a[1],1.9],[x+a[0]+3.8,y+a[1]+3.6,1.9],[x+a[0]+4.8,y+a[1]+3.6,1.3],[x+a[0]+4.8,y+a[1],1.3]],ish(a[2])[2])).join('')+[[6.4,6.4],[8,7.8],[6.2,8.6]].map(a=>ibx(x+a[0],y+a[1],0,.9,.9,.6,'#ffffff')+ibx(x+a[0]+.35,y+a[1]+.35,.6,.2,.2,1.2,'#7c8799')+ibx(x+a[0]-.3,y+a[1]-.3,1.8,1.5,1.5,.15,'#e03a25')).join('')+ibx(x+4.6,y+4.4,0,.3,.3,2.8,'#2a2140')+ibx(x+4.3,y+4.1,2.8,.9,.9,.9,'#e03a25'),
+mall:(x,y)=>ipl(x,y,10,10,'#8e97a6')+[0,1,2,3].map(i=>iln([x+1+i*2.2,y+7.4,0],[x+1+i*2.2,y+9.6,0],'#ffffff',1)).join('')+ibx(x+.4,y+.4,0,9.2,6.4,3.2,'#f2ede4')+ibx(x+.4,y+.4,2.4,9.2,6.4,.6,'#b8327f')+iwin(x+.4,y+.4,0,9.2,6.4,2.2,1,6,'#bfe6f5')+ibx(x+3.6,y+6.8,0,2.8,.6,2.4,'#8fd3ee')+ibx(x+3.4,y+6.6,2.4,3.2,1,.4,'#2a2140')+ibx(x+1.4,y+1.4,3.2,2.4,2.4,.8,'#d8cdb8')+ibx(x+6.4,y+1.4,3.2,2.4,2.4,1.6,'#f2ede4')+ibx(x+6.4,y+1.4,4.8,2.4,2.4,.3,'#f0b400')+ibx(x+8.2,y+8.2,0,1.2,.8,.7,'#2456c8')+ibx(x+2,y+8.2,0,1.2,.8,.7,'#e03a25'),
+infra:(x,y)=>ipl(x,y,10,10,'#a9cf80')+ibx(x+.6,y+.6,0,4.4,3.6,3.2,'#b9c4d4')+iwin(x+.6,y+.6,0,4.4,3.6,2.4,1,3,'#e8f3fb')+ibx(x+3.6,y+1,3.2,.8,.8,4,'#ffffff')+ibx(x+3.6,y+1,6.2,.8,.8,.5,'#e03a25')+[[6,1],[8.2,1],[6,3.2]].map(a=>ibx(x+a[0],y+a[1],0,1.8,1.8,1.6,'#e9eef5')+ibx(x+a[0],y+a[1],1.6,1.8,1.8,.15,'#2456c8')).join('')+[[.8,5.4],[3.6,5.4],[.8,7.8],[3.6,7.8]].map(a=>ipl(x+a[0],y+a[1],2.4,1.8,'#2456c8',.35)+iln([x+a[0],y+a[1]+.9,.36],[x+a[0]+2.4,y+a[1]+.9,.36],'#8fd3ee',.8)).join('')+ipl(x+6.4,y+5.6,3.2,3.6,'#4aa8d8')+iln([x+8,y+5,0],[x+8,y+5,6],'#ffffff',2)+[0,120,240].map(a=>{const r=a*Math.PI/180;return iln([x+8,y+5,6],[x+8+Math.cos(r)*1.6,y+5,6+Math.sin(r)*2.2],'#ffffff',1.6)}).join(''),
+police:(x,y)=>ipl(x,y,10,10,'#b9c4d4')+ibx(x+.6,y+.8,0,4.2,5,3.4,'#d6463a')+[0,1].map(i=>ipg([[x+.9+i*2,y+5.8,0],[x+2.5+i*2,y+5.8,0],[x+2.5+i*2,y+5.8,2],[x+.9+i*2,y+5.8,2]],'#f3e6c8')).join('')+iwin(x+.6,y+.8,2.2,4.2,5,1.2,1,2,'#ffffff')+ibx(x+3.6,y+.8,3.4,1.2,1.2,2.6,'#d6463a')+ibx(x+5.8,y+1.2,0,3.6,4.4,3,'#2456c8')+iwin(x+5.8,y+1.2,0,3.6,4.4,3,2,3)+ibx(x+7,y+2.4,3,1,1,.6,'#f0b400')+ibx(x+1.2,y+7,0,3,1.4,1.2,'#e03a25')+ibx(x+6,y+7.2,0,2.4,1.3,.9,'#ffffff')+ibx(x+6.4,y+7.25,.9,1.4,1.2,.5,'#2a2140')+ibx(x+6.9,y+7.6,1.4,.4,.4,.2,'#e03a25')
+};
+const DECO=[],tree=(x,y,q=1)=>ibx(x,y,0,.4*q,.4*q,1*q,'#8a5a2b')+ibx(x-.4*q,y-.4*q,1*q,1.2*q,1.2*q,1.4*q,'#4f9e4a');
+DRAW.park=(x,y)=>ipl(x,y,10,10,'#8fca62')+ipl(x+5.4,y+5.2,3.6,3.4,'#4aa8d8')+ipl(x+1,y+4.4,8,1,'#e9dcc0')+ipl(x+4.4,y+.8,1,8.6,'#e9dcc0')+[[1.6,1.4],[2.8,2.6],[7,1.6],[8.2,3],[1.8,7.2],[3,8.6]].map(a=>tree(x+a[0],y+a[1],1.2)).join('')+ibx(x+6.4,y+2,0,1.6,.5,.6,'#c94a3a');
+DRAW.house=(x,y)=>ipl(x,y,10,10,'#a9cf80')+[[.8,.8,'#f3e6c8','#c94a3a'],[5.4,.8,'#ffffff','#2456c8'],[.8,5.4,'#e8e2f2','#2f9e57'],[5.4,5.4,'#fde3cc','#7a2f22']].map(a=>ipl(x+a[0]-.2,y+a[1]-.2,4.2,4.2,'#c6e3a2')+ibx(x+a[0]+.4,y+a[1]+.4,0,3,2.6,1.8,a[2])+igab(x+a[0]+.4,y+a[1]+.4,1.8,3,2.6,1.3,a[3])).join('');
+const LOT=13;let mapSvg='';
+function buildMap(){const W=4*LOT,H=4*LOT;let o=ipg([[-3,-3,0],[W+3,-3,0],[W+3,H+3,0],[-3,H+3,0]],'#7cbb4a')+ipg([[-.6,-.6,0],[W-2.4,-.6,0],[W-2.4,H-2.4,0],[-.6,H-2.4,0]],'#8e97a6');
+ for(let i=0;i<5;i++)o+=iln([i*LOT-1.5,-.6,0],[i*LOT-1.5,H-2.4,0],'#ffffff',.8).replace('/>',' stroke-dasharray="4 5"/>');for(let i=0;i<5;i++)o+=iln([-.6,i*LOT-1.5,0],[W-2.4,i*LOT-1.5,0],'#ffffff',.8).replace('/>',' stroke-dasharray="4 5"/>');
+ const L=TOWN.concat(DECO).sort((a,b)=>(a.c+a.r)-(b.c+b.r)||a.c-b.c);
+ o+=L.map(b=>{const x=b.c*LOT,y=b.r*LOT;if(b.k)return DRAW[b.k](x,y);const s=IP(x+5,y+(b.id==='food'?7.5:5),b.id==='office'?14.5:b.id==='infra'?8:b.id==='mall'?6.5:b.id==='food'?5.5:b.id==='build'?13:b.id==='tv'?12:b.id==='airport'||b.id==='hosp'?9.5:b.id==='port'||b.id==='hall'?10:8).split(',');
+  return`<g class="bd" data-b="${b.id}" tabindex="0" role="button" aria-label="${b.n}">${ipg([[x-.3,y-.3,0],[x+10.3,y-.3,0],[x+10.3,y+10.3,0],[x-.3,y+10.3,0]],'transparent',' class="sel"')}${DRAW[b.id](x,y)}<g transform="translate(${s[0]} ${s[1]})"><rect class="lb" x="${-(b.n.length*6.5+10)}" y="-11" width="${b.n.length*13+20}" height="22" rx="11"/><text y="4.5" text-anchor="middle">${b.n}</text><g class="bg"><circle cx="${b.n.length*6.5+10}" cy="-10" r="9"/><text x="${b.n.length*6.5+10}" y="-6" text-anchor="middle"></text></g></g></g>`}).join('');
+ const a=[[-1.5,-1.5],[4*LOT,-1.5],[4*LOT,4*LOT],[-1.5,4*LOT]].map(q=>IP(q[0],q[1]).split(',').map(Number)),xs=a.map(q=>q[0]),ys=a.map(q=>q[1]);
+ return`<svg id="map" viewBox="${Math.min(...xs)} ${Math.min(...ys)-62} ${Math.max(...xs)-Math.min(...xs)} ${Math.max(...ys)-Math.min(...ys)+62}" role="group" aria-label="まちの地図">${o}</svg>`}
+const tjob=i=>{const j=by[i],h=S.tl&&j.like.includes(S.tl);return`<button class="tj${h?' hl':''}" data-tj="${i}">${met(i)?'':'<b class="nw">NEW</b>'}${pic(j)}<span>${j.n}${S.first.includes(i)?'<i>★</i>':''}</span></button>`};
+function town(){if(!mapSvg){mapSvg=buildMap();$('mapw').innerHTML=mapSvg}
+ $('tl').innerHTML=`<button data-tl="" aria-pressed="${!S.tl}">なし</button>`+Object.keys(LIKE).map(k=>`<button data-tl="${k}" aria-pressed="${S.tl===k}">${LIKE[k]}</button>`).join('');
+ document.querySelectorAll('#map .bd').forEach(g=>{const b=TB[g.dataset.b],n=S.tl?[...new Set(b.g.flatMap(x=>x[1]))].filter(i=>by[i].like.includes(S.tl)).length:0;g.classList.toggle('on',g.dataset.b===S.tb);g.classList.toggle('lit',n>0);g.querySelector('.bg text').textContent=n||''});
+ const b=TB[S.tb];
+ const all=b?[...new Set(b.g.flatMap(x=>x[1]))]:[];
+ $('tp').innerHTML=b?`<h3>${b.n}</h3><p class="tdx">${b.d}</p><p class="tp0">ここで出会った仕事 ${all.filter(met).length}／${all.length}</p>${b.g.map(g=>`<h4>${g[0]}</h4><div class="tjs">${g[1].map(tjob).join('')}</div>`).join('')}<h4>つながる場所</h4><div class="tto">${b.to.map(([k,w])=>`<button data-tb="${k}"><b>${TB[k].n}へ</b>${w}</button>`).join('')}</div>`:
+  `<h3>建物を押してみよう</h3><p class="tdx">どの場所にも、たくさんの仕事がつながっています。仕事を開いたら、その仕事に会える別の場所へも行けます。</p><div class="tto">${TOWN.map(b=>`<button data-tb="${b.id}"><b>${b.n}</b>${b.d}</button>`).join('')}</div>`}
+function goTown(id){if($('dl').open)$('dl').close();S.tb=id;save();if(S.v!=='town')go('town');else town();
+ const t=$('tp');if(innerWidth<900)t.scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});else t.scrollTop=0}
+
+let tm=0,hist=[];
+function card(i){const j=by[i];if(!tm)meet(i);$('bk').hidden=hist.length<2;
+ const q='○●△'.indexOf(j.q[0]);
+ $('bd').innerHTML=`<div class="top">${pic(j)}<div><h2 id="dn">${j.n}</h2>${j.y?`<p>${j.y}</p>`:''}<div class="tg"><span style="background:${j.tint}">${CAT[j.cat][0]}</span><span>${RARE[j.rare]}</span></div></div></div>
+ <p class="ds">${j.d}</p>${j.s?`<p class="sc"><b>たとえば、こんな場面</b>${j.s}</p>`:''}${firstBtn(i).replace('class="new"','class="new wn"')}
+ <div class="fx"><p><b>必要な資格</b>${q===0?'決まった資格はない':j.q.slice(1)}</p><p><b>なるまでの道</b>${j.w}</p></div>
+ <div class="mt"><span>物と向き合う</span><i style="--k:${(j.m[0]-1)/2}"></i><span>人と関わる</span><span>すわって</span><i style="--k:${(j.m[1]-1)/2}"></i><span>体を使って</span><span>建物の中</span><i style="--k:${(j.m[2]-1)/2}"></i><span>外で</span></div>
+ ${j.rare===1?'<p class="sc">よく出会うのは、それだけ多くの人に必要とされている仕事だから。</p>':''}
+ <h3>${j.ln.length?'つながりのある仕事':'特徴が近い仕事'}</h3><div class="lk">${near(j).map(([b,w])=>`<button data-nj="${b}">${met(b)||tm?pic(by[b]):qpic}<span><b>${by[b].n}</b><small>${w}</small></span></button>`).join('')}</div>
+ ${PL[i]?`<h3>まちで会える場所</h3><div class="pl">${PL[i].map(k=>`<button data-tb="${k}">${TB[k].n}</button>`).join('')}</div>`:''}
+ <a class="jt" href="https://shigoto.mhlw.go.jp/User/Occupation/Detail/${j.u}" target="_blank" rel="noopener">job tagで「${j.n}」をくわしく見る</a><p class="jn">厚生労働省のサイトが開きます。</p>`;$('bd').scrollTop=0}
+const open=i=>{tm=0;hist=[[i,0]];card(i);if(!$('dl').open)$('dl').showModal()},draw=()=>({gacha:()=>tri(),zukan,town,fav})[S.v]();
+function go(v){if(!['gacha','zukan','town','fav'].includes(v))v='town';S.v=v;save();document.body.dataset.v=v;for(const s of['gacha','zukan','town','fav'])$(s).hidden=s!==v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));draw();scrollTo(0,0);document.body.scrollTop=0}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)go(d.go);else if(d.open)open(d.open);
+ else if(d.first){const i=d.first,k=S.first.indexOf(i);k<0?S.first.push(i):S.first.splice(k,1);save();document.querySelectorAll(`[data-first="${i}"]`).forEach(x=>{x.setAttribute('aria-pressed',k<0);x.textContent=k<0?'★ 気になる':'☆ 気になる'});count()}
+ else if(d.nj){tm=0;hist.push([d.nj,0]);card(d.nj)}
+ else if(d.tj){tm=0;hist=[[d.tj,0]];card(d.tj);if(!$('dl').open)$('dl').showModal()}
+ else if(d.tb!==undefined&&d.tb){goTown(d.tb)}
+ else if(d.tl!==undefined){S.tl=d.tl;save();town()}
+ else if(d.cap){if(!busy)openCap(+d.cap)}
+ else if(d.shut){$('win').close()}
+ else if(d.win){$('win').close();open(d.win)}
+ else if(d.seg){lim=60;seg=d.seg;chip=SEG[seg][1]?Object.keys(SEG[seg][1])[0]:'';zukan();if(seg==='find')$('find').focus()}
+ else if(d.chip){lim=60;chip=d.chip;zukan()}
+});
+$('pull').onclick=pull;
+{const de=document.documentElement,req=de.requestFullscreen||de.webkitRequestFullscreen,fe=()=>document.fullscreenElement||document.webkitFullscreenElement,ex=document.exitFullscreen||document.webkitExitFullscreen,fsb=$('fs');
+ // 全画面は「もどす」でだけ終わる。ほかの操作で外れたら、次に画面を押したときに戻す
+ let want=0;try{want=sessionStorage.getItem('fsw')==='1'?1:0}catch(e){}
+ const keep=v=>{want=v;try{sessionStorage.setItem('fsw',v?'1':'0')}catch(e){}},lab=()=>{fsb.querySelector('span').textContent=want?'もどす':'全画面';fsb.setAttribute('aria-label',want?'全画面をやめる':'全画面にする')},
+ enter=()=>{try{const r=req.call(de);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+ let ok=!!req;try{if(document.fullscreenEnabled===false&&document.webkitFullscreenEnabled!==true)ok=false}catch(e){}fsb.hidden=!ok;lab();
+ fsb.onclick=()=>{if(want){keep(0);if(fe())try{ex.call(document)}catch(e){}}else{keep(1);enter()}lab()};
+ for(const ev of['touchend','click'])document.addEventListener(ev,e=>{if(want&&!fe()&&!(e.target.closest&&e.target.closest('#fs')))enter()},true);
+ for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{de.classList.toggle('fs',!!fe());lab();hh()});}
+const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);$('bk').onclick=()=>{if(hist.length>1){hist.pop();const[i,t]=hist[hist.length-1];tm=t;card(i)}};document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('#map [data-b]');if(g)goTown(g.dataset.b)});document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('#map [data-b]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTown(g.dataset.b)}});$('rl').onclick=()=>{save();$('rl').classList.add('spin');$('rl').disabled=true;setTimeout(()=>location.reload(),250)};$('snd').onclick=()=>{S.snd=!S.snd;save();sndBtn();snd(SE[2])};$('win').addEventListener('click',e=>{if(e.target===$('win'))$('win').close()});$('cl').onclick=()=>$('dl').close();
+$('dl').addEventListener('close',draw);$('dl').addEventListener('click',e=>{if(e.target===$('dl'))$('dl').close()});
+$('find').oninput=()=>{lim=60;zukan()};$('more').onclick=()=>{lim+=60;zukan()};
+
+let arm=0;$('rs').onclick=()=>{if(!arm){arm=1;$('rs').textContent='本当に消す（もう一度押す）';setTimeout(()=>{arm=0;$('rs').textContent='記録を消して最初から'},4000);return}arm=0;S=NEW();sndBtn();$('rs').textContent='記録を消して最初から';$('say').textContent='回すと、3つの仕事に出会えます。';count();go('town')};
+const hot=window.claude&&window.claude.hot,start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}load(d);sndBtn();count();go(S.v)};
+if(hot&&hot.snapshot)hot.snapshot(()=>S);if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script></body></html>
